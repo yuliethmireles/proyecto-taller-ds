@@ -1,0 +1,143 @@
+package presentacion.vistas;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
+import javax.swing.border.CompoundBorder;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+
+/**
+ *
+ * @author Yulieth Mireles
+ */
+public class FrmMenu extends JFrame{
+    
+    public FrmMenu(){
+        // Configurarcion de la ventana
+        setTitle("TALLER MECANICO");
+        setSize(900, 650);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout());
+        getContentPane().setBackground(Color.white);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        
+        // Crear panel superior
+        JPanel panelE = new JPanel(new BorderLayout());
+        panelE.setBackground(Color.BLACK);
+        panelE.setPreferredSize(new Dimension(0, 80));
+        
+        JLabel labelBievenida = new JLabel("MENU PRINCIPAL", SwingConstants.CENTER);
+        labelBievenida.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        labelBievenida.setForeground(Color.WHITE);
+        panelE.add(labelBievenida, BorderLayout.CENTER);
+        
+        // Crear panel central
+        JPanel panelBotones = new JPanel();
+        panelBotones.setBackground(Color.WHITE);
+        panelBotones.setBorder(BorderFactory.createEmptyBorder(60, 120, 60, 120));
+        
+        
+        JPanel fila1 = crearPanelFilaBotones();
+        fila1.setBackground(Color.WHITE);
+        JButton botonOrdenServicio = crearBoton("Orden Servicio");
+        JButton botonClientes = crearBoton("Clientes");
+        JButton botonVehiculo = crearBoton("Vehiculos");
+        fila1.add(botonOrdenServicio);
+        fila1.add(botonClientes);
+        fila1.add(botonVehiculo);
+        
+        JPanel fila2 = crearPanelFilaBotones();
+        fila2.setBackground(Color.WHITE);
+        JButton botonGestionCobro = crearBoton("Gestion Cobro");
+        JButton botonDiagnosticoVehiculo = crearBoton("Diagnostico Vehiculo");
+        JButton botonManejoInventario = crearBoton("Manejo Inventario");
+        fila2.add(botonGestionCobro);
+        fila2.add(botonDiagnosticoVehiculo);
+        fila2.add(botonManejoInventario);
+        
+        JPanel fila3 = crearPanelFilaBotones();
+        fila3.setBackground(Color.WHITE);
+        JButton botonHistorialVentas = crearBoton("Historial de Ventas");
+        fila3.add(botonHistorialVentas);
+        
+        
+        // Creacion de eventos
+        botonOrdenServicio.addActionListener(e -> {
+            new FrmOrdenServicio().setVisible(true); dispose();
+        });
+        botonClientes.addActionListener(e -> {
+            new FrmCliente().setVisible(true);dispose();
+        });
+        botonVehiculo.addActionListener(e -> {
+            new FrmVehiculo().setVisible(true);dispose();
+        });
+        botonDiagnosticoVehiculo.addActionListener(e -> {
+            new FrmDiagnosticoVehiculo().setVisible(true);dispose();
+        });
+        botonGestionCobro.addActionListener(e -> {
+            new FrmGestionCobro().setVisible(true);dispose();
+        });
+        botonManejoInventario.addActionListener(e -> {
+            new FrmInventario().setVisible(true);dispose();
+        });
+        botonHistorialVentas.addActionListener(e -> {
+            new FrmHistorialVentas().setVisible(true);dispose();
+        });
+        
+        panelBotones.add(fila1);
+        panelBotones.add(fila2);
+        panelBotones.add(fila3);
+        
+        add(panelE, BorderLayout.NORTH);
+        add(panelBotones, BorderLayout.CENTER);
+
+        
+    }
+   
+    private JButton crearBoton(String texto){
+        JButton boton = new JButton(texto);
+        boton.setPreferredSize(new Dimension(220,110));
+        boton.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        boton.setBackground(Color.BLACK);
+        boton.setForeground(Color.WHITE);
+        boton.setFocusPainted(false);
+        boton.setContentAreaFilled(true);
+        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        boton.setBorder(new CompoundBorder(
+            new LineBorder(new Color(50,50,50),1,true),
+            new EmptyBorder(10,10,10,10)
+        ));
+        
+        boton.addMouseListener(new MouseAdapter(){
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                boton.setBackground(new Color(55,55,55));
+            }
+            @Override
+            public void mouseExited(MouseEvent e) {
+                boton.setBackground(Color.BLACK);
+            }
+        });
+        return boton;
+    }
+    
+    private JPanel crearPanelFilaBotones() {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20,0));
+        panel.setOpaque(false);
+        return panel;
+    }
+}
