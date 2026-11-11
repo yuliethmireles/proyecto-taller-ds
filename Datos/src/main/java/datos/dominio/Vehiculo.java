@@ -13,10 +13,10 @@ import javax.persistence.*;
 @Table(name = "vehiculos")
 public class Vehiculo implements Serializable {
 
-   @Id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_vehiculo")
-    private Integer idVehiculo;
+    private Long idVehiculo;
 
     @Column(name = "marca", nullable = false)
     private String marca;
@@ -50,11 +50,11 @@ public class Vehiculo implements Serializable {
         this.cliente = cliente;
     }
 
-    public Integer getIdVehiculo() {
+    public Long getIdVehiculo() {
         return idVehiculo;
     }
 
-    public void setIdVehiculo(Integer idVehiculo) {
+    public void setIdVehiculo(Long idVehiculo) {
         this.idVehiculo = idVehiculo;
     }
 

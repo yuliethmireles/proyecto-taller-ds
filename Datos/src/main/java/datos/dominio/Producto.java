@@ -15,7 +15,7 @@ public class Producto implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "codigo_producto")
-    private Integer codigoProducto;
+    private Long codigoProducto;
 
     @Column(name = "nombre", nullable = false)
     private String nombre;
@@ -31,11 +31,11 @@ public class Producto implements Serializable {
         this.precio = precio;
     }
 
-    public Integer getCodigoProducto() {
+    public Long getCodigoProducto() {
         return codigoProducto;
     }
 
-    public void setCodigoProducto(Integer codigoProducto) {
+    public void setCodigoProducto(Long codigoProducto) {
         this.codigoProducto = codigoProducto;
     }
 

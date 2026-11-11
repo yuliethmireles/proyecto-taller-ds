@@ -8,11 +8,11 @@ import java.util.List;
  * @author Gael Galaviz
  */
 public interface IClienteBO {
-    public List<ClienteDTO> buscarCliente(String nombre);
-    public void registrarCliente(ClienteDTO dto);
-    public ClienteDTO obtenerClientePorID(int idCliente);
-    public void actualizarCliente(ClienteDTO dto);
-    public void eliminarCliente(int idCliente);
+    public List<ClienteDTO> buscarCliente(String nombre) throws Exception;
+    public void registrarCliente(ClienteDTO dto) throws Exception;
+    public ClienteDTO obtenerClientePorID(int idCliente) throws Exception;
+    public void actualizarCliente(ClienteDTO dto) throws Exception;
+    public void eliminarCliente(int idCliente) throws Exception;
     
     
     

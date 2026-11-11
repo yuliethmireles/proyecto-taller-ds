@@ -1,8 +1,11 @@
 package datos.daos;
 
+import datos.conexion.Conexion;
+import datos.dominio.Cliente;
 import datos.interfacesdaos.IClienteDAO;
-import infraestructura.dtos.ClienteDTO;
 import java.util.List;
+import javax.persistence.EntityManager;
+import javax.persistence.TypedQuery;
 
 /**
  * @author Yulieth Mireles
@@ -11,29 +14,97 @@ import java.util.List;
 public class ClienteDAO implements IClienteDAO {
 
     @Override
-    public void guardarCliente(ClienteDTO cliente) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-
+    public void guardarCliente(Cliente cliente) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            em.persist(cliente);
+            em.getTransaction().commit();
+        }catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al guardar al cliente",e);
+        } finally {
+            em.close();
+        }
     }
 
     @Override
-    public ClienteDTO consultarPorId(int id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Cliente consultarPorId(int id) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Cliente cliente = em.find(Cliente.class, id);
+            if(cliente==null) {
+                throw new IllegalArgumentException("No existe ningun cliente con ese id");
+            }
+            em.getTransaction().commit();
+            return cliente;
+        }catch(RuntimeException ex) {
+            throw new RuntimeException("Error al consultar al cliente");
+        }
     }
 
     @Override
-    public List<ClienteDTO> buscarPorNombre(String nombre) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public List<Cliente> buscarPorNombre(String nombre) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            String consultaJPQL = "SELECT c FROM Cliente c WHERE c.nombre = :nombre";
+            TypedQuery<Cliente> query = em.createQuery(consultaJPQL, Cliente.class);
+            query.setParameter("nombre", nombre);
+            em.getTransaction().commit();
+            return query.getResultList();
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar el cliente por nombre", e);
+        }  finally {
+            em.close();
+        }
     }
 
     @Override
-    public void actualizarCliente(ClienteDTO cliente) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void actualizarCliente(Cliente cliente) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Cliente c = em.find(Cliente.class, cliente.getId());
+            if(c==null) {
+                throw new IllegalArgumentException("No existe el cliente " + cliente.getId());
+            }
+            c.setNombre(c.getNombre());
+            c.setCorreo(c.getDireccion());
+            c.setDireccion(c.getDireccion());
+            c.setTelefono(c.getTelefono());
+            c.setVehiculos(c.getVehiculos());
+            em.merge(c);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al actualizar al cliente");
+        }  finally {
+            em.close();
+        }
     }
 
     @Override
     public void eliminarCliente(int idCliente) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Cliente cliente = em.find(Cliente.class, idCliente);
+            if(cliente==null) {
+                throw new IllegalArgumentException("No existe el cliente: "+cliente.getNombre());
+            }
+            em.remove(cliente);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al eliminar el cliente", e);
+        } finally {
+            em.close();
+        }
     }
 
 }

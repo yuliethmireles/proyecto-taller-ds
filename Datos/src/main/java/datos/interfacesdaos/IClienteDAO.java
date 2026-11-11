@@ -1,6 +1,6 @@
 package datos.interfacesdaos;
 
-import infraestructura.dtos.ClienteDTO;
+import datos.dominio.Cliente;
 import java.util.List;
 
 /**
@@ -9,13 +9,13 @@ import java.util.List;
  */
 public interface IClienteDAO {
 
-    public void guardarCliente(ClienteDTO cliente);
+    public void guardarCliente(Cliente cliente);
 
-    public ClienteDTO consultarPorId(int id);
+    public Cliente consultarPorId(int id);
 
-    public List<ClienteDTO> buscarPorNombre(String nombre);
+    public List<Cliente> buscarPorNombre(String nombre);
 
-    public void actualizarCliente(ClienteDTO cliente);
+    public void actualizarCliente(Cliente cliente);
 
     public void eliminarCliente(int idCliente);
 

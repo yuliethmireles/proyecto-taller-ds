@@ -1,8 +1,11 @@
 package datos.daos;
 
+import datos.conexion.Conexion;
+import datos.dominio.Producto;
 import datos.interfacesdaos.IProductoDAO;
-import infraestructura.dtos.ProductoDTO;
 import java.util.List;
+import javax.persistence.EntityManager;
+import javax.persistence.TypedQuery;
 
 /**
  * @author Yulieth Mireles
@@ -11,24 +14,80 @@ import java.util.List;
 public class ProductoDAO implements IProductoDAO{
 
     @Override
-    public void guardarProducto(ProductoDTO producto) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void guardarProducto(Producto producto) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            em.persist(producto);
+            em.getTransaction().commit();
+        }catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al guardar el producto",e);
+        } finally {
+            em.close();
+        }
     }
 
     @Override
     
-    public ProductoDTO consultarPorCodigo(int codigo) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Producto consultarPorCodigo(int codigo) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Producto producto = em.find(Producto.class, codigo);
+            if(producto==null) {
+                throw new IllegalArgumentException("No existe ningun producto con ese codigo");
+            }
+            em.getTransaction().commit();
+            return producto;
+        }catch(RuntimeException ex) {
+            if(em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al consultar el producto");
+        }finally {
+            em.close();
+        }
     }
 
     @Override
-    public List<ProductoDTO> buscarPorNombre(String nombre) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public List<Producto> buscarPorNombre(String nombre) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            String consultaJPQL = "SELECT p FROM Producto p WHERE p.nombre = :nombre";
+            TypedQuery<Producto> query = em.createQuery(consultaJPQL, Producto.class);
+            query.setParameter("nombre", nombre);
+            em.getTransaction().commit();
+            return query.getResultList();
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar el producto por nombre", e);
+        }  finally {
+            em.close();
+        }
     }
 
     @Override
-    public void actualizarProducto(ProductoDTO producto) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void actualizarProducto(Producto producto) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Producto prod = em.find(Producto.class, producto.getCodigoProducto());
+            if (prod == null) {
+                throw new IllegalArgumentException("No existe ningun producto de codigo: " + producto.getCodigoProducto());
+            }
+            prod.setCodigoProducto(producto.getCodigoProducto());
+            prod.setNombre(producto.getNombre());
+            prod.setPrecio(producto.getPrecio());
+            em.merge(prod);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al actualizar al cliente");
+        }  finally {
+            em.close();
+        }
     }
     
 }

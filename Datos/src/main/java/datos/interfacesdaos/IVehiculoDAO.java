@@ -1,6 +1,7 @@
 package datos.interfacesdaos;
 
-import infraestructura.dtos.VehiculoDTO;
+import datos.dominio.Vehiculo;
+
 
 /**
  * @author Yulieth Mireles
@@ -8,11 +9,11 @@ import infraestructura.dtos.VehiculoDTO;
  */
 public interface IVehiculoDAO {
 
-    public void guardarVehiculo(VehiculoDTO vehiculo);
+    public void guardarVehiculo(Vehiculo vehiculo);
 
-    public VehiculoDTO obtenerVehiculoPlaca(String placa);
+    public Vehiculo obtenerVehiculoPlaca(String placa);
 
-    public void actualizarVehiculo(VehiculoDTO vehiculo);
+    public void actualizarVehiculo(Vehiculo vehiculo);
 
     public void eliminarVehiculo(int idVehiculo);
 }

@@ -4,44 +4,29 @@ package infraestructura.dtos;
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public class ProductoDTO {
-
-    private int codigoProducto;
-    private String nombre;
-    private float precio;
-
-    public ProductoDTO() {
-
+public record ProductoDTO(Long codigoProducto, String nombre, float precio) {
+    public static class Builder {
+        private Long codigoProducto;
+        private String nombre;
+        private float precio;
+        
+        public Builder codigoProducto(Long codigoProducto) {
+            this.codigoProducto = codigoProducto;
+            return this;
+        }
+        
+        public Builder nombre(String nombre) {
+            this.nombre = nombre;
+            return this;
+        }
+        
+        public Builder precio(float precio) {
+            this.precio = precio;
+            return this;
+        }
+        
+        public ProductoDTO build() {
+            return new ProductoDTO(codigoProducto, nombre, precio);
+        }
     }
-
-    public ProductoDTO(int codigoProducto, String nombre, float precio) {
-        this.codigoProducto = codigoProducto;
-        this.nombre = nombre;
-        this.precio = precio;
-    }
-
-    public int getCodigoProducto() {
-        return codigoProducto;
-    }
-
-    public void setCodigoProducto(int codigoProducto) {
-        this.codigoProducto = codigoProducto;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public float getPrecio() {
-        return precio;
-    }
-
-    public void setPrecio(float precio) {
-        this.precio = precio;
-    }
-
 }

@@ -1,0 +1,44 @@
+package negocio.mappers;
+
+import datos.dominio.Vehiculo;
+import infraestructura.dtos.VehiculoDTO;
+
+/**
+ * @author Yulieth Mireles
+ * @author Gael Galaviz
+ */
+public class VehiculoMapper {
+
+    public static VehiculoDTO toDTO(Vehiculo entidad) {
+        if (entidad == null) {
+            return null;
+        }
+        
+        VehiculoDTO dto = new VehiculoDTO.Builder()
+                .idVehiculo(entidad.getIdVehiculo())
+                .marca(entidad.getMarca())
+                .modelo(entidad.getModelo())
+                .anio(entidad.getAnio())
+                .placa(entidad.getPlaca())
+                .condicionVehiculo(entidad.getCondicionVehiculo())
+                .idCliente(entidad.getCliente().getId())
+                .build();
+        
+        return dto;
+    }
+
+    public static Vehiculo toEntity(VehiculoDTO dto) {
+        if (dto == null) {
+            return null;
+        }
+        Vehiculo entidad = new Vehiculo();
+        entidad.setIdVehiculo(dto.idVehiculo());
+        entidad.setMarca(dto.marca());
+        entidad.setModelo(dto.modelo());
+        entidad.setAnio(dto.anio());
+        entidad.setPlaca(dto.placa());
+        entidad.setCondicionVehiculo(dto.condicionVehiculo());
+        return entidad;
+    }
+
+}

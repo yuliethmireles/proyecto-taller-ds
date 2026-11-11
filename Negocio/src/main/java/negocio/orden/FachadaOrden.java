@@ -14,37 +14,37 @@ import negocio.interfacesbos.IVehiculoBO;
  * @author Gael Galaviz
  */
 public class FachadaOrden {
-
-    private final IOrdenServicioBO ordenes;
-    private IClienteBO clientes;
-    private IVehiculoBO vehiculos;
-
-    public FachadaOrden(IOrdenServicioBO ordenes) {
-        this.ordenes = ordenes;
-    }
-
-    public List<ClienteDTO> obtenerClientes(String nombre) {
-        return clientes.buscarCliente(nombre);
-    }
-
-    public List<VehiculoDTO> obtenerVehiculoCliente(int idCliente) {
-        return vehiculos.obtenerVehiculoCliente(idCliente);
-    }
-
-    public void registrarOrden(OrdenServicioDTO orden, VehiculoDTO vehiculo, ClienteDTO cliente) {
-        ordenes.procesarNuevaOrden(orden, vehiculo, cliente);
-    }
-
-    public List<OrdenServicioDTO> obtenerHistorial(int idVehiculo) {
-        return ordenes.obtenerHistorial(idVehiculo);
-    }
-
-    public void actualizarEstado(Estado estadoOrdenServicio, int idOrden) {
-        ordenes.actualizarEstadoOrden(idOrden, estadoOrdenServicio);
-
-    }
-
-    public void cancelarOrden(int idOrden) {
-        ordenes.cancelarOrdenServicio(idOrden);
-    }
+//
+//    private final IOrdenServicioBO ordenes;
+//    private IClienteBO clientes;
+//    private IVehiculoBO vehiculos;
+//
+//    public FachadaOrden(IOrdenServicioBO ordenes) {
+//        this.ordenes = ordenes;
+//    }
+//
+//    public List<ClienteDTO> obtenerClientes(String nombre) {
+//        return clientes.buscarCliente(nombre);
+//    }
+//
+//    public List<VehiculoDTO> obtenerVehiculoCliente(int idCliente) {
+//        return vehiculos.obtenerVehiculoCliente(idCliente);
+//    }
+//
+//    public void registrarOrden(OrdenServicioDTO orden, VehiculoDTO vehiculo, ClienteDTO cliente) {
+//        ordenes.procesarNuevaOrden(orden, vehiculo, cliente);
+//    }
+//
+//    public List<OrdenServicioDTO> obtenerHistorial(int idVehiculo) {
+//        return ordenes.obtenerHistorial(idVehiculo);
+//    }
+//
+//    public void actualizarEstado(Estado estadoOrdenServicio, int idOrden) {
+//        ordenes.actualizarEstadoOrden(idOrden, estadoOrdenServicio);
+//
+//    }
+//
+//    public void cancelarOrden(int idOrden) {
+//        ordenes.cancelarOrdenServicio(idOrden);
+//    }
 }

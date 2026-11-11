@@ -17,7 +17,7 @@ public class OrdenServicio implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_orden")
-    private Integer idOrden;
+    private Long idOrden;
     
 
     @Column(name = "fecha_hora", nullable = false)
@@ -53,11 +53,11 @@ public class OrdenServicio implements Serializable {
         this.usuario = usuario;
     }
 
-    public Integer getIdOrden() {
+    public Long getIdOrden() {
         return idOrden;
     }
 
-    public void setIdOrden(Integer idOrden) {
+    public void setIdOrden(Long idOrden) {
         this.idOrden = idOrden;
     }
 

@@ -1,7 +1,9 @@
 package datos.daos;
 
+import datos.conexion.Conexion;
+import datos.dominio.OrdenServicio;
 import datos.interfacesdaos.IOrdenServicioDAO;
-import infraestructura.dtos.OrdenServicioDTO;
+import javax.persistence.EntityManager;
 
 /**
  * @author Yulieth Mireles
@@ -10,23 +12,90 @@ import infraestructura.dtos.OrdenServicioDTO;
 public class OrdenServicioDAO implements IOrdenServicioDAO {
 
     @Override
-    public void guardarOrden(OrdenServicioDTO ordenServicio) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void guardarOrden(OrdenServicio ordenServicio) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            em.persist(ordenServicio);
+            em.getTransaction().commit();
+        }catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al guardar la Orden",e);
+        } finally {
+            em.close();
+        }
     }
 
     @Override
-    public OrdenServicioDTO consultarPorCodigo(int codigo) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public OrdenServicio consultarPorCodigo(int codigo) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            OrdenServicio inventario = em.find(OrdenServicio.class, codigo);
+            if(inventario==null) {
+                throw new IllegalArgumentException("No existe ninguna orden de servicio con ese codigo");
+            }
+            em.getTransaction().commit();
+            return inventario;
+        }catch(RuntimeException ex) {
+            if(em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al consultar el diagnostico");
+        }finally {
+            em.close();
+        }
     }
 
     @Override
-    public void actualizarOrden(OrdenServicioDTO ordenServicio) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void actualizarOrden(OrdenServicio ordenServicio) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            OrdenServicio os = em.find(OrdenServicio.class, ordenServicio.getIdOrden());
+            if (os == null) {
+                throw new IllegalArgumentException("No existe ningun servicio " + ordenServicio.getIdOrden());
+            }
+            os.setIdOrden(ordenServicio.getIdOrden());
+            os.setFechaHora(ordenServicio.getFechaHora());
+            os.setTipoOrden(ordenServicio.getTipoOrden());
+            os.setUsuario(ordenServicio.getUsuario());
+            os.setVehiculo(ordenServicio.getVehiculo());
+            os.setDiagnostico(ordenServicio.getDiagnostico());
+            os.setEstado(ordenServicio.getEstado());
+            em.merge(os);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al actualizar la orden del servicio", e);
+        }finally {
+            em.close();
+        }
     }
 
     @Override
     public void eliminarOrden(int idOrdenServicio) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            OrdenServicio ordenServicio = em.find(OrdenServicio.class, idOrdenServicio);
+            if(ordenServicio==null) {
+                throw new IllegalArgumentException("No existe ninguna orden: "+ordenServicio.getIdOrden());
+            }
+            em.remove(ordenServicio);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al eliminar la orden", e);
+        } finally {
+            em.close();
+        }
     }
 
 }

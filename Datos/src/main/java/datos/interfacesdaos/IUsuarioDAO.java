@@ -1,5 +1,5 @@
 package datos.interfacesdaos;
-import infraestructura.dtos.UsuarioDTO;
+import datos.dominio.Usuario;
 import java.util.List;
 
 /**
@@ -8,15 +8,15 @@ import java.util.List;
  */
 public interface IUsuarioDAO {
 
-    public void guardarUsuario(UsuarioDTO usuario);
+    public void guardarUsuario(Usuario usuario);
 
-    public UsuarioDTO consultarPorId(int idUsuario);
+    public Usuario consultarPorId(int idUsuario);
 
-    public UsuarioDTO consultarPorCorreo(String correo);
+    public Usuario consultarPorCorreo(String correo);
 
-    public List<UsuarioDTO> consultarPorNombre(String nombre);
+    public List<Usuario> consultarPorNombre(String nombre);
 
-    public void actualizarUsuario(UsuarioDTO usuario);
+    public void actualizarUsuario(Usuario usuario);
 
     public void eliminarUsuario(int idUsuario);
 }

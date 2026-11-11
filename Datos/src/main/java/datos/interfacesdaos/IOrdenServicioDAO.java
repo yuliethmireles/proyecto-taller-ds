@@ -1,6 +1,7 @@
 package datos.interfacesdaos;
 
-import infraestructura.dtos.OrdenServicioDTO;
+import datos.dominio.OrdenServicio;
+
 
 
 /**
@@ -9,11 +10,11 @@ import infraestructura.dtos.OrdenServicioDTO;
  */
 public interface IOrdenServicioDAO {
 
-    public void guardarOrden(OrdenServicioDTO ordenServicio);
+    public void guardarOrden(OrdenServicio ordenServicio);
 
-    public OrdenServicioDTO consultarPorCodigo(int codigo);
+    public OrdenServicio consultarPorCodigo(int codigo);
 
-    public void actualizarOrden(OrdenServicioDTO ordenServicio);
+    public void actualizarOrden(OrdenServicio ordenServicio);
 
     public void eliminarOrden(int idOrdenServicio);
 }

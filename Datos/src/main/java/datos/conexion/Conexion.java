@@ -1,7 +1,5 @@
 package datos.conexion;
 
-
-import java.sql.SQLException;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
@@ -12,14 +10,19 @@ import javax.persistence.Persistence;
  * @author Gael Galaviz
  */
 public class Conexion {
-    private static EntityManager em;
-    public static EntityManager crearConexion() throws SQLException {
-        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("TallerMecanico");
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-        if (em == null) {
-            em =Persistence.createEntityManagerFactory("TallerMecanico").createEntityManager();
-        }
-        return em;
-    }
+    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("TallerMecanico");
 
+    private Conexion() {
+        
+    }
+    
+    public static EntityManager crearConexion(){
+        return emf.createEntityManager();
+    }
+    
+    public static void cerrar() {
+        if(emf!=null && emf.isOpen()) {
+            emf.close();
+        }
+    }
 }

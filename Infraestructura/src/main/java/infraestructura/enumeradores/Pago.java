@@ -1,4 +1,4 @@
-package datos.dominio;
+package infraestructura.enumeradores;
 
 /**
  *

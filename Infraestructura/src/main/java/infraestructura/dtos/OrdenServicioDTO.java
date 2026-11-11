@@ -7,84 +7,60 @@ import java.time.LocalDateTime;
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public class OrdenServicioDTO {
+public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario) {
+    public static class Builder {
+        private Long idOrden;
+        private LocalDateTime fechaHora;
+        private String tipoOrden;
+        private Estado estado;
+        private String diagnostico;
+        private VehiculoDTO vehiculo;
+        private UsuarioDTO usuario;
 
-    private int idOrden;
-    private LocalDateTime fechaHora;
-    private String tipoOrden;
-    private Estado estado;
-    private String diagnostico;
-    private VehiculoDTO vehiculo;
-    private UsuarioDTO usuario;
+        public Builder() {
+            this.fechaHora = LocalDateTime.now();
+            this.estado = Estado.EN_PROCESO;
+        }
 
-    public OrdenServicioDTO() {
+        public Builder idOrden(Long idOrden) {
+            this.idOrden = idOrden;
+            return this;
+        }
 
-    }
+        public Builder fechaHora(LocalDateTime fechaHora) {
+            this.fechaHora = fechaHora;
+            return this;
+        }
 
-    public OrdenServicioDTO(int idOrden, LocalDateTime fechaHora, String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario) {
-        this.idOrden = idOrden;
-        this.fechaHora = fechaHora;
-        this.tipoOrden = tipoOrden;
-        this.estado = estado;
-        this.diagnostico = diagnostico;
-        this.vehiculo = vehiculo;
-        this.usuario = usuario;
-    }
+        public Builder tipoOrden(String tipoOrden) {
+            this.tipoOrden = tipoOrden;
+            return this;
+        }
 
-    public int getIdOrden() {
-        return idOrden;
-    }
+        public Builder estado(Estado estado) {
+            this.estado = estado;
+            return this;
+        }
 
-    public void setIdOrden(int idOrden) {
-        this.idOrden = idOrden;
-    }
+        public Builder diagnostico(String diagnostico) {
+            this.diagnostico = diagnostico;
+            return this;
+        }
 
-    public LocalDateTime getFechaHora() {
-        return fechaHora;
-    }
+        public Builder vehiculo(VehiculoDTO vehiculo) {
+            this.vehiculo = vehiculo;
+            return this;
+        }
 
-    public void setFechaHora(LocalDateTime fechaHora) {
-        this.fechaHora = fechaHora;
-    }
+        public Builder usuario(UsuarioDTO usuario) {
+            this.usuario = usuario;
+            return this;
+        }
+        
+        public OrdenServicioDTO build(){
+            return new OrdenServicioDTO( idOrden, fechaHora, tipoOrden, estado, diagnostico, vehiculo, usuario);
+        }
 
-    public String getTipoOrden() {
-        return tipoOrden;
-    }
-
-    public void setTipoOrden(String tipoOrden) {
-        this.tipoOrden = tipoOrden;
-    }
-
-    public Estado getEstado() {
-        return estado;
-    }
-
-    public void setEstado(Estado estado) {
-        this.estado = estado;
-    }
-
-    public String getDiagnostico() {
-        return diagnostico;
-    }
-
-    public void setDiagnostico(String diagnostico) {
-        this.diagnostico = diagnostico;
-    }
-
-    public VehiculoDTO getVehiculo() {
-        return vehiculo;
-    }
-
-    public void setVehiculo(VehiculoDTO vehiculo) {
-        this.vehiculo = vehiculo;
-    }
-
-    public UsuarioDTO getUsuario() {
-        return usuario;
-    }
-
-    public void setUsuario(UsuarioDTO usuario) {
-        this.usuario = usuario;
     }
 
 }

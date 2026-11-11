@@ -1,6 +1,6 @@
 package datos.interfacesdaos;
 
-import infraestructura.dtos.ProductoDTO;
+import datos.dominio.Producto;
 import java.util.List;
 
 /**
@@ -9,11 +9,11 @@ import java.util.List;
  */
 public interface IProductoDAO {
 
-    public void guardarProducto(ProductoDTO producto);
+    public void guardarProducto(Producto producto);
 
-    public ProductoDTO consultarPorCodigo(int codigo);
+    public Producto consultarPorCodigo(int codigo);
 
-    public List<ProductoDTO> buscarPorNombre(String nombre);
+    public List<Producto> buscarPorNombre(String nombre);
 
-    public void actualizarProducto(ProductoDTO producto);
+    public void actualizarProducto(Producto producto);
 }

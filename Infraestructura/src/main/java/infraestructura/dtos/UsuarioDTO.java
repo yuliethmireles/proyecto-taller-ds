@@ -4,54 +4,36 @@ package infraestructura.dtos;
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public class UsuarioDTO {
-
-    private int idUsuario;
-    private String nombre;
-    private String contrasenia;
-    private String rol;
-
-    public UsuarioDTO() {
-
-    }
-
-    public UsuarioDTO(int idUsuario, String nombre, String contrasenia, String rol) {
-        this.idUsuario = idUsuario;
-        this.nombre = nombre;
-        this.contrasenia = contrasenia;
-        this.rol = rol;
-    }
-
-    public int getIdUsuario() {
-        return idUsuario;
-    }
-
-    public void setIdUsuario(int idUsuario) {
-        this.idUsuario = idUsuario;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getContrasenia() {
-        return contrasenia;
-    }
-
-    public void setContrasenia(String contrasenia) {
-        this.contrasenia = contrasenia;
-    }
-
-    public String getRol() {
-        return rol;
-    }
-
-    public void setRol(String rol) {
-        this.rol = rol;
+public record UsuarioDTO(Long idUsuario, String nombre, String contrasenia, String rol) {
+    public static class Builder {
+        private Long idUsuario;
+        private String nombre;
+        private String contrasenia;
+        private String rol;
+        
+        public Builder idUsuario(Long idUsuario) {
+            this.idUsuario = idUsuario;
+            return this;
+        }
+        
+        public Builder nombre(String nombre) {
+            this.nombre = nombre;
+            return this;
+        }
+        
+        public Builder contrasenia(String contrasenia) {
+            this.contrasenia = contrasenia;
+            return this;
+        }
+        
+        public Builder rol(String rol) {
+            this.rol = rol;
+            return this;
+        }
+        
+        public UsuarioDTO build() {
+            return new UsuarioDTO(idUsuario, nombre, contrasenia, rol);
+        }
     }
 
 }

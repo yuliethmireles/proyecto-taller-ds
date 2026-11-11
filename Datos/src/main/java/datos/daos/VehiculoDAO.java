@@ -1,7 +1,11 @@
 package datos.daos;
 
+import datos.conexion.Conexion;
+import datos.dominio.Cliente;
+import datos.dominio.Vehiculo;
 import datos.interfacesdaos.IVehiculoDAO;
-import infraestructura.dtos.VehiculoDTO;
+import java.util.List;
+import javax.persistence.EntityManager;
 
 /**
  *
@@ -10,23 +14,91 @@ import infraestructura.dtos.VehiculoDTO;
 public class VehiculoDAO implements IVehiculoDAO {
 
     @Override
-    public void guardarVehiculo(VehiculoDTO vehiculo) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void guardarVehiculo(Vehiculo vehiculo) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            if(vehiculo.getCliente()!=null&& vehiculo.getCliente().getId()!=null) {
+                Cliente cliente = em.find(Cliente.class, vehiculo.getCliente().getId());
+                if (cliente == null) {
+                    throw new IllegalArgumentException("No existe el cliente " + vehiculo.getCliente().getId());
+                }
+                vehiculo.setCliente(cliente);
+            }
+            em.persist(vehiculo);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al guardar el vehiculo",e);
+        } finally {
+            em.close();
+        }
     }
 
     @Override
-    public VehiculoDTO obtenerVehiculoPlaca(String placa) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Vehiculo obtenerVehiculoPlaca(String placa) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            List<Vehiculo> resultado = em.createQuery(
+                    "SELECT v FROM Vehiculo v WHERE v.placa = :placa", Vehiculo.class)
+                    .setParameter("placa", placa)
+                    .setMaxResults(1)
+                    .getResultList();
+            return resultado.isEmpty() ? null : resultado.get(0);
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar el vehículo por placa", e);
+        }  finally {
+            em.close();
+        }
     }
 
     @Override
-    public void actualizarVehiculo(VehiculoDTO vehiculo) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void actualizarVehiculo(Vehiculo vehiculo) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Vehiculo v = em.find(Vehiculo.class, vehiculo.getIdVehiculo());
+            if (v == null) {
+                throw new IllegalArgumentException("No existe el vehículo " + vehiculo.getIdVehiculo());
+            }
+            v.setMarca(vehiculo.getMarca());
+            v.setModelo(vehiculo.getModelo());
+            v.setAnio(vehiculo.getAnio());
+            v.setPlaca(vehiculo.getPlaca());
+            v.setCondicionVehiculo(vehiculo.getCondicionVehiculo());
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al actualizar el vehículo", e);
+        }finally {
+            em.close();
+        }
     }
 
     @Override
     public void eliminarVehiculo(int idVehiculo) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Vehiculo v = em.find(Vehiculo.class, idVehiculo);
+            if (v == null) {
+                throw new IllegalArgumentException("No existe el vehículo " + idVehiculo);
+            }
+            em.remove(v);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al eliminar el vehículo", e);
+        } finally {
+            em.close();
+        }
     }
 
 }
