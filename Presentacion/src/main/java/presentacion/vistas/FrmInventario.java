@@ -148,9 +148,9 @@ public class FrmInventario extends JFrame{
             menu.addMouseListener(new MouseAdapter() {
                 public void mouseClicked(MouseEvent e) {
                     dispose();
-                    if (opcione.equals("Menu")) {
-                        new FrmMenu().setVisible(true);
-                    }
+//                    if (opcione.equals("Menu")) {
+//                        new FrmMenu().setVisible(true);
+//                    }
                     if (opcione.equals("Diagnostico Vehiculo")) {
                         new FrmDiagnosticoVehiculo().setVisible(true);
                     }

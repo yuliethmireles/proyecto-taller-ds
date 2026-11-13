@@ -16,6 +16,11 @@
         <module>Negocio</module>
         <module>Datos</module>
         <module>Infraestructura</module>
+        <module>IniciarSesion</module>
+        <module>Cliente</module>
+        <module>Vehiculo</module>
+        <module>Producto</module>
+        <module>Orden</module>
     </modules>
     <dependencies>
         <dependency>

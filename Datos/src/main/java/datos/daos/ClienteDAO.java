@@ -31,7 +31,7 @@ public class ClienteDAO implements IClienteDAO {
     }
 
     @Override
-    public Cliente consultarPorId(int id) {
+    public Cliente consultarPorId(Long id) {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -87,7 +87,7 @@ public class ClienteDAO implements IClienteDAO {
     }
 
     @Override
-    public void eliminarCliente(int idCliente) {
+    public void eliminarCliente(Long idCliente) {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();

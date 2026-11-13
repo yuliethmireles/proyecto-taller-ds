@@ -1,6 +1,5 @@
 package datos.interfacesdaos;
 import datos.dominio.Usuario;
-import java.util.List;
 
 /**
  * @author Yulieth Mireles
@@ -12,9 +11,7 @@ public interface IUsuarioDAO {
 
     public Usuario consultarPorId(int idUsuario);
 
-    public Usuario consultarPorCorreo(String correo);
-
-    public List<Usuario> consultarPorNombre(String nombre);
+    public Usuario consultarPorNombre(String nombre);
 
     public void actualizarUsuario(Usuario usuario);
 

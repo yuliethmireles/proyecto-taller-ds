@@ -36,7 +36,7 @@ public class ClienteBO implements IClienteBO {
     }
 
     @Override
-    public ClienteDTO obtenerClientePorID(int idCliente) throws Exception {
+    public ClienteDTO obtenerClientePorID(Long idCliente) throws Exception {
         Cliente entidad = clienteDAO.consultarPorId(idCliente);
         if(entidad==null) {
             throw new Exception("No se encontro ningun cliente con el ID: "+idCliente);
@@ -56,7 +56,7 @@ public class ClienteBO implements IClienteBO {
     }
 
     @Override
-    public void eliminarCliente(int idCliente) throws Exception{
+    public void eliminarCliente(Long idCliente) throws Exception{
         Cliente entidad = clienteDAO.consultarPorId(idCliente);
         if(entidad==null) {
             throw new Exception("El cliente que desear eliminar no existe");

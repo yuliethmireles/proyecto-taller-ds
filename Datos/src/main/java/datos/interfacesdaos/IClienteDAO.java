@@ -11,12 +11,9 @@ public interface IClienteDAO {
 
     public void guardarCliente(Cliente cliente);
 
-    public Cliente consultarPorId(int id);
-
+    public Cliente consultarPorId(Long id);
     public List<Cliente> buscarPorNombre(String nombre);
-
     public void actualizarCliente(Cliente cliente);
-
-    public void eliminarCliente(int idCliente);
+    public void eliminarCliente(Long idCliente);
 
 }

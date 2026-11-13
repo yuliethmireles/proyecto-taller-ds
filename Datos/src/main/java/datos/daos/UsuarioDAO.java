@@ -5,7 +5,6 @@ import datos.dominio.Usuario;
 import datos.interfacesdaos.IUsuarioDAO;
 import java.util.List;
 import javax.persistence.EntityManager;
-import javax.persistence.TypedQuery;
 
 /**
  *
@@ -47,31 +46,15 @@ public class UsuarioDAO implements IUsuarioDAO {
     }
 
     @Override
-    public Usuario consultarPorCorreo(String correo) {
+    public Usuario consultarPorNombre(String nombre) {
         EntityManager em = Conexion.crearConexion();
         try {
-            em.getTransaction().begin();
-            Usuario usuario = em.find(Usuario.class, correo);
-            if(usuario==null) {
-                throw new IllegalArgumentException("No existe ningun usuario con ese correo");
-            }
-            em.getTransaction().commit();
-            return usuario;
-        }catch(RuntimeException ex) {
-            throw new RuntimeException("Error al consultar al usuario");
-        }
-    }
-
-    @Override
-    public List<Usuario> consultarPorNombre(String nombre) {
-        EntityManager em = Conexion.crearConexion();
-        try {
-            em.getTransaction().begin();
-            String consultaJPQL = "SELECT u FROM Usuario c WHERE u.nombre = :nombre";
-            TypedQuery<Usuario> query = em.createQuery(consultaJPQL, Usuario.class);
-            query.setParameter("nombre", nombre);
-            em.getTransaction().commit();
-            return query.getResultList();
+            List<Usuario> resultado = em.createQuery(
+                "SELECT u FROM Usuario u WHERE u.nombre = :nombre", Usuario.class)
+                .setParameter("nombre", nombre)
+                .setMaxResults(1)
+                .getResultList();
+            return resultado.isEmpty() ? null : resultado.get(0);
         } catch (RuntimeException e) {
             throw new RuntimeException("Error al consultar al usuario por nombre", e);
         }  finally {

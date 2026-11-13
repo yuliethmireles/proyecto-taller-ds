@@ -1,6 +1,7 @@
 package datos.interfacesdaos;
 
 import datos.dominio.OrdenServicio;
+import java.util.List;
 
 
 
@@ -11,10 +12,8 @@ import datos.dominio.OrdenServicio;
 public interface IOrdenServicioDAO {
 
     public void guardarOrden(OrdenServicio ordenServicio);
-
-    public OrdenServicio consultarPorCodigo(int codigo);
-
+    public OrdenServicio consultarPorCodigo(Long codigo);
     public void actualizarOrden(OrdenServicio ordenServicio);
-
-    public void eliminarOrden(int idOrdenServicio);
+    public void eliminarOrden(Long idOrdenServicio);
+    public List<OrdenServicio> consultarPorVehiculo(Long idVehiculo);
 }

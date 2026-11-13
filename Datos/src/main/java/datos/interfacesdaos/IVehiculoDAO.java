@@ -1,6 +1,7 @@
 package datos.interfacesdaos;
 
 import datos.dominio.Vehiculo;
+import java.util.List;
 
 
 /**
@@ -10,10 +11,8 @@ import datos.dominio.Vehiculo;
 public interface IVehiculoDAO {
 
     public void guardarVehiculo(Vehiculo vehiculo);
-
     public Vehiculo obtenerVehiculoPlaca(String placa);
-
     public void actualizarVehiculo(Vehiculo vehiculo);
-
-    public void eliminarVehiculo(int idVehiculo);
+    public void eliminarVehiculo(String placa);
+    public List<Vehiculo> obtenerVehiculoCliente(Long idCliente);
 }

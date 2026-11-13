@@ -1,6 +1,7 @@
 package datos.dominio;
 
 
+import infraestructura.enumeradores.Roles;
 import java.io.Serializable;
 import javax.persistence.*;
 
@@ -23,13 +24,14 @@ public class Usuario implements Serializable {
     @Column(name = "contrasenia", nullable = false)
     private String contrasenia;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "rol", nullable = false)
-    private String rol;
+    private Roles rol;
 
     public Usuario() {
     }
 
-    public Usuario(String nombre, String contrasenia, String rol) {
+    public Usuario(String nombre, String contrasenia, Roles rol) {
         this.nombre = nombre;
         this.contrasenia = contrasenia;
         this.rol = rol;
@@ -59,11 +61,11 @@ public class Usuario implements Serializable {
         this.contrasenia = contrasenia;
     }
 
-    public String getRol() {
+    public Roles getRol() {
         return rol;
     }
 
-    public void setRol(String rol) {
+    public void setRol(Roles rol) {
         this.rol = rol;
     }
     

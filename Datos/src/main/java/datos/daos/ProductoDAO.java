@@ -14,7 +14,7 @@ import javax.persistence.TypedQuery;
 public class ProductoDAO implements IProductoDAO{
 
     @Override
-    public void guardarProducto(Producto producto) {
+    public void guardarProducto(Producto producto)throws Exception {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -32,7 +32,7 @@ public class ProductoDAO implements IProductoDAO{
 
     @Override
     
-    public Producto consultarPorCodigo(int codigo) {
+    public Producto consultarPorCodigo(Long codigo)throws Exception {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -53,7 +53,7 @@ public class ProductoDAO implements IProductoDAO{
     }
 
     @Override
-    public List<Producto> buscarPorNombre(String nombre) {
+    public List<Producto> buscarPorNombre(String nombre) throws Exception{
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -70,7 +70,7 @@ public class ProductoDAO implements IProductoDAO{
     }
 
     @Override
-    public void actualizarProducto(Producto producto) {
+    public void actualizarProducto(Producto producto)throws Exception{
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -88,6 +88,28 @@ public class ProductoDAO implements IProductoDAO{
         }  finally {
             em.close();
         }
+    }
+
+    @Override
+    public void eliminarProducto(Long id) throws Exception {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Producto producto = em.find(Producto.class, id);
+            if(producto==null) {
+                throw new IllegalArgumentException("No existe el producto: "+producto.getNombre());
+            }
+            em.remove(producto);
+            em.getTransaction().commit();
+        } catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al eliminar el producto", e);
+        } finally {
+            em.close();
+        }
+        
     }
     
 }

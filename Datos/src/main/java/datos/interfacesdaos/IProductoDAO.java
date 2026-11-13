@@ -9,11 +9,9 @@ import java.util.List;
  */
 public interface IProductoDAO {
 
-    public void guardarProducto(Producto producto);
-
-    public Producto consultarPorCodigo(int codigo);
-
-    public List<Producto> buscarPorNombre(String nombre);
-
-    public void actualizarProducto(Producto producto);
+    public void guardarProducto(Producto producto)throws Exception;
+    public Producto consultarPorCodigo(Long codigo)throws Exception;
+    public List<Producto> buscarPorNombre(String nombre)throws Exception;
+    public void eliminarProducto(Long id)throws Exception;
+    public void actualizarProducto(Producto producto)throws Exception;
 }

@@ -81,13 +81,13 @@ public class VehiculoDAO implements IVehiculoDAO {
     }
 
     @Override
-    public void eliminarVehiculo(int idVehiculo) {
+    public void eliminarVehiculo(String placa) {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            Vehiculo v = em.find(Vehiculo.class, idVehiculo);
+            Vehiculo v = em.find(Vehiculo.class, placa);
             if (v == null) {
-                throw new IllegalArgumentException("No existe el vehículo " + idVehiculo);
+                throw new IllegalArgumentException("No existe el vehículo " + placa);
             }
             em.remove(v);
             em.getTransaction().commit();
@@ -97,6 +97,23 @@ public class VehiculoDAO implements IVehiculoDAO {
             }
             throw new RuntimeException("Error al eliminar el vehículo", e);
         } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public List<Vehiculo> obtenerVehiculoCliente(Long idCliente) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            List<Vehiculo> resultado = em.createQuery(
+                    "SELECT v FROM Vehiculo v WHERE v.cliente.id = :idCliente", Vehiculo.class)
+                    .setParameter("idCliente", idCliente)
+                    .getResultList();
+            return resultado;
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar el vehículo por placa", e);
+        }  finally {
             em.close();
         }
     }

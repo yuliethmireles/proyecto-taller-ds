@@ -1,15 +1,17 @@
 package infraestructura.dtos;
 
+import infraestructura.enumeradores.Roles;
+
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public record UsuarioDTO(Long idUsuario, String nombre, String contrasenia, String rol) {
+public record UsuarioDTO(Long idUsuario, String nombre, String contrasenia, Roles rol) {
     public static class Builder {
         private Long idUsuario;
         private String nombre;
         private String contrasenia;
-        private String rol;
+        private Roles rol;
         
         public Builder idUsuario(Long idUsuario) {
             this.idUsuario = idUsuario;
@@ -26,7 +28,7 @@ public record UsuarioDTO(Long idUsuario, String nombre, String contrasenia, Stri
             return this;
         }
         
-        public Builder rol(String rol) {
+        public Builder rol(Roles rol) {
             this.rol = rol;
             return this;
         }

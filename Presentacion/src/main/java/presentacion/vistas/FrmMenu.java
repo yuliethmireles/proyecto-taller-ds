@@ -1,5 +1,6 @@
 package presentacion.vistas;
 
+import infraestructura.dtos.UsuarioDTO;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
@@ -24,8 +25,10 @@ import javax.swing.border.LineBorder;
  * @author Yulieth Mireles
  */
 public class FrmMenu extends JFrame{
+    private final UsuarioDTO usuarioActual;
+    private JLabel lblUsuarioActivo;    
     
-    public FrmMenu(){
+    public FrmMenu(UsuarioDTO usuarioActual){
         // Configurarcion de la ventana
         setTitle("TALLER MECANICO");
         setSize(900, 650);
@@ -34,6 +37,7 @@ public class FrmMenu extends JFrame{
         setLayout(new BorderLayout());
         getContentPane().setBackground(Color.white);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
+        this.usuarioActual = usuarioActual;
         
         // Crear panel superior
         JPanel panelE = new JPanel(new BorderLayout());
@@ -44,6 +48,13 @@ public class FrmMenu extends JFrame{
         labelBievenida.setFont(new Font("Segoe UI", Font.BOLD, 28));
         labelBievenida.setForeground(Color.WHITE);
         panelE.add(labelBievenida, BorderLayout.CENTER);
+        
+        lblUsuarioActivo = new JLabel();
+        lblUsuarioActivo.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblUsuarioActivo.setForeground(Color.WHITE);
+        if (usuarioActual != null) {
+            lblUsuarioActivo.setText("Usuario: " + usuarioActual.nombre() + "  |  Rol: " + usuarioActual.rol());
+        }
         
         // Crear panel central
         JPanel panelBotones = new JPanel();
@@ -102,6 +113,7 @@ public class FrmMenu extends JFrame{
         panelBotones.add(fila2);
         panelBotones.add(fila3);
         
+        panelE.add(lblUsuarioActivo, BorderLayout.EAST);
         add(panelE, BorderLayout.NORTH);
         add(panelBotones, BorderLayout.CENTER);
 

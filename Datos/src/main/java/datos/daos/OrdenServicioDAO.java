@@ -3,6 +3,7 @@ package datos.daos;
 import datos.conexion.Conexion;
 import datos.dominio.OrdenServicio;
 import datos.interfacesdaos.IOrdenServicioDAO;
+import java.util.List;
 import javax.persistence.EntityManager;
 
 /**
@@ -29,7 +30,7 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
     }
 
     @Override
-    public OrdenServicio consultarPorCodigo(int codigo) {
+    public OrdenServicio consultarPorCodigo(Long codigo) {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -78,7 +79,7 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
     }
 
     @Override
-    public void eliminarOrden(int idOrdenServicio) {
+    public void eliminarOrden(Long idOrdenServicio) {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -93,6 +94,23 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
                 em.getTransaction().rollback();
             }
             throw new RuntimeException("Error al eliminar la orden", e);
+        } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public List<OrdenServicio> consultarPorVehiculo(Long idVehiculo) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            List<OrdenServicio> entidad = em.createQuery(
+                    "SELECT o FROM OrdenServicio o WHERE o.vehiculo.idVehiculo = :idVehiculo ORDER BY o.fechaHora DESC",
+                    OrdenServicio.class)
+                    .setParameter("idVehiculo", idVehiculo)
+                    .getResultList();
+            return entidad;
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar el historial de órdenes del vehículo", e);
         } finally {
             em.close();
         }
