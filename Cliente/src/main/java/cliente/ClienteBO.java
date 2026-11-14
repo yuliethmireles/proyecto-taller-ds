@@ -28,7 +28,7 @@ public class ClienteBO implements IClienteBO {
 
     @Override
     public void registrarCliente(ClienteDTO dto)throws Exception{
-//        validarCliente(dto);
+        validarCliente(dto);
         Cliente entidad = ClienteMapper.toEntity(dto);
         clienteDAO.guardarCliente(entidad);
     }
@@ -44,7 +44,7 @@ public class ClienteBO implements IClienteBO {
 
     @Override
     public void actualizarCliente(ClienteDTO dto) throws Exception{
-//        validarCliente(dto);
+        validarCliente(dto);
         Cliente clienteActualizar = clienteDAO.consultarPorId(dto.id());
         if(clienteActualizar==null) {
             throw new Exception("El cliente que estas intentando actualizar no existe");
@@ -61,26 +61,33 @@ public class ClienteBO implements IClienteBO {
         }
         clienteDAO.eliminarCliente(idCliente);
     }
+    
+    private void validarCliente(ClienteDTO dto) throws Exception {
+        if(dto==null) {
+            throw new IllegalArgumentException("Los datos del cliente no pueden ser nulos");
+        }
+        if(dto.nombre()==null || dto.nombre().trim().isEmpty()) {
+            throw new Exception("El nombre o razon social del cliente es obligatorio");
+        }
+        if(dto.telefono()==null || dto.telefono().trim().isEmpty()) {
+            throw new Exception("El numero de telefono es obligatorio");
+        }
+        if(!dto.telefono().matches("^[0-9]{10}$")) {
+            throw new Exception("El numero de telefono tiene que contener 10 digitos");
+        }
+        if(dto.correo()==null) {
+            throw new Exception("El correo electronico es obligatorio");
+        }
+        if(!dto.correo().matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[a-zA-Z]{2,}$")) {
+            throw new Exception("El formato del correo electronico es invalido.");
+        }
+    }
 
-   
-//    private void validarCliente(ClienteDTO dto) throws Exception {
-//        if(dto==null) {
-//            throw new IllegalArgumentException("Los datos del cliente no pueden ser nulos");
-//        }
-//        if(dto.getNombre()==null || dto.getNombre().trim().isEmpty()) {
-//            throw new Exception("El nombre o razon social del cliente es obligatorio");
-//        }
-//        if(dto.getTelefono()==null || dto.getTelefono().trim().isEmpty()) {
-//            throw new Exception("El numero de telefono es obligatorio");
-//        }
-//        if(!dto.getTelefono().matches("^[0-9]{10}$")) {
-//            throw new Exception("El numero de telefono tiene que contener 10 digitos");
-//        }
-//        if(dto.getCorreo()==null) {
-//            throw new Exception("El correo electronico es obligatorio");
-//        }
-//        if(!dto.getCorreo().matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[a-zA-Z]{2,}$")) {
-//            throw new Exception("El formato del correo electronico es invalido.");
-//        }
-//    }
+    @Override
+    public List<ClienteDTO> consultarTodos() {
+        List<Cliente> clientes = clienteDAO.consultarTodos();
+        return clientes.stream()
+                .map(ClienteMapper::toDTO)
+                .collect(Collectors.toList());
+    }
 }

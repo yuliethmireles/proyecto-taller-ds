@@ -108,7 +108,7 @@ public class Vehiculo implements Serializable {
 
     @Override
     public String toString() {
-        return "Vehiculo{" + "idVehiculo=" + idVehiculo + ", marca=" + marca + ", modelo=" + modelo + ", placa=" + placa + ", condicionVehiculo=" + condicionVehiculo + '}';
+        return "marca= " + marca + "placa= " + placa;
     }
     
 }

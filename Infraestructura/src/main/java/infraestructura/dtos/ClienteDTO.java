@@ -1,12 +1,15 @@
 package infraestructura.dtos;
 
-import java.util.*;
 
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public record ClienteDTO(Long id, String nombre, String telefono, String correo, String direccion, List<VehiculoDTO> vehiculos) {
+public record ClienteDTO(Long id, String nombre, String telefono, String correo, String direccion) {
+    @Override
+    public String toString() {
+        return nombre;
+    }
     public static Builder builder() {
         return new Builder();
     }
@@ -16,7 +19,6 @@ public record ClienteDTO(Long id, String nombre, String telefono, String correo,
         private String telefono;
         private String correo;
         private String direccion;
-        private List<VehiculoDTO> vehiculos;
         
         public Builder idCliente(Long idCliente) {
             this.id = idCliente;
@@ -43,13 +45,8 @@ public record ClienteDTO(Long id, String nombre, String telefono, String correo,
             return this;
         }
         
-        public Builder vehiculos(List<VehiculoDTO> vehiculos) {
-            this.vehiculos = vehiculos;
-            return this;
-        }
-        
         public ClienteDTO build() {
-            return new ClienteDTO(id, nombre,telefono,correo, direccion,vehiculos);
+            return new ClienteDTO(id, nombre,telefono,correo, direccion);
         }
     }
 }

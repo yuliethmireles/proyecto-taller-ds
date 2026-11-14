@@ -13,6 +13,7 @@ public interface IClienteBO {
     public ClienteDTO obtenerClientePorID(Long idCliente) throws Exception;
     public void actualizarCliente(ClienteDTO dto) throws Exception;
     public void eliminarCliente(Long idCliente) throws Exception;
+    public List<ClienteDTO> consultarTodos();
     
     
     

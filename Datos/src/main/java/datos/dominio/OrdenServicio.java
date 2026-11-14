@@ -19,12 +19,14 @@ public class OrdenServicio implements Serializable {
     @Column(name = "id_orden")
     private Long idOrden;
     
-
     @Column(name = "fecha_hora", nullable = false)
     private LocalDateTime fechaHora;
 
     @Column(name = "tipo_orden", nullable = false)
     private String tipoOrden;
+    
+    @Column(name = "telefono", nullable = false)
+    private String telefono;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "estado", nullable = false)
@@ -36,6 +38,10 @@ public class OrdenServicio implements Serializable {
     @ManyToOne()
     @JoinColumn(name = "id_vehiculo", nullable = false)
     private Vehiculo vehiculo;
+    
+    @ManyToOne()
+    @JoinColumn(name = "id_cliente", nullable = false)
+    private Cliente cliente;
 
     @ManyToOne()
     @JoinColumn(name = "id_usuario", nullable = false)
@@ -44,13 +50,15 @@ public class OrdenServicio implements Serializable {
     public OrdenServicio() {
     }
 
-    public OrdenServicio(LocalDateTime fechaHora, String tipoOrden, Estado estado, String diagnostico, Vehiculo vehiculo, Usuario usuario) {
+    public OrdenServicio(LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, String diagnostico, Vehiculo vehiculo, Usuario usuario, Cliente cliente) {
         this.fechaHora = fechaHora;
         this.tipoOrden = tipoOrden;
+        this.telefono = telefono;
         this.estado = estado;
         this.diagnostico = diagnostico;
         this.vehiculo = vehiculo;
         this.usuario = usuario;
+        this.cliente = cliente;
     }
 
     public Long getIdOrden() {
@@ -107,6 +115,22 @@ public class OrdenServicio implements Serializable {
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
     }
 
     @Override

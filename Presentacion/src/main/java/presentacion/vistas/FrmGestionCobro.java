@@ -1,5 +1,6 @@
 package presentacion.vistas;
 
+import infraestructura.dtos.UsuarioDTO;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -35,8 +36,10 @@ import javax.swing.table.TableRowSorter;
 public class FrmGestionCobro extends JFrame{
     private final JTable tabla;
     private final DefaultTableModel modeloTabla = new DefaultTableModel();
+    private final UsuarioDTO usuarioActual;
+    private JLabel lblUsuarioActivo;   
     
-    public FrmGestionCobro() {
+    public FrmGestionCobro(UsuarioDTO usuarioActual) {
         this.tabla = new JTable();
         
         setTitle("HISTORIAL VENTAS");
@@ -45,6 +48,7 @@ public class FrmGestionCobro extends JFrame{
         setLocationRelativeTo(null);
         getContentPane().setBackground(Color.WHITE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
+        this.usuarioActual = usuarioActual;
 
         configurarMenu();
         setLayout(new BorderLayout());
@@ -59,6 +63,14 @@ public class FrmGestionCobro extends JFrame{
         labelBievenida.setForeground(Color.WHITE);
         labelBievenida.setBorder(new EmptyBorder(0,40,0,0));
         panelE.add(labelBievenida, BorderLayout.CENTER);
+        
+        lblUsuarioActivo = new JLabel();
+        lblUsuarioActivo.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblUsuarioActivo.setForeground(Color.WHITE);
+        if (usuarioActual != null) {
+            lblUsuarioActivo.setText("Usuario: " + usuarioActual.nombre() + "  |  Rol: " + usuarioActual.rol());
+        }
+        panelE.add(lblUsuarioActivo,  BorderLayout.EAST);
 
         // Crear panel central
         JPanel panelCentral = new JPanel();
@@ -134,26 +146,26 @@ public class FrmGestionCobro extends JFrame{
             menu.addMouseListener(new MouseAdapter() {
                 public void mouseClicked(MouseEvent e) {
                     dispose();
-//                    if (opcione.equals("Menu")) {
-//                        new FrmMenu().setVisible(true);
-//                    }
+                    if (opcione.equals("Menu")) {
+                        new FrmMenu(usuarioActual).setVisible(true);
+                    }
                     if (opcione.equals("Diagnostico Vehiculo")) {
-                        new FrmDiagnosticoVehiculo().setVisible(true);
+                        new FrmDiagnosticoVehiculo(usuarioActual).setVisible(true);
                     }
                     if (opcione.equals("Cobro")) {
-                        new FrmGestionCobro().setVisible(true);
+                        new FrmGestionCobro(usuarioActual).setVisible(true);
                     }
                     if (opcione.equals("Inventario")) {
-                        new FrmInventario().setVisible(true);
+                        new FrmInventario(usuarioActual).setVisible(true);
                     }
                     if (opcione.equals("Clientes")) {
-                        new FrmCliente().setVisible(true);
+                        new FrmCliente(usuarioActual).setVisible(true);
                     }
                     if (opcione.equals("Orden Servicio")) {
-                        new FrmOrdenServicio().setVisible(true);
+                        new FrmOrdenServicio(usuarioActual).setVisible(true);
                     }
                     if (opcione.equals("Vehiculos")) {
-                        new FrmVehiculo().setVisible(true);
+                        new FrmVehiculo(usuarioActual).setVisible(true);
                     }
                 }
             });

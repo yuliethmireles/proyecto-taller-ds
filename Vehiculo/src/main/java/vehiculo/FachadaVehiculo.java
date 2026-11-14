@@ -43,6 +43,16 @@ public class FachadaVehiculo implements IFachadaVehiculo{
     public List<VehiculoDTO> obtenerVehiculoCliente(Long idCliente) throws Exception {
         return vehiculos.obtenerVehiculoCliente(idCliente);
     }
+
+    @Override
+    public VehiculoDTO consultarPorId(Long id) throws Exception{
+        return vehiculos.consultarPorId(id);
+    }
+
+    @Override
+    public List<VehiculoDTO> consultarTodos() {
+        return vehiculos.consultarTodos();
+    }
     
 
 }

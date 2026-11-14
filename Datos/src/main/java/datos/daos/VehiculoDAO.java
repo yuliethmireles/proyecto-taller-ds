@@ -6,6 +6,7 @@ import datos.dominio.Vehiculo;
 import datos.interfacesdaos.IVehiculoDAO;
 import java.util.List;
 import javax.persistence.EntityManager;
+import javax.persistence.TypedQuery;
 
 /**
  *
@@ -21,7 +22,7 @@ public class VehiculoDAO implements IVehiculoDAO {
             if(vehiculo.getCliente()!=null&& vehiculo.getCliente().getId()!=null) {
                 Cliente cliente = em.find(Cliente.class, vehiculo.getCliente().getId());
                 if (cliente == null) {
-                    throw new IllegalArgumentException("No existe el cliente " + vehiculo.getCliente().getId());
+                    throw new IllegalArgumentException("No existe el Vehiculo " + vehiculo.getCliente().getId());
                 }
                 vehiculo.setCliente(cliente);
             }
@@ -69,6 +70,10 @@ public class VehiculoDAO implements IVehiculoDAO {
             v.setAnio(vehiculo.getAnio());
             v.setPlaca(vehiculo.getPlaca());
             v.setCondicionVehiculo(vehiculo.getCondicionVehiculo());
+            if (vehiculo.getCliente()!=null && vehiculo.getCliente().getId()!=null) {
+                Cliente c = em.find(Cliente.class, vehiculo.getCliente().getId());
+                v.setCliente(c);
+            }
             em.getTransaction().commit();
         } catch (RuntimeException e) {
             if (em.getTransaction().isActive()) {
@@ -85,11 +90,14 @@ public class VehiculoDAO implements IVehiculoDAO {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            Vehiculo v = em.find(Vehiculo.class, placa);
-            if (v == null) {
-                throw new IllegalArgumentException("No existe el vehículo " + placa);
+            TypedQuery<Vehiculo> query = em.createQuery(
+                "SELECT v FROM Vehiculo v WHERE v.placa = :placa", Vehiculo.class);
+            query.setParameter("placa", placa);
+            List<Vehiculo> resultados = query.getResultList();
+            if (resultados == null) {
+                throw new IllegalArgumentException("No existe el vehículo con placa" + placa);
             }
-            em.remove(v);
+            em.remove(resultados.get(0));
             em.getTransaction().commit();
         } catch (RuntimeException e) {
             if (em.getTransaction().isActive()) {
@@ -113,6 +121,37 @@ public class VehiculoDAO implements IVehiculoDAO {
             return resultado;
         } catch (RuntimeException e) {
             throw new RuntimeException("Error al consultar el vehículo por placa", e);
+        }  finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public Vehiculo consultarPorId(Long id) {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            Vehiculo vehiculo = em.find(Vehiculo.class, id);
+            if(vehiculo==null) {
+                throw new IllegalArgumentException("No existe ningun vehiculo con ese id");
+            }
+            em.getTransaction().commit();
+            return vehiculo;
+        }catch(RuntimeException ex) {
+            throw new RuntimeException("Error al consultar el vehiculo");
+        }
+    }
+
+    @Override
+    public List<Vehiculo> consultarTodos() {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            String jpql =  "SELECT DISTINCT v FROM Vehiculo v ";
+            List<Vehiculo> entidades = em.createQuery(jpql, Vehiculo.class).getResultList();
+            return entidades;
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar los clientes", e);
         }  finally {
             em.close();
         }

@@ -1,34 +1,35 @@
 package orden;
 
+import cliente.ClienteMapper;
+import datos.dominio.Cliente;
 import datos.dominio.OrdenServicio;
 import datos.dominio.Usuario;
 import datos.dominio.Vehiculo;
 import infraestructura.dtos.OrdenServicioDTO;
-import infraestructura.dtos.UsuarioDTO;
-import infraestructura.dtos.VehiculoDTO;
+import iniciarsesion.UsuarioMapper;
+import vehiculo.VehiculoMapper;
 
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public class OrdenServicioMapper {
-    public static OrdenServicioDTO toDTO(OrdenServicio entidad) {
-        return toDTO(entidad, null, null);
-    }
     
-    public static OrdenServicioDTO toDTO(OrdenServicio entidad,VehiculoDTO vehiculo,UsuarioDTO user){
+    public static OrdenServicioDTO toDTO(OrdenServicio entidad){
         if (entidad == null) {
             return null;
         }
         
         OrdenServicioDTO dto = new OrdenServicioDTO.Builder()
                 .idOrden(entidad.getIdOrden())
+                .telefono(entidad.getTelefono())
                 .tipoOrden(entidad.getTipoOrden())
                 .fechaHora(entidad.getFechaHora())
                 .diagnostico(entidad.getDiagnostico())
                 .estado(entidad.getEstado())
-                .vehiculo(vehiculo)
-                .usuario(user)
+                .vehiculo(VehiculoMapper.toDTO(entidad.getVehiculo()))
+                .usuario(UsuarioMapper.toDTO(entidad.getUsuario()))
+                .cliente(ClienteMapper.toDTO(entidad.getCliente()))
                 .build();
         return dto;
         
@@ -38,8 +39,13 @@ public class OrdenServicioMapper {
             return null;
         }
         OrdenServicio entidad = new OrdenServicio();
-        entidad.setIdOrden(dto.idOrden());
+        if (dto.idOrden()!=null&&dto.idOrden()>0) {
+            entidad.setIdOrden(dto.idOrden());
+        } else {
+            entidad.setIdOrden(null);
+        }
         entidad.setFechaHora(dto.fechaHora());
+        entidad.setTelefono(dto.telefono());
         entidad.setTipoOrden(dto.tipoOrden());
         entidad.setEstado(dto.estado());
         entidad.setDiagnostico(dto.diagnostico());
@@ -52,6 +58,11 @@ public class OrdenServicioMapper {
             Usuario usuario = new Usuario();
             usuario.setIdUsuario(dto.usuario().idUsuario());
             entidad.setUsuario(usuario);
+        }
+        if (dto.cliente()!= null && dto.cliente().id()> 0) {
+            Cliente cliente = new Cliente();
+            cliente.setId(dto.cliente().id());
+            entidad.setCliente(cliente);
         }
         return entidad;
     }

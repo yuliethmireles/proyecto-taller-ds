@@ -51,13 +51,28 @@ public class ClienteDAO implements IClienteDAO {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            String consultaJPQL = "SELECT c FROM Cliente c WHERE c.nombre = :nombre";
+            String consultaJPQL = "SELECT c FROM Cliente c WHERE LOWER(c.nombre) LIKE LOWER(:nombre)";
             TypedQuery<Cliente> query = em.createQuery(consultaJPQL, Cliente.class);
-            query.setParameter("nombre", nombre);
+            query.setParameter("nombre","%"+nombre.trim()+"%");
             em.getTransaction().commit();
             return query.getResultList();
         } catch (RuntimeException e) {
             throw new RuntimeException("Error al consultar el cliente por nombre", e);
+        }  finally {
+            em.close();
+        }
+    }
+    
+    @Override
+    public List<Cliente> consultarTodos() {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            String jpql =  "SELECT DISTINCT c FROM Cliente c ";
+            List<Cliente> entidades = em.createQuery(jpql, Cliente.class).getResultList();
+            return entidades;
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar los clientes", e);
         }  finally {
             em.close();
         }
@@ -72,11 +87,10 @@ public class ClienteDAO implements IClienteDAO {
             if(c==null) {
                 throw new IllegalArgumentException("No existe el cliente " + cliente.getId());
             }
-            c.setNombre(c.getNombre());
-            c.setCorreo(c.getDireccion());
-            c.setDireccion(c.getDireccion());
-            c.setTelefono(c.getTelefono());
-            c.setVehiculos(c.getVehiculos());
+            c.setNombre(cliente.getNombre());
+            c.setTelefono(cliente.getTelefono());
+            c.setCorreo(cliente.getCorreo());
+            c.setDireccion(cliente.getDireccion());
             em.merge(c);
             em.getTransaction().commit();
         } catch (RuntimeException e) {

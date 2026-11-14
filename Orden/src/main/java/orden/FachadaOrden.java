@@ -43,8 +43,8 @@ public class FachadaOrden implements IFachadaOrden{
     }
 
     @Override 
-    public void registrarOrden(OrdenServicioDTO orden, VehiculoDTO vehiculo, ClienteDTO cliente) throws Exception{ 
-        ordenes.procesarNuevaOrden(orden, vehiculo, cliente);
+    public void registrarOrden(OrdenServicioDTO orden) throws Exception{ 
+        ordenes.procesarNuevaOrden(orden);
     }
 
     @Override

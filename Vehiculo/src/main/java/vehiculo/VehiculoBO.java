@@ -35,9 +35,14 @@ public class VehiculoBO implements IVehiculoBO {
 
     @Override
     public void actualizarVehiculo(VehiculoDTO vehiculo) throws Exception{
-        Vehiculo clienteVehiculo = vehiculoDAO.obtenerVehiculoPlaca(vehiculo.placa());
-        if(clienteVehiculo==null) {
+        Vehiculo vehiculoExistente = vehiculoDAO.consultarPorId(vehiculo.idCliente());
+        if(vehiculoExistente==null) {
             throw new Exception("El vehiculo que estas intentando actualizar no existe");
+        }
+        
+        Vehiculo entidadPlaca = vehiculoDAO.obtenerVehiculoPlaca(vehiculo.placa());
+        if(entidadPlaca!=null && !entidadPlaca.getIdVehiculo().equals(vehiculo.idVehiculo())) {
+            throw new Exception("Ya existe otro vehiculo registrado con esa paca");
         }
         Vehiculo entidad = VehiculoMapper.toEntity(vehiculo);
         vehiculoDAO.actualizarVehiculo(entidad);
@@ -59,6 +64,23 @@ public class VehiculoBO implements IVehiculoBO {
             throw new Exception("No se encontro ningun vehiculo con el cliente: "+idCliente);
         }
         return entidad.stream().map(VehiculoMapper::toDTO).collect(Collectors.toList());
+    }
+
+    @Override
+    public VehiculoDTO consultarPorId(Long id) throws Exception{
+        Vehiculo entidad = vehiculoDAO.consultarPorId(id);
+        if(entidad==null) {
+            throw new Exception("No se encontro ningun vehiculo con el ID: "+id);
+        }
+        return VehiculoMapper.toDTO(entidad);
+    }
+
+    @Override
+    public List<VehiculoDTO> consultarTodos() {
+        List<Vehiculo> vehiculos = vehiculoDAO.consultarTodos();
+        return vehiculos.stream()
+                .map(VehiculoMapper::toDTO)
+                .collect(Collectors.toList());
     }
 
 }

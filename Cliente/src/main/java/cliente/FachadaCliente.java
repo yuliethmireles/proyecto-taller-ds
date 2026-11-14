@@ -43,6 +43,11 @@ public class FachadaCliente implements IFachadaCliente{
     public void eliminarCliente(Long idCliente)  throws Exception{
         clientes.eliminarCliente(idCliente);
     }
+
+    @Override
+    public List<ClienteDTO> consultarTodos() {
+        return clientes.consultarTodos();
+    }
     
 
 }

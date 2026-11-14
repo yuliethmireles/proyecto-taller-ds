@@ -13,5 +13,6 @@ public interface IFachadaCliente {
     public List<ClienteDTO> buscarCliente(String nombre) throws Exception;
     public void actualizarCliente(ClienteDTO dto) throws Exception;
     public void eliminarCliente(Long idCliente) throws Exception;
+    public List<ClienteDTO> consultarTodos();
     
 }

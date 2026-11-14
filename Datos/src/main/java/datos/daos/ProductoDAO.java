@@ -78,7 +78,6 @@ public class ProductoDAO implements IProductoDAO{
             if (prod == null) {
                 throw new IllegalArgumentException("No existe ningun producto de codigo: " + producto.getCodigoProducto());
             }
-            prod.setCodigoProducto(producto.getCodigoProducto());
             prod.setNombre(producto.getNombre());
             prod.setPrecio(producto.getPrecio());
             em.merge(prod);

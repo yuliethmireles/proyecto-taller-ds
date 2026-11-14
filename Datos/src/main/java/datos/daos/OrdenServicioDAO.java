@@ -59,11 +59,11 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
             if (os == null) {
                 throw new IllegalArgumentException("No existe ningun servicio " + ordenServicio.getIdOrden());
             }
-            os.setIdOrden(ordenServicio.getIdOrden());
             os.setFechaHora(ordenServicio.getFechaHora());
             os.setTipoOrden(ordenServicio.getTipoOrden());
             os.setUsuario(ordenServicio.getUsuario());
             os.setVehiculo(ordenServicio.getVehiculo());
+            os.setCliente(ordenServicio.getCliente());
             os.setDiagnostico(ordenServicio.getDiagnostico());
             os.setEstado(ordenServicio.getEstado());
             em.merge(os);

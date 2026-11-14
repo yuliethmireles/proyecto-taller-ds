@@ -40,7 +40,6 @@ public class FrmLogin extends JFrame{
     private JTextField txtUsuario = new JTextField();
     private JPasswordField txtContrasenia = new JPasswordField();
     private JComboBox<Roles> cbxRoles = new JComboBox<>();
-    private JTextField txtRol = new JTextField();
     private final IFachadaInicioSesion inicioSesion;
     
     public FrmLogin(){
@@ -113,14 +112,10 @@ public class FrmLogin extends JFrame{
             }
             try {
                 UsuarioDTO usuarioNuevo = new UsuarioDTO(null, nombre, contrasenia, rolSeleccionado);
-
                 inicioSesion.registraUsuario(usuarioNuevo);
-
                 JOptionPane.showMessageDialog(this, "Empleado registrado correctamente.", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
-
                 new FrmLogin().setVisible(true);
                 this.dispose();
-
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al registrar", JOptionPane.ERROR_MESSAGE);
             }

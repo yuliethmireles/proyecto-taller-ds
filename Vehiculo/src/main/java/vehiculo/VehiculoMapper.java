@@ -1,5 +1,6 @@
 package vehiculo;
 
+import datos.dominio.Cliente;
 import datos.dominio.Vehiculo;
 import infraestructura.dtos.VehiculoDTO;
 
@@ -32,12 +33,21 @@ public class VehiculoMapper {
             return null;
         }
         Vehiculo entidad = new Vehiculo();
-        entidad.setIdVehiculo(dto.idVehiculo());
+        if (dto.idVehiculo()!=null&&dto.idVehiculo()>0) {
+            entidad.setIdVehiculo(dto.idVehiculo());
+        }else {
+            entidad.setIdVehiculo(null);
+        }
         entidad.setMarca(dto.marca());
         entidad.setModelo(dto.modelo());
         entidad.setAnio(dto.anio());
         entidad.setPlaca(dto.placa());
         entidad.setCondicionVehiculo(dto.condicionVehiculo());
+        if(dto.idCliente()!=null && dto.idCliente()>0){
+            Cliente c = new Cliente();
+            c.setId(dto.idCliente());
+            entidad.setCliente(c);
+        }
         return entidad;
     }
 

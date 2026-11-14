@@ -80,9 +80,8 @@ public class InventarioDAO implements IInventarioDAO {
             if(i==null) {
                 throw new IllegalArgumentException("No existe el inventario " + inventario.getCodigoInventario());
             }
-            i.setCodigoInventario(i.getCodigoInventario());
-            i.setProducto(i.getProducto());
-            i.setCantidadProducto(i.getCantidadProducto());
+            i.setProducto(inventario.getProducto());
+            i.setCantidadProducto(inventario.getCantidadProducto());
             em.merge(i);
             em.getTransaction().commit();
         } catch (RuntimeException e) {

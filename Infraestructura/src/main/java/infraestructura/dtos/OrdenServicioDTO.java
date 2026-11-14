@@ -7,15 +7,17 @@ import java.time.LocalDateTime;
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario) {
+public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario, ClienteDTO cliente) {
     public static class Builder {
         private Long idOrden;
         private LocalDateTime fechaHora;
         private String tipoOrden;
+        private String telefono;
         private Estado estado;
         private String diagnostico;
         private VehiculoDTO vehiculo;
         private UsuarioDTO usuario;
+        private ClienteDTO cliente;
 
         public Builder() {
             this.fechaHora = LocalDateTime.now();
@@ -57,8 +59,18 @@ public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String ti
             return this;
         }
         
+        public Builder cliente(ClienteDTO cliente) {
+            this.cliente = cliente;
+            return this;
+        }
+        
+        public Builder telefono(String telefono) {
+            this.telefono = telefono;
+            return this;
+        }
+        
         public OrdenServicioDTO build(){
-            return new OrdenServicioDTO( idOrden, fechaHora, tipoOrden, estado, diagnostico, vehiculo, usuario);
+            return new OrdenServicioDTO( idOrden, fechaHora, telefono,tipoOrden,estado, diagnostico, vehiculo, usuario, cliente);
         }
 
     }

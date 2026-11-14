@@ -2,19 +2,14 @@ package cliente;
 
 import datos.dominio.Cliente;
 import infraestructura.dtos.ClienteDTO;
-import infraestructura.dtos.VehiculoDTO;
-import java.util.List;
 
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public class ClienteMapper {
-    public static ClienteDTO toDTO(Cliente entidad) {
-        return toDTO(entidad, List.of());
-    }
-//    
-    public static ClienteDTO toDTO(Cliente entidad, List<VehiculoDTO> vehiculos){
+    
+    public static ClienteDTO toDTO(Cliente entidad){
         if (entidad == null) {
             return null;
         }
@@ -25,7 +20,6 @@ public class ClienteMapper {
                 .telefono(entidad.getTelefono())
                 .correo(entidad.getCorreo())
                 .direccion(entidad.getDireccion())
-                .vehiculos(vehiculos != null ? vehiculos:List.of())
                 .build();
         return dto;
         

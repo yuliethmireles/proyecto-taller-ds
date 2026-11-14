@@ -32,6 +32,9 @@ public class Cliente implements Serializable {
 
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
     private List<Vehiculo> vehiculos;
+    
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
+    private List<OrdenServicio> ordenServicio;
 
     public Cliente() {
     }
@@ -91,8 +94,16 @@ public class Cliente implements Serializable {
         this.vehiculos = vehiculos;
     }
 
+    public List<OrdenServicio> getOrdenServicio() {
+        return ordenServicio;
+    }
+
+    public void setOrdenServicio(List<OrdenServicio> ordenServicio) {
+        this.ordenServicio = ordenServicio;
+    }
+
     @Override
     public String toString() {
-        return "Cliente{" + "id=" + id + ", nombre=" + nombre + ", telefono=" + telefono + ", correo=" + correo + ", direccion=" + direccion + '}';
+        return nombre;
     }
 }

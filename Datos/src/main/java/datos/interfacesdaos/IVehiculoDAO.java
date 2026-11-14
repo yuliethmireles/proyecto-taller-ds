@@ -15,4 +15,6 @@ public interface IVehiculoDAO {
     public void actualizarVehiculo(Vehiculo vehiculo);
     public void eliminarVehiculo(String placa);
     public List<Vehiculo> obtenerVehiculoCliente(Long idCliente);
+    public Vehiculo consultarPorId(Long id);
+    public List<Vehiculo> consultarTodos();
 }

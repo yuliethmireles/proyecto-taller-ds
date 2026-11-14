@@ -7,6 +7,10 @@ import infraestructura.enumeradores.CondicionVehiculo;
  * @author Gael Galaviz
  */
 public record VehiculoDTO(Long idVehiculo, String marca, String modelo, int anio, String placa, CondicionVehiculo condicionVehiculo, Long idCliente) {
+    @Override
+    public String toString() {
+        return "marca= " + marca + "placa= " + placa;
+    }
     public static class Builder {
         private Long idVehiculo;
         private String marca;

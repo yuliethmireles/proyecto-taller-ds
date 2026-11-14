@@ -10,10 +10,10 @@ import java.util.List;
 public interface IClienteDAO {
 
     public void guardarCliente(Cliente cliente);
-
     public Cliente consultarPorId(Long id);
     public List<Cliente> buscarPorNombre(String nombre);
     public void actualizarCliente(Cliente cliente);
     public void eliminarCliente(Long idCliente);
+    public List<Cliente> consultarTodos();
 
 }

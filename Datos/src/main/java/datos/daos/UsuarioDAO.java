@@ -71,7 +71,6 @@ public class UsuarioDAO implements IUsuarioDAO {
             if(u==null) {
                 throw new IllegalArgumentException("No existe el usuario " + usuario.getIdUsuario());
             }
-            u.setIdUsuario(usuario.getIdUsuario());
             u.setNombre(usuario.getNombre());
             u.setContrasenia(usuario.getContrasenia());
             u.setRol(usuario.getRol());

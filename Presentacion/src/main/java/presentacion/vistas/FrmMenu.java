@@ -88,25 +88,25 @@ public class FrmMenu extends JFrame{
         
         // Creacion de eventos
         botonOrdenServicio.addActionListener(e -> {
-            new FrmOrdenServicio().setVisible(true); dispose();
+            new FrmOrdenServicio(usuarioActual).setVisible(true); dispose();
         });
         botonClientes.addActionListener(e -> {
-            new FrmCliente().setVisible(true);dispose();
+            new FrmCliente(usuarioActual).setVisible(true);dispose();
         });
         botonVehiculo.addActionListener(e -> {
-            new FrmVehiculo().setVisible(true);dispose();
+            new FrmVehiculo(usuarioActual).setVisible(true);dispose();
         });
         botonDiagnosticoVehiculo.addActionListener(e -> {
-            new FrmDiagnosticoVehiculo().setVisible(true);dispose();
+            new FrmDiagnosticoVehiculo(usuarioActual).setVisible(true);dispose();
         });
         botonGestionCobro.addActionListener(e -> {
-            new FrmGestionCobro().setVisible(true);dispose();
+            new FrmGestionCobro(usuarioActual).setVisible(true);dispose();
         });
         botonManejoInventario.addActionListener(e -> {
-            new FrmInventario().setVisible(true);dispose();
+            new FrmInventario(usuarioActual).setVisible(true);dispose();
         });
         botonHistorialVentas.addActionListener(e -> {
-            new FrmHistorialVentas().setVisible(true);dispose();
+            new FrmHistorialVentas(usuarioActual).setVisible(true);dispose();
         });
         
         panelBotones.add(fila1);
