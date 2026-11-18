@@ -1,7 +1,6 @@
 package negocio.mappers;
 import datos.dominio.Inventario;
 import infraestructura.dtos.InventarioDTO;
-import infraestructura.dtos.ProductoDTO;
 
 /**
  * @author Yulieth Mireles
@@ -12,13 +11,13 @@ public class InventarioMapper {
         if (entidad == null) {
             return null;
         }
-        
-        ProductoDTO producto = (entidad.getProducto()!=null)
-                ? ProductoMapper.toDTO(entidad.getProducto()):null;
+//        
+//        ProductoDTO producto = (entidad.getProducto()!=null)
+//                ? ProductoMapper.toDTO(entidad.getProducto()):null;
         
         InventarioDTO dto = new InventarioDTO.Builder()
                 .codigoInventario(entidad.getCodigoInventario())
-                .producto(producto)
+//                .producto(producto)
                 .cantidadProducto(entidad.getCantidadProducto())
                 .build();
         return dto;
@@ -30,7 +29,7 @@ public class InventarioMapper {
         }
         Inventario entidad = new Inventario();
         entidad.setCodigoInventario(dto.codigoInventario());
-        entidad.setProducto(ProductoMapper.toEntity(dto.producto()));
+//        entidad.setProducto(ProductoMapper.toEntity(dto.producto()));
         entidad.setCantidadProducto(dto.cantidadProducto());
         return entidad;
     }

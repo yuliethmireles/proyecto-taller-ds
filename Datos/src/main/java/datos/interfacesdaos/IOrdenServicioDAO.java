@@ -16,4 +16,5 @@ public interface IOrdenServicioDAO {
     public void actualizarOrden(OrdenServicio ordenServicio);
     public void eliminarOrden(Long idOrdenServicio);
     public List<OrdenServicio> consultarPorVehiculo(Long idVehiculo);
+    public List<OrdenServicio> consultarTodos();
 }

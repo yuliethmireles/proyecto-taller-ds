@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
  * @author Gael Galaviz
  */
 public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario, ClienteDTO cliente) {
+
     public static class Builder {
         private Long idOrden;
         private LocalDateTime fechaHora;

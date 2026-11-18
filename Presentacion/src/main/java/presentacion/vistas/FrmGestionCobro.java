@@ -1,6 +1,10 @@
 package presentacion.vistas;
 
+import cliente.FachadaCliente;
+import cliente.IFachadaCliente;
+import infraestructura.dtos.OrdenServicioDTO;
 import infraestructura.dtos.UsuarioDTO;
+import infraestructura.enumeradores.Estado;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -9,6 +13,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.List;
+import java.util.stream.Stream;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -17,6 +23,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -28,19 +35,25 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
+import orden.FachadaOrden;
+import orden.IFachadaOrden;
 
 /**
  *
  * @author Yulieth Mireles
  */
 public class FrmGestionCobro extends JFrame{
+    private final IFachadaCliente clienteFachada = new FachadaCliente();
+    private final IFachadaOrden ordenFachada = new FachadaOrden();
     private final JTable tabla;
     private final DefaultTableModel modeloTabla = new DefaultTableModel();
     private final UsuarioDTO usuarioActual;
-    private JLabel lblUsuarioActivo;   
+    private JLabel lblUsuarioActivo;  
+    private List<OrdenServicioDTO> listaOrdenesPendientes;
     
     public FrmGestionCobro(UsuarioDTO usuarioActual) {
         this.tabla = new JTable();
+        
         
         setTitle("HISTORIAL VENTAS");
         setSize(900, 650);
@@ -49,7 +62,6 @@ public class FrmGestionCobro extends JFrame{
         getContentPane().setBackground(Color.WHITE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.usuarioActual = usuarioActual;
-
         configurarMenu();
         setLayout(new BorderLayout());
         
@@ -81,7 +93,8 @@ public class FrmGestionCobro extends JFrame{
         String[] columnas = {"Servicio", "Refacciones","Cantidad","Costo","Total a Pagar"};
         modeloTabla.setColumnIdentifiers(columnas);
         tabla.setModel(modeloTabla);
-        
+        cargarOrdenesPendientes();
+
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modeloTabla);
         tabla.setRowSorter(sorter);
         
@@ -130,9 +143,53 @@ public class FrmGestionCobro extends JFrame{
         add(panelCentral, BorderLayout.CENTER);
         
         botonCobro.addActionListener(e->{
-            new FrmProcesarCobro().setVisible(true);
+            int filaVista = tabla.getSelectedRow();
+            if (filaVista == -1) {
+                JOptionPane.showMessageDialog(this, "Selecciona una orden de la tabla primero.",
+                        "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            int filaModelo = tabla.convertRowIndexToModel(filaVista);
+            OrdenServicioDTO ordenSeleccionada = listaOrdenesPendientes.get(filaModelo);
+            new FrmProcesarCobro(usuarioActual, ordenSeleccionada).setVisible(true);
+            dispose();
         });
     }
+    
+    private void cargarOrdenesPendientes(){
+        modeloTabla.setRowCount(0);
+        try {
+           listaOrdenesPendientes = clienteFachada.consultarTodos().stream()
+                   .flatMap(c -> {
+                       try {
+                           return ordenFachada.obtenerVehiculosCliente(c.id()).stream();
+                    } catch (Exception ex) {
+                           return Stream.empty();
+                       }
+                   })
+                   .flatMap(v -> {
+               try {
+                   return ordenFachada.obtenerHistorial(v.idVehiculo()).stream();
+               } catch (Exception ex) {
+                   return Stream.empty();
+                   
+               }
+           })
+                   .filter(o -> o.estado() == Estado.EN_PROCESO)
+                   .toList();
+           
+                   listaOrdenesPendientes.forEach(o -> modeloTabla.addRow(new Object[]{
+                       o.tipoOrden(), "N/A", 1, "$0.00", "$0,00"
+                   }));
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error al cargar ordenes: " + ex.getMessage());
+        }
+        
+        
+    }
+    
+    
 
     private void configurarMenu() {
         JMenuBar barraMenu = new JMenuBar();

@@ -15,15 +15,15 @@ public class OrdenDiagnosticoMapper {
             
         }
         
-        VehiculoDTO vehiculo = (entidad.getVehiculo()!=null)
-                ? VehiculoMapper.toDTO(entidad.getVehiculo()):null;
+//        VehiculoDTO vehiculo = (entidad.getVehiculo()!=null)
+//                ? VehiculoMapper.toDTO(entidad.getVehiculo()):null;
         
         OrdenDiagnosticoDTO dto = new OrdenDiagnosticoDTO.Builder()
                 .idDiagnostico(entidad.getIdDiagnostico())
-                .vehiculo(vehiculo)
-                .fecha(entidad.getFecha())
-                .diagnostico(entidad.getDiagnostico())
-                .estado(entidad.getEstado())
+////                .vehiculo(vehiculo)
+//                .fecha(entidad.getFecha())
+//                .diagnostico(entidad.getDiagnostico())
+//                .estado(entidad.getEstado())
                 .build();
         return dto;
     } 
@@ -34,10 +34,10 @@ public class OrdenDiagnosticoMapper {
         }
         OrdenDiagnostico entidad = new OrdenDiagnostico();
         entidad.setIdDiagnostico(dto.idDiagnostico());
-        entidad.setVehiculo(VehiculoMapper.toEntity(dto.vehiculo()));
-        entidad.setFecha(dto.fecha());
-        entidad.setDiagnostico(dto.diagnostico());
-        entidad.setEstado(dto.estado());
+//        entidad.setVehiculo(VehiculoMapper.toEntity(dto.vehiculo()));
+//        entidad.setFecha(dto.fecha());
+//        entidad.setDiagnostico(dto.diagnostico());
+//        entidad.setEstado(dto.estado());
         return entidad;
     }
     

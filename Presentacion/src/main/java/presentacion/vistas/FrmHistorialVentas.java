@@ -1,14 +1,22 @@
 package presentacion.vistas;
 
 import infraestructura.dtos.UsuarioDTO;
+import infraestructura.dtos.VentaDTO;
+import infraestructura.enumeradores.Pago;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -17,10 +25,12 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.SwingConstants;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import javax.swing.border.CompoundBorder;
@@ -30,17 +40,20 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
+import venta.FachadaVenta;
+import venta.IFachadaVenta;
 
 /**
  *
  * @author Yulieth Mireles
  */
 public class FrmHistorialVentas extends JFrame{
-    
+    private final IFachadaVenta ventaFachada = new FachadaVenta();
     private final JTable tabla;
     private final DefaultTableModel modeloTabla = new DefaultTableModel();
     private final UsuarioDTO usuarioActual;
-    private JLabel lblUsuarioActivo;   
+    private final JLabel lblUsuarioActivo;   
+    private final JTextField textoBuscar = new JTextField();
     
     public FrmHistorialVentas(UsuarioDTO usuarioActual) {
         this.tabla = new JTable();
@@ -86,7 +99,6 @@ public class FrmHistorialVentas extends JFrame{
         panelBusqueda.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
         panelBusqueda.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        JTextField textoBuscar = new JTextField();
         textoBuscar.setFont(new Font("Segoe UI", Font.BOLD, 20));
         textoBuscar.setBackground(new Color(230,230,230));
         textoBuscar.setForeground(new Color(50,50,50));
@@ -95,22 +107,12 @@ public class FrmHistorialVentas extends JFrame{
             new EmptyBorder(8,15,8,15)
         ));
         
-        JButton botonAgregar = crearBoton("Buscar");
-        botonAgregar.setPreferredSize(new Dimension(100,40));
-        botonAgregar.setFont(new Font("Segoe UI", Font.BOLD, 20));
-        botonAgregar.setBackground(new Color(220,220,220));
-        botonAgregar.setForeground(Color.BLACK);
-        botonAgregar.setFocusPainted(false);
-        botonAgregar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        botonAgregar.setBorder(new LineBorder(new Color(200,200,200),1,true));
-       
         panelBusqueda.add(textoBuscar, BorderLayout.CENTER);
-        panelBusqueda.add(botonAgregar, BorderLayout.EAST);
         
-        String[] columnas = {"Hora", "T. Credito","T. Debito","Efectivo","Servicio"};
+        String[] columnas = {"Hora", "T. Credito","T. Debito","Efectivo","Transferencia","Servicio"};
         modeloTabla.setColumnIdentifiers(columnas);
         tabla.setModel(modeloTabla);
-        
+        cargarHistorialVentas();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modeloTabla);
         tabla.setRowSorter(sorter);
         
@@ -145,9 +147,60 @@ public class FrmHistorialVentas extends JFrame{
         panelCentral.add(scrollTabla);
         panelCentral.add(Box.createVerticalStrut(15));
         
+        textoBuscar.addKeyListener(new KeyAdapter(){
+            @Override
+            public void keyReleased(KeyEvent evt) {
+                txtBuscarKeyReleased(evt);
+            }
+        });
+        
         add(panelE, BorderLayout.NORTH);
         add(panelCentral, BorderLayout.CENTER);
         
+    }
+    
+    private void cargarHistorialVentas(){
+        modeloTabla.setRowCount(0);
+        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        
+        try {
+            List<VentaDTO> ventas = ventaFachada.consultarVentas();
+            for (VentaDTO v : ventas) {
+                String fechaHora = "N/A";
+                if (v.fecha() != null) {
+                    fechaHora = v.fecha().format(formatoHora);
+                }
+                String montoFormateado = String.format("$%.2f", v.total());
+                String tarjetaCredito = "-";
+                if (v.metodoPago() == Pago.TARJETA_CREDITO) {
+                    tarjetaCredito = montoFormateado;
+                    
+                }
+                String tarjetaDebito = "-";
+                if (v.metodoPago() == Pago.TARJETA_DEBITO) {
+                    tarjetaDebito = montoFormateado;
+                    
+                }
+                
+                String efectivo = "-";
+                if (v.metodoPago() == Pago.EFECTIVO) {
+                    efectivo = montoFormateado;
+                }
+                
+                String transferencia = "-";
+                if (v.metodoPago() == Pago.TRANSFERENCIA) {
+                    transferencia = montoFormateado;
+                }
+                String servicio = "N/A";
+                if (v.orden() != null && v.orden().tipoOrden() != null) {
+                    servicio = v.orden().tipoOrden();
+                }
+                modeloTabla.addRow(new Object[]{fechaHora, tarjetaCredito, tarjetaDebito, efectivo, transferencia, servicio});
+            }
+            
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error al cargar historial: " + ex.getMessage());
+        }
     }
 
     private void configurarMenu() {
@@ -192,14 +245,12 @@ public class FrmHistorialVentas extends JFrame{
 
     }
     
-    private JButton crearBoton(String texto) {
-        JButton boton = new JButton(texto);
-        boton.setBackground(Color.BLACK);
-        boton.setForeground(Color.WHITE);
-        boton.setFocusPainted(false);
-        boton.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        return boton;
+    private void txtBuscarKeyReleased(KeyEvent evt) {
+        String criterioBusqueda = textoBuscar.getText().trim();
+        DefaultTableModel modeloObtenido = (DefaultTableModel) tabla.getModel();
+        TableRowSorter<DefaultTableModel> ordenador = new TableRowSorter<>(modeloObtenido);
+        tabla.setRowSorter(ordenador);
+        ordenador.setRowFilter(RowFilter.regexFilter("(?i)"+criterioBusqueda));
     }
     
 }

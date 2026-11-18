@@ -12,5 +12,7 @@ public interface IOrdenServicioBO {
     public void actualizarEstadoOrden(Long idOrden, Estado estadoOrdenServicio) throws Exception;
     public List<OrdenServicioDTO> obtenerHistorial(Long idVehiculo) throws Exception;
     public void cancelarOrdenServicio(Long idOrden) throws Exception;
+    public List<OrdenServicioDTO> consultarTodos();
+    public void actualizarOrden(OrdenServicioDTO ordenServicio)throws Exception;
 }
 

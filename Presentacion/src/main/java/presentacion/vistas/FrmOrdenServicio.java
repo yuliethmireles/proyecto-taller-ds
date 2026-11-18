@@ -6,7 +6,6 @@ import infraestructura.dtos.ClienteDTO;
 import infraestructura.dtos.OrdenServicioDTO;
 import infraestructura.dtos.UsuarioDTO;
 import infraestructura.dtos.VehiculoDTO;
-import infraestructura.enumeradores.CondicionVehiculo;
 import infraestructura.enumeradores.Estado;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -15,17 +14,26 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.HeadlessException;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JOptionPane;
@@ -57,6 +65,8 @@ public class FrmOrdenServicio extends JFrame {
     private final IFachadaOrden ordenServicio;
     private final UsuarioDTO usuarioActual;
     private JLabel lblUsuarioActivo;   
+    private List<ClienteDTO> listarClientes = new ArrayList<>();
+    private OrdenServicioDTO ordenSeleccionada = null;
     
     public FrmOrdenServicio(UsuarioDTO usuarioActual) {
         
@@ -100,13 +110,8 @@ public class FrmOrdenServicio extends JFrame {
         panelCentral.setBorder(BorderFactory.createEmptyBorder(40, 50, 40, 50));
         
         JPanel panelTipoOrden = crearPanel("Tipo de Orden", cbxTipoServicio);
-        
-        cargarClientes();
         JPanel panelNombre = crearPanel("Nombre Cliente", cbxNombreCliente);
-        
-        cargarVehiculos();
         JPanel panelVehiculo = crearPanel("Vehiculo", cbxVehiculo);
-        
         JPanel panelTelefono = crearPanel("Telefono", txtTelefono);
                 
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -147,15 +152,128 @@ public class FrmOrdenServicio extends JFrame {
         add(panelCentral, BorderLayout.CENTER);
         
         botonBuscar.addActionListener(e->{
-        
+            ClienteDTO cliente =  (ClienteDTO) cbxNombreCliente.getSelectedItem();
+            if (cliente==null) {
+                JOptionPane.showMessageDialog(this, "Seleccione un cliente para verificar sus ordenes", "Aviso", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            try {
+                List<OrdenServicioDTO> historialOrdenes = ordenServicio.consultarTodos();
+                List<OrdenServicioDTO> listaOrdenes = new ArrayList<>();
+                if (historialOrdenes!=null) {
+                    for (OrdenServicioDTO ordenes : historialOrdenes) {
+                        if (ordenes.cliente()!=null && Objects.equals(ordenes.cliente().id(), cliente.id()) && ordenes.estado()!=Estado.CANCELADA && ordenes.estado()!=Estado.COMPLETADA) {
+                            listaOrdenes.add(ordenes);
+                        }
+                    }
+                }
+                if (listaOrdenes.isEmpty()) {
+                    ordenSeleccionada = null;
+                    botonEditar.setEnabled(false);
+                    botonEliminar.setEnabled(false);
+                    JOptionPane.showMessageDialog(this, "Este cliente no tiene ninguna orden registrada", "Sin resultados", JOptionPane.INFORMATION_MESSAGE);
+                    return;
+                }
+                
+                if(listaOrdenes.size()==1) {
+                    ordenSeleccionada = listaOrdenes.get(0);
+                }else {
+                    DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+                    String[] opciones = new String[listaOrdenes.size()];
+                    for (int i = 0; i < listaOrdenes.size(); i++) {
+                        OrdenServicioDTO os = listaOrdenes.get(i);
+                        String placa = (os.vehiculo()!=null) ? os.vehiculo().placa():"Sin vehiculo";
+                        String fecha = (os.fechaHora()!=null) ? os.fechaHora().format(formatoFecha): "";
+                        opciones[i] = "Orden # "+os.idOrden()+" | "+os.tipoOrden()+" | Placa: "+placa+" | Estado: "+os.estado()+" ("+fecha+")";
+                    }
+                    String eleccion = (String) JOptionPane.showInputDialog(
+                            this,
+                            "Se encontraron varias ordenes registradas a ese cliente. Seleccione una: ",
+                            "Seleccionar Orden Servicio",
+                            JOptionPane.QUESTION_MESSAGE,
+                            null,
+                            opciones,
+                            opciones[0]
+                    );
+                    if(eleccion == null) {
+                        return;
+                    }
+                    for (int i = 0; i < opciones.length; i++) {
+                        if(opciones[i].equals(eleccion)) {
+                            ordenSeleccionada = listaOrdenes.get(i);
+                            break;
+                        }
+                    }
+                }
+                if (ordenSeleccionada!=null) {
+                    cbxTipoServicio.setSelectedItem(ordenSeleccionada.tipoOrden());
+                    txtTelefono.setText(ordenSeleccionada.telefono()!=null ? ordenSeleccionada.telefono():"");
+                    if (ordenSeleccionada.cliente()!=null) {
+                        for (int i = 0; i < cbxNombreCliente.getItemCount(); i++) {
+                            ClienteDTO clt = cbxNombreCliente.getItemAt(i);
+                            if (clt!=null && Objects.equals(clt.id(), ordenSeleccionada.cliente().id())) {
+                                cbxNombreCliente.setSelectedIndex(i);
+                                break;
+                            }
+                        }
+                    }
+                    cbxVehiculo.setSelectedIndex(-1);
+                    if (ordenSeleccionada.vehiculo()!=null) {
+                        for (int i = 0; i < cbxVehiculo.getItemCount(); i++) {
+                            VehiculoDTO vhc = cbxVehiculo.getItemAt(i);
+                            if (vhc!=null && Objects.equals(vhc.idVehiculo(), ordenSeleccionada.vehiculo().idVehiculo())) {
+                                cbxVehiculo.setSelectedIndex(i);
+                                break;
+                            }
+                        }
+                    }
+                    botonEditar.setEnabled(true);
+                    botonEliminar.setEnabled(true);
+                }        
+            } catch (HeadlessException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al buscar la orden", JOptionPane.ERROR_MESSAGE);
+            }
         });
         
         botonEditar.addActionListener(e->{
-            
+            if (ordenSeleccionada==null) {
+                JOptionPane.showMessageDialog(this,"Seleccione el cliente de la orden a editar","Aviso",JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            String telefono = txtTelefono.getText();
+            VehiculoDTO vehiculo = (VehiculoDTO) cbxVehiculo.getSelectedItem();
+            ClienteDTO cliente = (ClienteDTO) cbxNombreCliente.getSelectedItem();
+            String tipoOrden = (String) cbxTipoServicio.getSelectedItem();
+            try {
+                OrdenServicioDTO ordenActualizada = new OrdenServicioDTO(ordenSeleccionada.idOrden(), LocalDateTime.now(), telefono, tipoOrden, Estado.EN_PROCESO, null, vehiculo, usuarioActual, cliente);
+                ordenServicio.actualizarOrden(ordenActualizada);
+                JOptionPane.showMessageDialog(this,"Orden actualizada correctamente","Exito",JOptionPane.INFORMATION_MESSAGE);
+                eliminarCampos();
+                botonEditar.setEnabled(false);
+                botonEliminar.setEnabled(false);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this,"Error al actualizar la orden"+ex.getMessage(),"Error",JOptionPane.ERROR_MESSAGE);
+            }
         });
         
         botonEliminar.addActionListener(e->{
-            
+            try {
+                if (ordenSeleccionada.estado() != Estado.COMPLETADA) {
+                    ordenServicio.actualizarEstadoOrden(ordenSeleccionada.idOrden(), Estado.CANCELADA);
+                    ordenServicio.cancelarOrdenServicio(ordenSeleccionada.idOrden());
+                    JOptionPane.showMessageDialog(this,"Orden eliminada correctamente","Exito",JOptionPane.INFORMATION_MESSAGE);
+                    eliminarCampos();
+                    botonEliminar.setEnabled(false);
+                    botonEditar.setEnabled(false);
+                }else {
+                    JOptionPane.showMessageDialog(this,"La orden ya esta compleatda, no se puede eliminar","Aviso",JOptionPane.WARNING_MESSAGE);
+                    eliminarCampos();
+                    botonEliminar.setEnabled(false);
+                    botonEditar.setEnabled(false);
+                }
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al eliminar la orden", JOptionPane.ERROR_MESSAGE);
+            }
         });
         
         botonGuardar.addActionListener(e->{
@@ -164,14 +282,77 @@ public class FrmOrdenServicio extends JFrame {
             ClienteDTO cliente = (ClienteDTO) cbxNombreCliente.getSelectedItem();
             String tipoOrden = (String) cbxTipoServicio.getSelectedItem();
             try {
-                OrdenServicioDTO ordenS = new OrdenServicioDTO(null, LocalDateTime.now(),telefono,tipoOrden, Estado.EN_PROCESO, null, vehiculo, usuarioActual, cliente);
-                this.ordenServicio.registrarOrden(ordenS);
+                OrdenServicioDTO ordenS = new OrdenServicioDTO(null, LocalDateTime.now(), telefono, tipoOrden, Estado.EN_PROCESO, null, vehiculo, usuarioActual, cliente);
+                ordenServicio.registrarOrden(ordenS);
                 JOptionPane.showMessageDialog(this, "Orden registrada correctamente.", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
                 eliminarCampos();
                 botonEliminar.setEnabled(false);
                 botonEditar.setEnabled(false);
             } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al registrar el vehiculo ", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al registrar la orden ", JOptionPane.ERROR_MESSAGE);
+            }
+        });
+        
+        try {
+            listarClientes = clienteFachada.consultarTodos();
+            cbxNombreCliente.removeAllItems();
+            for (ClienteDTO c : listarClientes) {
+                cbxNombreCliente.addItem(c);
+            }
+            cbxNombreCliente.setSelectedIndex(-1);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al cargar los clientes ", JOptionPane.ERROR_MESSAGE);
+        }
+        cbxNombreCliente.setEditable(true);
+        cbxNombreCliente.setRenderer(new DefaultListCellRenderer(){
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                    boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof  ClienteDTO c) {
+                    setText(c.nombre());
+                }
+                return this;
+            }
+        });
+        
+        JTextField filtroCliente = (JTextField) cbxNombreCliente.getEditor().getEditorComponent();
+        filtroCliente.addKeyListener(new KeyAdapter(){
+            @Override
+            public void keyReleased(KeyEvent evt) {
+                int tecla = evt.getKeyCode();
+                if(tecla==KeyEvent.VK_UP || tecla==KeyEvent.VK_DOWN || tecla==KeyEvent.VK_ENTER) {
+                    return;
+                }
+                String textoEscrito = filtroCliente.getText();
+                DefaultComboBoxModel<ClienteDTO> modeloFiltro = new DefaultComboBoxModel<>();
+                
+                for (ClienteDTO c : listarClientes) {
+                    if (c.nombre().toLowerCase().contains(textoEscrito.toLowerCase().trim())) {
+                        modeloFiltro.addElement(c);
+                    }
+                }
+                
+                cbxNombreCliente.setModel(modeloFiltro);
+                filtroCliente.setText(textoEscrito);
+                cbxNombreCliente.setSelectedItem(textoEscrito);
+                
+                if (modeloFiltro.getSize()>0&&!textoEscrito.isBlank()) {
+                    cbxNombreCliente.showPopup();
+                }else {
+                    cbxNombreCliente.hidePopup();
+                }
+            }
+        });
+        
+        
+        cbxNombreCliente.addActionListener(e->{
+            Object clienteSelect = cbxNombreCliente.getSelectedItem();
+            if (clienteSelect instanceof  ClienteDTO clienteMostrar) {
+                filtroCliente.setText(clienteMostrar.nombre());
+                carrosCliente();
+            }else {
+                cbxVehiculo.removeAllItems();
             }
         });
         
@@ -248,7 +429,6 @@ public class FrmOrdenServicio extends JFrame {
         label.setForeground(new Color(30,30,30));
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        campoOpcion.setFocusable(false);
         campoOpcion.setBorder(new CompoundBorder(
                 new LineBorder(new Color(220,220,220),1,true),
                 new EmptyBorder(2,8,2,8)
@@ -315,9 +495,27 @@ public class FrmOrdenServicio extends JFrame {
         cbxNombreCliente.setSelectedIndex(-1);
         cbxTipoServicio.setSelectedIndex(-1);
         cbxVehiculo.setSelectedIndex(-1);
-//        vehiculoSeleccionado = null;
         
     }
+    
+    public final void carrosCliente() {
+        cbxVehiculo.removeAllItems();
+        Object seleccionado = cbxNombreCliente.getSelectedItem();
+        if (seleccionado instanceof ClienteDTO cliente) {
+            try {
+                List<VehiculoDTO> listaVehiculos = vehiculoFachada.obtenerVehiculoCliente(cliente.id());
+                if (listaVehiculos != null) {
+                    for (VehiculoDTO v : listaVehiculos) {
+                        cbxVehiculo.addItem(v);
+                    }
+                }
+                cbxVehiculo.setSelectedIndex(-1);
+            }catch(Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al cargar los vehiculo ", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    
 }
 
 

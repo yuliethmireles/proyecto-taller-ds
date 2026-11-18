@@ -1,6 +1,5 @@
 package infraestructura.dtos;
 
-import infraestructura.enumeradores.Estado;
 import java.time.LocalDateTime;
 
 /**
@@ -8,13 +7,14 @@ import java.time.LocalDateTime;
  * @author Gael Galaviz
  * @author Pirown
  */
-public record OrdenDiagnosticoDTO(Long idDiagnostico, VehiculoDTO vehiculo, LocalDateTime fecha, String diagnostico, Estado estado) {
+public record OrdenDiagnosticoDTO(Long idDiagnostico, LocalDateTime fecha, String estadoMotor, String estadoFrenos, String estadoSuspension, String estadoElectrico) {
     public static class Builder {
         private Long idDiagnostico;
-        private VehiculoDTO vehiculo;
-        private LocalDateTime fecha;
-        private String diagnostico;
-        private Estado estado;
+        private LocalDateTime fecha; 
+        private String estadoMotor;
+        private String estadoFrenos;
+        private String estadoSuspension;
+        private String estadoElectrico;
         
         public Builder() {
             this.fecha = LocalDateTime.now();
@@ -25,8 +25,13 @@ public record OrdenDiagnosticoDTO(Long idDiagnostico, VehiculoDTO vehiculo, Loca
             return this;
         }
         
-        public Builder vehiculo(VehiculoDTO vehiculo) {
-            this.vehiculo = vehiculo;
+        public Builder estadoMotor(String estadoMotor) {
+            this.estadoMotor = estadoMotor;
+            return this;
+        }
+        
+        public Builder estadoFrenos(String estadoFrenos) {
+            this.estadoFrenos = estadoFrenos;
             return this;
         }
         
@@ -35,18 +40,18 @@ public record OrdenDiagnosticoDTO(Long idDiagnostico, VehiculoDTO vehiculo, Loca
             return this;
         }
         
-        public Builder diagnostico(String diagnostico){
-            this.diagnostico = diagnostico;
+        public Builder estadoSuspension(String estadoSuspension){
+            this.estadoSuspension = estadoSuspension;
             return this;
         }
         
-        public Builder estado(Estado estado) {
-            this.estado = estado;
+        public Builder estadoElectrico(String estadoElectrico) {
+            this.estadoElectrico = estadoElectrico;
             return this;
         }
         
         public OrdenDiagnosticoDTO build(){
-            return new OrdenDiagnosticoDTO(idDiagnostico, vehiculo, fecha, diagnostico, estado);
+            return new OrdenDiagnosticoDTO(idDiagnostico, fecha, estadoMotor, estadoFrenos, estadoSuspension, estadoElectrico);
         }
     }
 

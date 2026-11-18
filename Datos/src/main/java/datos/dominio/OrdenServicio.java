@@ -8,7 +8,7 @@ import javax.persistence.*;
 
 /**
  *
- * @author LABCISCO-PC072
+ * @author Yulieth Mireles
  */
 @Entity
 @Table(name = "ordenes_servicio")
@@ -32,8 +32,9 @@ public class OrdenServicio implements Serializable {
     @Column(name = "estado", nullable = false)
     private Estado estado;
 
-    @Column(name = "diagnostico", nullable = true)
-    private String diagnostico;
+    @OneToOne
+    @JoinColumn(name = "idDiagnostico", nullable = true)
+    private OrdenDiagnostico diagnostico;
 
     @ManyToOne()
     @JoinColumn(name = "id_vehiculo", nullable = false)
@@ -50,7 +51,7 @@ public class OrdenServicio implements Serializable {
     public OrdenServicio() {
     }
 
-    public OrdenServicio(LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, String diagnostico, Vehiculo vehiculo, Usuario usuario, Cliente cliente) {
+    public OrdenServicio(LocalDateTime fechaHora, String telefono, String tipoOrden, Estado estado, OrdenDiagnostico diagnostico, Vehiculo vehiculo, Usuario usuario, Cliente cliente) {
         this.fechaHora = fechaHora;
         this.tipoOrden = tipoOrden;
         this.telefono = telefono;
@@ -93,11 +94,11 @@ public class OrdenServicio implements Serializable {
         this.estado = estado;
     }
 
-    public String getDiagnostico() {
+    public OrdenDiagnostico getDiagnostico() {
         return diagnostico;
     }
 
-    public void setDiagnostico(String diagnostico) {
+    public void setDiagnostico(OrdenDiagnostico diagnostico) {
         this.diagnostico = diagnostico;
     }
 

@@ -26,16 +26,29 @@ public class Inventario implements Serializable {
     @OneToOne()
     @JoinColumn(name = "codigo_producto", nullable = false, unique = true)
     private Producto producto;
-
+    
+    @Column(name="numeroFactura")
+    private String noFactura;
+    
+    @Column(name="proveedor")
+    private String proveedor;
+    
     @Column(name = "cantidad_producto", nullable = false)
     private Integer cantidadProducto;
 
+    @Column(name="total")
+    private float total;
+    
     public Inventario() {
     }
 
-    public Inventario(Producto producto, Integer cantidadProducto) {
+    public Inventario(Long codigoInventario, Producto producto, String noFactura, String proveedor, Integer cantidadProducto, float total) {
+        this.codigoInventario = codigoInventario;
         this.producto = producto;
+        this.noFactura = noFactura;
+        this.proveedor = proveedor;
         this.cantidadProducto = cantidadProducto;
+        this.total = total;
     }
 
     public Long getCodigoInventario() {
@@ -62,4 +75,28 @@ public class Inventario implements Serializable {
         this.cantidadProducto = cantidadProducto;
     }
 
+    public String getNoFactura() {
+        return noFactura;
+    }
+
+    public void setNoFactura(String noFactura) {
+        this.noFactura = noFactura;
+    }
+
+    public String getProveedor() {
+        return proveedor;
+    }
+
+    public void setProveedor(String proveedor) {
+        this.proveedor = proveedor;
+    }
+
+    public float getTotal() {
+        return total;
+    }
+
+    public void setTotal(float total) {
+        this.total = total;
+    }
+    
 }

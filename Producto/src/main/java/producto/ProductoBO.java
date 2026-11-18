@@ -5,7 +5,7 @@ import datos.dominio.Producto;
 import datos.interfacesdaos.IProductoDAO;
 import infraestructura.dtos.ProductoDTO;
 import java.util.List;
-import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * @author Yulieth Mireles
@@ -19,7 +19,7 @@ public class ProductoBO implements IProductoBO {
     }
 
     @Override
-    public ProductoDTO obtenerCodigoProducto(Long codigo) throws Exception{
+    public ProductoDTO obtenerCodigoProducto(String codigo) throws Exception{
         Producto entidad = productoDAO.consultarPorCodigo(codigo);
         if(entidad==null) {
             throw new Exception("No se encontro ningun producto con el codigo: "+codigo);
@@ -28,14 +28,9 @@ public class ProductoBO implements IProductoBO {
     }
     
     @Override
-    public ProductoDTO buscarProductoNombre(String nombre)throws Exception {
+    public List<ProductoDTO> buscarProductoNombre(String nombre)throws Exception {
         List<Producto> productos = productoDAO.buscarPorNombre(nombre.trim());
-        for (Producto p : productos) {
-            if(Objects.equals(p.getNombre(), nombre)) {
-                return ProductoMapper.toDTO(p);
-            }
-        }
-        return null;
+        return productos.stream().map(ProductoMapper::toDTO).collect(Collectors.toList());
     }
 
     @Override
@@ -45,7 +40,7 @@ public class ProductoBO implements IProductoBO {
     }
 
     @Override
-    public void eliminarProducto(Long codigo) throws Exception{
+    public void eliminarProducto(String codigo) throws Exception{
         Producto entidad = productoDAO.consultarPorCodigo(codigo);
         if(entidad==null) {
             throw new Exception("El producto que desear eliminar no existe");
@@ -55,12 +50,19 @@ public class ProductoBO implements IProductoBO {
 
     @Override
     public void actualizarProducto(ProductoDTO producto)throws Exception {
-        Producto productoActualizar = productoDAO.consultarPorCodigo(producto.codigoProducto());
-        if(productoActualizar==null) {
+        if(producto==null || producto.id()==null) {
             throw new Exception("El producto que estas intentando actualizar no existe");
         }
         Producto entidad = ProductoMapper.toEntity(producto);
         productoDAO.actualizarProducto(entidad);
+    }
+    
+    @Override
+    public List<ProductoDTO> consultarTodos() {
+        List<Producto> productos = productoDAO.consultarTodos();
+        return productos.stream()
+                .map(ProductoMapper::toDTO)
+                .collect(Collectors.toList());
     }
 
 }

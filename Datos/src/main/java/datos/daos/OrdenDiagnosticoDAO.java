@@ -58,10 +58,11 @@ public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
             if (od == null) {
                 throw new IllegalArgumentException("No existe algun diagnostico " + diagnostico.getIdDiagnostico());
             }
-            od.setDiagnostico(diagnostico.getDiagnostico());
+            od.setEstadoFrenos(diagnostico.getEstadoFrenos());
             od.setFecha(diagnostico.getFecha());
-            od.setVehiculo(diagnostico.getVehiculo());
-            od.setEstado(diagnostico.getEstado());
+            od.setEstadoElectrico(diagnostico.getEstadoElectrico());
+            od.setEstadoMotor(diagnostico.getEstadoMotor());
+            od.setEstadoSuspension(diagnostico.getEstadoSuspension());
             em.merge(od);
             em.getTransaction().commit();
         } catch (RuntimeException e) {

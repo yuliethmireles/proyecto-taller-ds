@@ -62,6 +62,7 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
             os.setFechaHora(ordenServicio.getFechaHora());
             os.setTipoOrden(ordenServicio.getTipoOrden());
             os.setUsuario(ordenServicio.getUsuario());
+            os.setTelefono(ordenServicio.getTelefono());
             os.setVehiculo(ordenServicio.getVehiculo());
             os.setCliente(ordenServicio.getCliente());
             os.setDiagnostico(ordenServicio.getDiagnostico());
@@ -112,6 +113,21 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
         } catch (RuntimeException e) {
             throw new RuntimeException("Error al consultar el historial de órdenes del vehículo", e);
         } finally {
+            em.close();
+        }
+    }
+    
+    @Override
+    public List<OrdenServicio> consultarTodos() {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            String jpql =  "SELECT DISTINCT os FROM OrdenServicio os ";
+            List<OrdenServicio> entidades = em.createQuery(jpql, OrdenServicio.class).getResultList();
+            return entidades;
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar las ordenes", e);
+        }  finally {
             em.close();
         }
     }

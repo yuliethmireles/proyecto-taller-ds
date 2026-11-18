@@ -1,5 +1,12 @@
 package presentacion.vistas;
 
+import cliente.FachadaCliente;
+import cliente.IFachadaCliente;
+import fachada.FachadaCobroStripe;
+import fachada.ICobroStripe;
+import infraestructura.dtos.*;
+import infraestructura.enumeradores.Estado;
+import infraestructura.enumeradores.Pago;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -7,13 +14,17 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridLayout;
+import java.time.LocalDateTime;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
@@ -21,6 +32,10 @@ import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+import orden.FachadaOrden;
+import orden.IFachadaOrden;
+import venta.FachadaVenta;
+import venta.IFachadaVenta;
 
 /**
  *
@@ -28,17 +43,26 @@ import javax.swing.border.LineBorder;
  */
 public class FrmProcesarCobro extends JFrame{
     
-    private final JTextField txtCliente = new JTextField();
-    private final JTextField txtVehiculo = new JTextField();
-    private final JTextField txtServicio = new JTextField();
-    private final JTextField txtMetodoPago = new JTextField();
+    private final JComboBox<ClienteDTO> cmbCliente = new JComboBox<>();
+    private final JComboBox<VehiculoDTO> cmbVehiculo = new JComboBox<>();
+    private final JComboBox<OrdenServicioDTO> cmbServicio = new JComboBox<>();
+    private final JComboBox<Pago> cmbMetodoPago = new JComboBox<>(Pago.values());
     private final JTextField txtTotal = new JTextField();
     
+    private final IFachadaCliente clienteFachada;
+    private final IFachadaOrden ordenFachada;
+    private final ICobroStripe pasarelaPago;
+    private final IFachadaVenta ventaFachada;
+    private UsuarioDTO usuarioActual;
     public FrmProcesarCobro() {
+        this.clienteFachada = new FachadaCliente();
+        this.ordenFachada = new FachadaOrden();
+        this.pasarelaPago = new FachadaCobroStripe();
+        this.ventaFachada = new FachadaVenta();
         
         setTitle("PROCESAR COBRO");
         setSize(500, 750);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         getContentPane().setBackground(Color.WHITE);
 
@@ -61,10 +85,27 @@ public class FrmProcesarCobro extends JFrame{
         panelCentral.setBackground(Color.WHITE);
         panelCentral.setBorder(BorderFactory.createEmptyBorder(40, 50, 40, 50));
         
-        JPanel panelCliente = crearPanel("Cliente:", txtCliente);
-        JPanel panelVehiculo = crearPanel("Vehiculo:", txtVehiculo);
-        JPanel panelServicio = crearPanel("Servicio:", txtServicio);
-        JPanel panelMetodoPago = crearPanel("Metodo de Pago:", txtMetodoPago);
+        
+        cmbCliente.addActionListener(e -> {
+            ClienteDTO clienteSel = cmbCliente.getItemAt(cmbCliente.getSelectedIndex());
+            if (clienteSel != null) {
+                cargarVehiculosPorCliente(clienteSel.id());
+            }
+        });
+        
+        cmbVehiculo.addActionListener(e ->{
+            VehiculoDTO vehiculoSel = cmbVehiculo.getItemAt(cmbVehiculo.getSelectedIndex());
+            if (vehiculoSel != null) {
+                cargarOrdenesPorVehiculo(vehiculoSel.idVehiculo());
+            }
+        });
+        
+        cargarClientes();
+
+        JPanel panelCliente = crearPanel("Cliente:", cmbCliente);
+        JPanel panelVehiculo = crearPanel("Vehiculo:", cmbVehiculo);
+        JPanel panelServicio = crearPanel("Servicio:", cmbServicio);
+        JPanel panelMetodoPago = crearPanel("Metodo de Pago:", cmbMetodoPago);
         JPanel panelTotal = crearPanel("Total:", txtTotal);
         
         
@@ -94,10 +135,66 @@ public class FrmProcesarCobro extends JFrame{
         add(panelCentral, BorderLayout.CENTER);
         
         botonCobro.addActionListener(e->{
-            dispose();
+            ejecutarPago();
         });
         
+        
+        
     }
+
+    public FrmProcesarCobro(UsuarioDTO usuarioActual, OrdenServicioDTO ordenPreseleccionada) {
+        this();
+        this.usuarioActual = usuarioActual;
+        if (ordenPreseleccionada != null) {
+            cmbServicio.removeAllItems();
+            cmbServicio.addItem(ordenPreseleccionada);
+            cmbServicio.setSelectedItem(ordenPreseleccionada);
+            
+        }
+    }
+    
+    
+   private void cargarClientes(){
+       cmbCliente.removeAllItems();
+       List<ClienteDTO> lista = clienteFachada.consultarTodos();
+       if (lista != null) {
+           for (ClienteDTO c : lista) {
+               cmbCliente.addItem(c);
+           }
+       }
+       
+   }
+   private void cargarVehiculosPorCliente(Long idCliente){
+       cmbVehiculo.removeAllItems();
+       try {
+           List<VehiculoDTO> lista = ordenFachada.obtenerVehiculosCliente(idCliente);
+           if (lista != null) {
+               for (VehiculoDTO v : lista) {
+                   cmbVehiculo.addItem(v);
+               }
+           }
+       } catch (Exception ex) {
+           JOptionPane.showMessageDialog(this, "Error al cargar vehiculos: " + ex.getMessage() );
+       }
+       
+   }
+   private void cargarOrdenesPorVehiculo(Long idVehiculo){
+       cmbServicio.removeAllItems();
+       try {
+           List<OrdenServicioDTO> historial = ordenFachada.obtenerHistorial(idVehiculo);
+           if (historial != null) {
+               for (OrdenServicioDTO orden : historial) {
+                   if (orden.estado() == Estado.EN_PROCESO) {
+                       cmbServicio.addItem(orden);
+                       
+                   }
+               }
+           }
+       } catch (Exception ex) {
+           JOptionPane.showMessageDialog(this, "Error al cargar ordenes: " + ex.getMessage());
+       }
+       
+   }
     
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
@@ -108,8 +205,107 @@ public class FrmProcesarCobro extends JFrame{
         boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         return boton;
     }
+    /**
+     * Valida los datos del formulario y procesa el cobro de la orden seleccionada
+     * Si el pago es con tarjeta, lo envia a la pasarela de Stripe y confirma si es
+     * credito o debito, si es efectivo lo registra de inmediato.
+     */
+    private void ejecutarPago(){
+        try{
+            Pago tipoPago = cmbMetodoPago.getItemAt(cmbMetodoPago.getSelectedIndex());
+            OrdenServicioDTO ordenSeleccionada = cmbServicio.getItemAt(cmbServicio.getSelectedIndex());
+            if (tipoPago == null) {
+                return;
+            }
+            if (ordenSeleccionada == null) {
+                JOptionPane.showMessageDialog(this, "Seleccione una orden de servicio valida.",
+                        "Atento",JOptionPane.WARNING_MESSAGE);
+                return;
+                
+            }
+            // Limpia el simbolo de pesps y convierte el total a numero
+            String totalTexto = txtTotal.getText().replace("$", "").trim();
+            float monto = Float.parseFloat(totalTexto);
+            if (tipoPago == Pago.TARJETA_CREDITO || tipoPago == Pago.TARJETA_DEBITO) {
+                PeticionCobroDTO peticion = new PeticionCobroDTO();
+                peticion.setMonto(monto);
+                peticion.setDescripcion("Orden: " + ordenSeleccionada.idOrden() + " - " + ordenSeleccionada 
+                .tipoOrden());
+                // Asigma el token de prueba segun el tipo de tarjeta elegido
+                if (tipoPago == Pago.TARJETA_DEBITO) {
+                    peticion.setTokenMetodoPago("pm_card_visa_debit");
+                    
+                }else{
+                    peticion.setTokenMetodoPago("pm_card_visa");
+                }
+                
+                setCursor(new Cursor(Cursor.WAIT_CURSOR));
+                RespuestaCobroDTO respuesta = pasarelaPago.procesarCobro(peticion);
+                setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+                
+                if (respuesta.isExitoso()) {
+                    // Confirma con el tipo de tarjeta que devolvio Stripe si es credito o debito
+                    Pago pagoFinal = tipoPago;
+                    if ("debit".equalsIgnoreCase(respuesta.getTipoTarjeta())) {
+                        pagoFinal = Pago.TARJETA_DEBITO;   
+                    }else if("credit".equalsIgnoreCase(respuesta.getTipoTarjeta())){
+                        pagoFinal = Pago.TARJETA_CREDITO;
+                        
+                    }
+                    // Marca la orden completada y guarda la venta en la base de datos
+                    ordenFachada.actualizarEstadoOrden(ordenSeleccionada.idOrden(), Estado.COMPLETADA);
+                    VentaDTO nuevaVenta = new VentaDTO.Builder()
+                            .fecha(LocalDateTime.now())
+                            .metodoPago(tipoPago)
+                            .total(monto)
+                            .ordenServicio(ordenSeleccionada)
+                            .build();
+                    ventaFachada.registrarVenta(nuevaVenta);
+                    JOptionPane.showMessageDialog(this, "Cobro con tarjeta realizado con exito\nReferencia: " + respuesta.getIdTransaccion(),
+                            "Pago Aprobado",
+                            JOptionPane.INFORMATION_MESSAGE);
+                    if (usuarioActual != null) {
+                        new FrmGestionCobro(usuarioActual).setVisible(true);
+                    }
+                    dispose();
+                } else {
+                    JOptionPane.showMessageDialog(this, "El cobro fue declinado:\n" + respuesta.getMensaje(),
+                            "Error de pago",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }else{
+                // Registro directo para efectivo
+                ordenFachada.actualizarEstadoOrden(ordenSeleccionada.idOrden(), Estado.COMPLETADA);
+                VentaDTO nuevaVenta = new VentaDTO.Builder()
+                        .fecha(LocalDateTime.now())
+                        .metodoPago(tipoPago)
+                        .total(monto)
+                        .ordenServicio(ordenSeleccionada)
+                        .build();
+                ventaFachada.registrarVenta(nuevaVenta);
+                JOptionPane.showMessageDialog(this, "Pago registrado con exito en " + 
+                        tipoPago.name() + "!","Pago Aprobado", JOptionPane.INFORMATION_MESSAGE);
+                if (usuarioActual != null) {
+                    new FrmGestionCobro(usuarioActual).setVisible(true);
+                }
+                dispose();
+                
+            }
+        
     
-    private JPanel crearPanel(String textoLabel, JTextField campoTexto) {
+     }catch(NumberFormatException ex){
+         JOptionPane.showMessageDialog(this, "El monto total a pagar no tiene un formato valido. "
+                 + "Ingrese un numero.", "Error en el total",
+                 JOptionPane.WARNING_MESSAGE);
+     }catch(Exception ex){
+            setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+            JOptionPane.showMessageDialog(this, "Ocurrio un error al "
+                    + "actualizar la orden: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+     }
+        
+    }
+    
+    private JPanel crearPanel(String textoLabel, JComponent componente) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setOpaque(false);
@@ -121,20 +317,25 @@ public class FrmProcesarCobro extends JFrame{
         label.setForeground(new Color(30,30,30));
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        campoTexto.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        campoTexto.setPreferredSize(new Dimension(100, 40));
-        campoTexto.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        componente.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        componente.setPreferredSize(new Dimension(100, 40));
+        componente.setFont(new Font("Segoe UI", Font.BOLD, 14));
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        campoTexto.setBorder(new CompoundBorder(
-                new LineBorder(new Color(220,220,220),1,true),
-                new EmptyBorder(5,12,5,12)
-        ));
-        campoTexto.setEditable(false);
+        if (componente instanceof JTextField) {
+            componente.setBorder(new CompoundBorder(
+            new LineBorder(new Color(220, 220, 220), 1, true),
+            new EmptyBorder(5, 12, 5, 12)
+            ));
+            ((JTextField) componente).setEditable(true);
+            
+        }else{
+            componente.setBackground(Color.WHITE);
+        }
         
         panel.add(label);
         panel.add(Box.createVerticalStrut(6));
-        panel.add(campoTexto);
+        panel.add(componente);
         return panel;
     }
 

@@ -1,6 +1,7 @@
 package producto;
 
 import infraestructura.dtos.ProductoDTO;
+import java.util.List;
 
 /**
  * @author Yulieth Mireles
@@ -19,12 +20,12 @@ public class FachadaProducto implements IFachadaProducto{
     }
 
     @Override
-    public ProductoDTO obtenerProductoCodigo(Long codigo) throws Exception{
+    public ProductoDTO obtenerProductoCodigo(String codigo) throws Exception{
         return productos.obtenerCodigoProducto(codigo);
     }
 
     @Override
-    public ProductoDTO buscarProductoNombre(String nombre) throws Exception{
+    public List<ProductoDTO> buscarProductoNombre(String nombre) throws Exception{
         return productos.buscarProductoNombre(nombre);
     }
 
@@ -39,8 +40,13 @@ public class FachadaProducto implements IFachadaProducto{
     }
 
     @Override
-    public void eliminarProducto(Long idProducto) throws Exception{
+    public void eliminarProducto(String idProducto) throws Exception{
         productos.eliminarProducto(idProducto);
+    }
+    
+    @Override
+    public List<ProductoDTO> consultarTodos() {
+        return productos.consultarTodos();
     }
 
   

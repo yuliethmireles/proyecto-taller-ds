@@ -51,7 +51,7 @@ public class VentaDAO implements IVentaDAO {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            String consultaJPQL = "SELECT v FROM Venta";
+            String consultaJPQL = "SELECT v FROM Venta v";
             TypedQuery<Venta> query = em.createQuery(consultaJPQL, Venta.class);
             em.getTransaction().commit();
             return query.getResultList();

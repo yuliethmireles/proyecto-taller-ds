@@ -14,9 +14,11 @@ public class ProductoMapper {
         }
         
         ProductoDTO dto = new ProductoDTO.Builder()
+                .id(entidad.getId())
                 .codigoProducto(entidad.getCodigoProducto())
                 .nombre(entidad.getNombre())
                 .precio(entidad.getPrecio())
+                .tipoProducto(entidad.getTipoProducto())
                 .build();
         
         return dto;
@@ -27,9 +29,11 @@ public class ProductoMapper {
             return null;
         }
         Producto entidad = new Producto();
+        entidad.setId(dto.id());
         entidad.setCodigoProducto(dto.codigoProducto());
         entidad.setNombre(dto.nombre());
         entidad.setPrecio(dto.precio());
+        entidad.setTipoProducto(dto.tipoProducto());
         return entidad;
     }
     

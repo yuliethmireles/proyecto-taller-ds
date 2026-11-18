@@ -1,7 +1,5 @@
 package orden;
 
-import cliente.FachadaCliente;
-import cliente.IFachadaCliente;
 import datos.daos.OrdenServicioDAO;
 import datos.dominio.OrdenServicio;
 import datos.interfacesdaos.IOrdenServicioDAO;
@@ -47,6 +45,24 @@ public class OrdenServicioBO implements IOrdenServicioBO {
     public void cancelarOrdenServicio(Long idOrden) {
         OrdenServicio entidad = ordenServicioDAO.consultarPorCodigo(idOrden);
         entidad.setEstado(Estado.CANCELADA);
+        ordenServicioDAO.actualizarOrden(entidad);
+    }
+    
+    @Override
+    public List<OrdenServicioDTO> consultarTodos() {
+        List<OrdenServicio> ordenesServicio = ordenServicioDAO.consultarTodos();
+        return ordenesServicio.stream()
+                .map(OrdenServicioMapper::toDTO)
+                .collect(Collectors.toList());
+    }
+    
+    @Override
+    public void actualizarOrden(OrdenServicioDTO ordenServicio) throws Exception{
+        OrdenServicio ordenActualizar = ordenServicioDAO.consultarPorCodigo(ordenServicio.idOrden());
+        if(ordenActualizar==null) {
+            throw new Exception("La orden que estas intentando actualizar no existe");
+        }
+        OrdenServicio entidad = OrdenServicioMapper.toEntity(ordenServicio);
         ordenServicioDAO.actualizarOrden(entidad);
     }
 

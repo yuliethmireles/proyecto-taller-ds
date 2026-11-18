@@ -7,8 +7,8 @@ import java.util.List;
 import javax.persistence.EntityManager;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class UsuarioDAO implements IUsuarioDAO {
 

@@ -10,9 +10,6 @@ public record ClienteDTO(Long id, String nombre, String telefono, String correo,
     public String toString() {
         return nombre;
     }
-    public static Builder builder() {
-        return new Builder();
-    }
     public static class Builder {
         private Long id;
         private String nombre;

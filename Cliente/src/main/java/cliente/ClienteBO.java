@@ -52,6 +52,14 @@ public class ClienteBO implements IClienteBO {
         Cliente entidad = ClienteMapper.toEntity(dto);
         clienteDAO.actualizarCliente(entidad);
     }
+    
+    @Override
+    public List<ClienteDTO> consultarTodos() {
+        List<Cliente> clientes = clienteDAO.consultarTodos();
+        return clientes.stream()
+                .map(ClienteMapper::toDTO)
+                .collect(Collectors.toList());
+    }
 
     @Override
     public void eliminarCliente(Long idCliente) throws Exception{
@@ -83,11 +91,4 @@ public class ClienteBO implements IClienteBO {
         }
     }
 
-    @Override
-    public List<ClienteDTO> consultarTodos() {
-        List<Cliente> clientes = clienteDAO.consultarTodos();
-        return clientes.stream()
-                .map(ClienteMapper::toDTO)
-                .collect(Collectors.toList());
-    }
 }

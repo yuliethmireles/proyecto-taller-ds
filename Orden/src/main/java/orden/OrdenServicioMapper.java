@@ -25,7 +25,6 @@ public class OrdenServicioMapper {
                 .telefono(entidad.getTelefono())
                 .tipoOrden(entidad.getTipoOrden())
                 .fechaHora(entidad.getFechaHora())
-                .diagnostico(entidad.getDiagnostico())
                 .estado(entidad.getEstado())
                 .vehiculo(VehiculoMapper.toDTO(entidad.getVehiculo()))
                 .usuario(UsuarioMapper.toDTO(entidad.getUsuario()))
@@ -48,7 +47,6 @@ public class OrdenServicioMapper {
         entidad.setTelefono(dto.telefono());
         entidad.setTipoOrden(dto.tipoOrden());
         entidad.setEstado(dto.estado());
-        entidad.setDiagnostico(dto.diagnostico());
         if (dto.vehiculo() != null && dto.vehiculo().idVehiculo() > 0) {
             Vehiculo vehiculo = new Vehiculo();
             vehiculo.setIdVehiculo(dto.vehiculo().idVehiculo());

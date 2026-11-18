@@ -21,6 +21,9 @@
         <module>Vehiculo</module>
         <module>Producto</module>
         <module>Orden</module>
+        <module>Cobro</module>
+        <module>Venta</module>
+        <module>Inventario</module>
     </modules>
     <dependencies>
         <dependency>

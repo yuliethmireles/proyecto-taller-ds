@@ -29,13 +29,12 @@ import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
-import javax.swing.border.TitledBorder;
 import javax.swing.Box;
 import javax.swing.JOptionPane;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmCliente extends JFrame{
     
@@ -153,6 +152,7 @@ public class FrmCliente extends JFrame{
         botonEliminar.addActionListener(e->{
             try {
                 clienteFachada.eliminarCliente(clienteSeleccionado.id());
+                JOptionPane.showMessageDialog(this,"Cliente eliminado correctamente","Exito",JOptionPane.INFORMATION_MESSAGE);
                 eliminarCampos();
                 botonEliminar.setEnabled(false);
                 botonEditar.setEnabled(false);
@@ -163,7 +163,7 @@ public class FrmCliente extends JFrame{
         
         botonBuscar.addActionListener(e->{
             String nombreBuscar = txtNombre.getText();
-            if(nombreBuscar==null) {
+            if(nombreBuscar.isBlank()) {
                 JOptionPane.showMessageDialog(this,"Escriba el nombre de un cliente a buscar","Aviso",JOptionPane.WARNING_MESSAGE);
                 return;
             }
@@ -172,6 +172,7 @@ public class FrmCliente extends JFrame{
                 if(listaClientes.isEmpty()) {
                     clienteSeleccionado = null;
                     botonEliminar.setEnabled(false);
+                    botonEditar.setEnabled(false);
                     JOptionPane.showMessageDialog(this,"No se encontraron cliente con ese nombre","Sin resultados",JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
@@ -279,19 +280,6 @@ public class FrmCliente extends JFrame{
 
     }
     
-    private TitledBorder crearBordeTitulado(String titulo) {
-        TitledBorder border = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.BLACK, 2), titulo);
-        border.setTitleFont(new Font("Segoe UI", Font.BOLD, 14));
-        border.setTitleColor(Color.BLACK);
-        return border;
-    }
-
-    private JLabel crearLabel(String texto) {
-        JLabel label = new JLabel(texto);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        return label;
-    }
-
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
         boton.setBackground(Color.BLACK);

@@ -21,8 +21,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmMenu extends JFrame{
     private final UsuarioDTO usuarioActual;
@@ -83,7 +83,9 @@ public class FrmMenu extends JFrame{
         JPanel fila3 = crearPanelFilaBotones();
         fila3.setBackground(Color.WHITE);
         JButton botonHistorialVentas = crearBoton("Historial de Ventas");
+        JButton botonAniadirProducto = crearBoton("Añadir Producto");
         fila3.add(botonHistorialVentas);
+        fila3.add(botonAniadirProducto);
         
         
         // Creacion de eventos
@@ -107,6 +109,9 @@ public class FrmMenu extends JFrame{
         });
         botonHistorialVentas.addActionListener(e -> {
             new FrmHistorialVentas(usuarioActual).setVisible(true);dispose();
+        });
+        botonAniadirProducto.addActionListener(e -> {
+            new FrmProducto(usuarioActual).setVisible(true);dispose();
         });
         
         panelBotones.add(fila1);

@@ -5,11 +5,14 @@ package infraestructura.dtos;
  * @author Gael Galaviz
  * @author Pirown
  */
-public record InventarioDTO(Long codigoInventario, ProductoDTO producto, int cantidadProducto) {
+public record InventarioDTO(Long codigoInventario, ProductoDTO producto, String noFactura, String proveedor, Integer cantidadProducto, float total) {
     public static class Builder {
         private Long codigoInventario;
         private ProductoDTO producto;
         private int cantidadProducto;
+        private String noFactura;
+        private String proveedor;
+        private float total;
         
         public Builder codigoInventario(Long codigoInventario){
             this.codigoInventario = codigoInventario;
@@ -26,8 +29,23 @@ public record InventarioDTO(Long codigoInventario, ProductoDTO producto, int can
             return this;
         }
         
+        public Builder noFactura(String noFactura) {
+            this.noFactura = noFactura;
+            return this;
+        }
+        
+        public Builder proveedor(String proveedor) {
+            this.proveedor = proveedor;
+            return this;
+        }
+        
+        public Builder total(float total) {
+            this.total = total;
+            return this;
+        }
+        
         public InventarioDTO build() {
-            return new InventarioDTO(codigoInventario, producto, cantidadProducto);
+            return new InventarioDTO(codigoInventario, producto, noFactura, proveedor, cantidadProducto, total);
         }
     }
 

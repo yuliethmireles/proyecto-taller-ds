@@ -1,17 +1,12 @@
 package datos.dominio;
 
-import infraestructura.enumeradores.Estado;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 /**
@@ -27,28 +22,31 @@ public class OrdenDiagnostico implements Serializable {
     @Column(name = "id_diagnostico")
     private Long idDiagnostico;
 
-    @ManyToOne()
-    @JoinColumn(name = "id_vehiculo", nullable = false)
-    private Vehiculo vehiculo;
-
     @Column(name = "fecha", nullable = false)
     private LocalDateTime fecha;
 
-    @Column(name = "diagnostico", nullable = true)
-    private String diagnostico;
+    @Column(name = "estado_Motor", nullable = true)
+    private String estadoMotor;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "estado", nullable = false)
-    private Estado estado;
+    @Column(name = "estado_Frenos", nullable = true)
+    private String estadoFrenos;
+    
+    @Column(name = "estado_Suspension", nullable = true)
+    private String estadoSuspension;
+    
+    @Column(name = "estado_Electrico", nullable = true)
+    private String estadoElectrico;
 
     public OrdenDiagnostico() {
     }
 
-    public OrdenDiagnostico(Vehiculo vehiculo, LocalDateTime fecha, String diagnostico, Estado estado) {
-        this.vehiculo = vehiculo;
+    public OrdenDiagnostico(Long idDiagnostico, LocalDateTime fecha, String estadoMotor, String estadoFrenos, String estadoSuspension, String estadoElectrico) {
+        this.idDiagnostico = idDiagnostico;
         this.fecha = fecha;
-        this.diagnostico = diagnostico;
-        this.estado = estado;
+        this.estadoMotor = estadoMotor;
+        this.estadoFrenos = estadoFrenos;
+        this.estadoSuspension = estadoSuspension;
+        this.estadoElectrico = estadoElectrico;
     }
 
     public Long getIdDiagnostico() {
@@ -59,14 +57,6 @@ public class OrdenDiagnostico implements Serializable {
         this.idDiagnostico = idDiagnostico;
     }
 
-    public Vehiculo getVehiculo() {
-        return vehiculo;
-    }
-
-    public void setVehiculo(Vehiculo vehiculo) {
-        this.vehiculo = vehiculo;
-    }
-
     public LocalDateTime getFecha() {
         return fecha;
     }
@@ -75,20 +65,38 @@ public class OrdenDiagnostico implements Serializable {
         this.fecha = fecha;
     }
 
-    public String getDiagnostico() {
-        return diagnostico;
+    public String getEstadoMotor() {
+        return estadoMotor;
     }
 
-    public void setDiagnostico(String diagnostico) {
-        this.diagnostico = diagnostico;
+    public void setEstadoMotor(String estadoMotor) {
+        this.estadoMotor = estadoMotor;
     }
 
-    public Estado getEstado() {
-        return estado;
+    public String getEstadoFrenos() {
+        return estadoFrenos;
     }
 
-    public void setEstado(Estado estado) {
-        this.estado = estado;
+    public void setEstadoFrenos(String estadoFrenos) {
+        this.estadoFrenos = estadoFrenos;
     }
+
+    public String getEstadoSuspension() {
+        return estadoSuspension;
+    }
+
+    public void setEstadoSuspension(String estadoSuspension) {
+        this.estadoSuspension = estadoSuspension;
+    }
+
+    public String getEstadoElectrico() {
+        return estadoElectrico;
+    }
+
+    public void setEstadoElectrico(String estadoElectrico) {
+        this.estadoElectrico = estadoElectrico;
+    }
+
+    
 
 }

@@ -24,6 +24,7 @@ public class ProductoDAO implements IProductoDAO{
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
+            e.printStackTrace();
             throw new RuntimeException("Error al guardar el producto",e);
         } finally {
             em.close();
@@ -31,22 +32,22 @@ public class ProductoDAO implements IProductoDAO{
     }
 
     @Override
-    
-    public Producto consultarPorCodigo(Long codigo)throws Exception {
+    public Producto consultarPorCodigo(String codigo)throws Exception {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            Producto producto = em.find(Producto.class, codigo);
-            if(producto==null) {
-                throw new IllegalArgumentException("No existe ningun producto con ese codigo");
-            }
+            List<Producto> resultado = em.createQuery(
+                "SELECT p FROM Producto p WHERE p.codigoProducto = :codigo", Producto.class)
+                .setParameter("codigo", codigo)
+                .setMaxResults(1)
+                .getResultList();
             em.getTransaction().commit();
-            return producto;
+            return resultado.isEmpty() ? null : resultado.get(0);
         }catch(RuntimeException ex) {
             if(em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            throw new RuntimeException("Error al consultar el producto");
+            throw new RuntimeException("Error al consultar el producto: "+ex.getMessage(), ex);
         }finally {
             em.close();
         }
@@ -57,9 +58,9 @@ public class ProductoDAO implements IProductoDAO{
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            String consultaJPQL = "SELECT p FROM Producto p WHERE p.nombre = :nombre";
+            String consultaJPQL = "SELECT p FROM Producto p WHERE LOWER(p.nombre) LIKE LOWER(:nombre)";
             TypedQuery<Producto> query = em.createQuery(consultaJPQL, Producto.class);
-            query.setParameter("nombre", nombre);
+            query.setParameter("nombre", "%"+nombre.trim()+"%");
             em.getTransaction().commit();
             return query.getResultList();
         } catch (RuntimeException e) {
@@ -74,31 +75,40 @@ public class ProductoDAO implements IProductoDAO{
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            Producto prod = em.find(Producto.class, producto.getCodigoProducto());
+            Producto prod = em.find(Producto.class, producto.getId());
             if (prod == null) {
                 throw new IllegalArgumentException("No existe ningun producto de codigo: " + producto.getCodigoProducto());
             }
+            prod.setCodigoProducto(producto.getCodigoProducto());
             prod.setNombre(producto.getNombre());
             prod.setPrecio(producto.getPrecio());
+            prod.setTipoProducto(producto.getTipoProducto());
             em.merge(prod);
             em.getTransaction().commit();
         } catch (RuntimeException e) {
-            throw new RuntimeException("Error al actualizar al cliente");
+            throw new RuntimeException("Error al actualizar el producto");
         }  finally {
             em.close();
         }
     }
 
     @Override
-    public void eliminarProducto(Long id) throws Exception {
+    public void eliminarProducto(String codigo) throws Exception {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            Producto producto = em.find(Producto.class, id);
-            if(producto==null) {
-                throw new IllegalArgumentException("No existe el producto: "+producto.getNombre());
+            List<Producto> resultado = em.createQuery(
+                "SELECT p FROM Producto p WHERE p.codigoProducto = :codigo", Producto.class)
+                .setParameter("codigo", codigo)
+                .setMaxResults(1)
+                .getResultList();
+            for (Producto p : resultado) {
+                if(p!=null) {
+                    em.remove(p);
+                }else {
+                    throw new IllegalArgumentException("No existe el producto: "+p.getNombre());
+                }
             }
-            em.remove(producto);
             em.getTransaction().commit();
         } catch (RuntimeException e) {
             if (em.getTransaction().isActive()) {
@@ -109,6 +119,21 @@ public class ProductoDAO implements IProductoDAO{
             em.close();
         }
         
+    }
+    
+    @Override
+    public List<Producto> consultarTodos() {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            String jpql =  "SELECT DISTINCT p FROM Producto p ";
+            List<Producto> entidades = em.createQuery(jpql, Producto.class).getResultList();
+            return entidades;
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Error al consultar los productos", e);
+        }  finally {
+            em.close();
+        }
     }
     
 }

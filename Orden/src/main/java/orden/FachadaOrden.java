@@ -63,4 +63,14 @@ public class FachadaOrden implements IFachadaOrden{
     public void cancelarOrdenServicio(Long idOrden) throws Exception{
         ordenes.cancelarOrdenServicio(idOrden);
     }
+    
+    @Override
+    public List<OrdenServicioDTO> consultarTodos() {
+        return ordenes.consultarTodos();
+    }
+
+    @Override
+    public void actualizarOrden(OrdenServicioDTO ordenServicio) throws Exception {
+        ordenes.actualizarOrden(ordenServicio);
+    }
 }

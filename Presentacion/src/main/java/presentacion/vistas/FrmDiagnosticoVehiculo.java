@@ -1,14 +1,20 @@
 package presentacion.vistas;
 
+import infraestructura.dtos.OrdenServicioDTO;
 import infraestructura.dtos.UsuarioDTO;
+import infraestructura.enumeradores.Estado;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -17,10 +23,12 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.SwingConstants;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import javax.swing.border.CompoundBorder;
@@ -30,6 +38,8 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
+import orden.FachadaOrden;
+import orden.IFachadaOrden;
 
 /**
  *
@@ -41,6 +51,9 @@ public class FrmDiagnosticoVehiculo extends JFrame{
     private final DefaultTableModel modeloTabla = new DefaultTableModel();
     private final UsuarioDTO usuarioActual;
     private JLabel lblUsuarioActivo;   
+    private List<OrdenServicioDTO> listaOrdenesDiagnostico;
+    private IFachadaOrden ordenServicioFachada;
+    private final JTextField textoBuscar = new JTextField();
     
     public FrmDiagnosticoVehiculo(UsuarioDTO usuarioActual) {
         this.tabla = new JTable();
@@ -52,6 +65,7 @@ public class FrmDiagnosticoVehiculo extends JFrame{
         getContentPane().setBackground(Color.WHITE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.usuarioActual = usuarioActual;
+        this.ordenServicioFachada = new FachadaOrden();
 
         configurarMenu();
         setLayout(new BorderLayout());
@@ -86,7 +100,6 @@ public class FrmDiagnosticoVehiculo extends JFrame{
         panelBusqueda.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
         panelBusqueda.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        JTextField textoBuscar = new JTextField();
         textoBuscar.setFont(new Font("Segoe UI", Font.BOLD, 20));
         textoBuscar.setBackground(new Color(230,230,230));
         textoBuscar.setForeground(new Color(50,50,50));
@@ -95,14 +108,19 @@ public class FrmDiagnosticoVehiculo extends JFrame{
             new EmptyBorder(8,15,8,15)
         ));
         
-        JButton botonBuscar = crearBoton("Buscar");
+        textoBuscar.addKeyListener(new KeyAdapter(){
+            @Override
+            public void keyReleased(KeyEvent evt) {
+                txtBuscarKeyReleased(evt);
+            }
+        });
        
         panelBusqueda.add(textoBuscar, BorderLayout.CENTER);
-        panelBusqueda.add(botonBuscar, BorderLayout.EAST);
         
         String[] columnas = {"ID de Orden", "Tipo de Orden","Cliente","Vehiculo"};
         modeloTabla.setColumnIdentifiers(columnas);
         tabla.setModel(modeloTabla);
+        cargarOrdenes();
         
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modeloTabla);
         tabla.setRowSorter(sorter);
@@ -151,6 +169,20 @@ public class FrmDiagnosticoVehiculo extends JFrame{
         add(panelE, BorderLayout.NORTH);
         add(panelCentral, BorderLayout.CENTER);
         
+        botonContinuar.addActionListener(e->{
+            int filaVista = tabla.getSelectedRow();
+            if (filaVista == -1) {
+                JOptionPane.showMessageDialog(this, "Selecciona una orden de la tabla primero.",
+                        "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            int filaModelo = tabla.convertRowIndexToModel(filaVista);
+            OrdenServicioDTO ordenSeleccionada = listaOrdenesDiagnostico.get(filaModelo);
+            new FrmDiagnostico(usuarioActual).setVisible(true);
+            dispose();
+        });
+        
     }
 
     private void configurarMenu() {
@@ -194,7 +226,30 @@ public class FrmDiagnosticoVehiculo extends JFrame{
         setJMenuBar(barraMenu);
 
     }
-
+    
+    private void cargarOrdenes(){
+        modeloTabla.setRowCount(0);
+        try {
+           listaOrdenesDiagnostico = ordenServicioFachada.consultarTodos().stream()
+                   .filter(os -> os.estado() == Estado.EN_PROCESO)
+                   .toList();
+            for (OrdenServicioDTO ordenes : listaOrdenesDiagnostico) {
+                String nombreCliente = (ordenes.cliente()!=null) ? ordenes.cliente().nombre() : "Sin cliente";
+                String datosVehiculo = (ordenes.vehiculo() != null) 
+                        ? ordenes.vehiculo().marca() + " "+ordenes.vehiculo().modelo() +" ("+ordenes.vehiculo().placa()+") "
+                        : "Sin Vehiculo";
+                modeloTabla.addRow(new Object[]{
+                    ordenes.idOrden(),
+                    ordenes.tipoOrden(),
+                    nombreCliente,
+                    datosVehiculo
+                });
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error al cargar las ordenes: " + ex.getMessage());
+        }
+    }
+    
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
         boton.setBackground(Color.BLACK);
@@ -205,6 +260,14 @@ public class FrmDiagnosticoVehiculo extends JFrame{
         return boton;
     }
  
+    
+    private void txtBuscarKeyReleased(KeyEvent evt) {
+        String criterioBusqueda = textoBuscar.getText().trim();
+        DefaultTableModel modeloObtenido = (DefaultTableModel) tabla.getModel();
+        TableRowSorter<DefaultTableModel> ordenador = new TableRowSorter<>(modeloObtenido);
+        tabla.setRowSorter(ordenador);
+        ordenador.setRowFilter(RowFilter.regexFilter("(?i)"+criterioBusqueda));
+    }
 }
 
 
