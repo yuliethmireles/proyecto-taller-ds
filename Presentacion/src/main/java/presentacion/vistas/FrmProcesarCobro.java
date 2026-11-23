@@ -141,14 +141,28 @@ public class FrmProcesarCobro extends JFrame{
         
         
     }
-
+    /**
+     * Constructor que recibe el usuario activo y la orden seleccionada
+     * desde la tabla gestion de cobro para llenar automaticamente el servicio y el total
+     * @param usuarioActual Usuario que inicio sesion
+     * @param ordenPreseleccionada Orden de servicio elegida para cobrar
+     */
     public FrmProcesarCobro(UsuarioDTO usuarioActual, OrdenServicioDTO ordenPreseleccionada) {
         this();
         this.usuarioActual = usuarioActual;
         if (ordenPreseleccionada != null) {
+            // Carga unicamente la orden seleccionada en el combo de servicio
             cmbServicio.removeAllItems();
             cmbServicio.addItem(ordenPreseleccionada);
             cmbServicio.setSelectedItem(ordenPreseleccionada);
+            // Suma el precio por cantidad de cada refaccion para mostrar el total a pagar
+            double total = 0.0;
+            if (ordenPreseleccionada.detalles() != null) {
+                for (DetalleOrdenDTO d : ordenPreseleccionada.detalles()) {
+                    total += d.producto().precio() * d.cantidad();
+                }
+            }
+            txtTotal.setText(String.format("%.2f", total));
             
         }
     }
@@ -223,9 +237,9 @@ public class FrmProcesarCobro extends JFrame{
                 return;
                 
             }
-            // Limpia el simbolo de pesps y convierte el total a numero
+            // Limpia el simbolo de pesps y se redondea el monto a 2 decimales
             String totalTexto = txtTotal.getText().replace("$", "").trim();
-            float monto = Float.parseFloat(totalTexto);
+            float monto = Math.round(Float.parseFloat(totalTexto) * 100f) / 100f;
             if (tipoPago == Pago.TARJETA_CREDITO || tipoPago == Pago.TARJETA_DEBITO) {
                 PeticionCobroDTO peticion = new PeticionCobroDTO();
                 peticion.setMonto(monto);
@@ -264,6 +278,7 @@ public class FrmProcesarCobro extends JFrame{
                     JOptionPane.showMessageDialog(this, "Cobro con tarjeta realizado con exito\nReferencia: " + respuesta.getIdTransaccion(),
                             "Pago Aprobado",
                             JOptionPane.INFORMATION_MESSAGE);
+                    // Regresa a la ventana de gestion de cobro
                     if (usuarioActual != null) {
                         new FrmGestionCobro(usuarioActual).setVisible(true);
                     }

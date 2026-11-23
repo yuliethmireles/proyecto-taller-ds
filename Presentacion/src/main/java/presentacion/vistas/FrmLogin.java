@@ -35,11 +35,10 @@ import javax.swing.border.LineBorder;
  *
  * @author Yulieth Mireles
  */
-public class FrmLogin extends JFrame{
+public final class FrmLogin extends JFrame{
     
     private JTextField txtUsuario = new JTextField();
     private JPasswordField txtContrasenia = new JPasswordField();
-    private JComboBox<Roles> cbxRoles = new JComboBox<>();
     private final IFachadaInicioSesion inicioSesion;
     
     public FrmLogin(){
@@ -75,10 +74,7 @@ public class FrmLogin extends JFrame{
         txtContrasenia = crearContraseniaCampo();
         mensajeContrasenia(txtContrasenia,"Contraseña");
         panelCentral.add(txtContrasenia);
-        
-        cbxRoles = crearComboRol();
-        panelCentral.add(cbxRoles);
-        
+       
         JButton botonInicioSesion = crearBoton("Iniciar Sesion");
         JButton botonRegistrarEmpleado = crearBoton("Registrar Empleado");
         
@@ -100,18 +96,13 @@ public class FrmLogin extends JFrame{
         botonRegistrarEmpleado.addActionListener(e->{
             String nombre = txtUsuario.getText();
             String contrasenia = new String(txtContrasenia.getPassword());
-            Roles rolSeleccionado = (Roles) cbxRoles.getSelectedItem();
             if (nombre.isEmpty() || nombre.equals("Usuario") ||
                 contrasenia.trim().isEmpty() || contrasenia.equals("Contraseña")) {
                 JOptionPane.showMessageDialog(this, "Por favor, ingresa el usuario y la contraseña.", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            if (rolSeleccionado == null) {
-                JOptionPane.showMessageDialog(this, "Por favor, selecciona un rol para el empleado.", "Rol requerido", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
             try {
-                UsuarioDTO usuarioNuevo = new UsuarioDTO(null, nombre, contrasenia, rolSeleccionado);
+                UsuarioDTO usuarioNuevo = new UsuarioDTO(null, nombre, contrasenia, Roles.ADMINISTRADOR);
                 inicioSesion.registraUsuario(usuarioNuevo);
                 JOptionPane.showMessageDialog(this, "Empleado registrado correctamente.", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
                 new FrmLogin().setVisible(true);
@@ -198,45 +189,6 @@ public class FrmLogin extends JFrame{
                 }
             }
         });
-    }
-    
-   private JComboBox<Roles> crearComboRol() {
-        JComboBox<Roles> combo = new JComboBox<>(Roles.values());
-        combo.setMaximumSize(new Dimension(320, 42));
-        combo.setPreferredSize(new Dimension(320, 42));
-        combo.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        combo.setBackground(Color.WHITE);
-        combo.setFocusable(false);
-        combo.setBorder(new CompoundBorder(
-            new LineBorder(Color.BLACK, 1, true),
-            new EmptyBorder(5, 8, 5, 8)
-        ));
-
-        combo.setSelectedIndex(-1);
-
-        combo.setRenderer(new DefaultListCellRenderer() {
-            @Override
-            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
-                                                          boolean isSelected, boolean cellHasFocus) {
-                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                setFont(new Font("Segoe UI", Font.BOLD, 13));
-                setBorder(new EmptyBorder(4, 6, 4, 6));
-
-                if (value == null && index == -1) {
-                    setText("Selecciona un rol");
-                    setForeground(Color.GRAY);
-                } else {
-                    setText(value.toString());
-                    setForeground(isSelected ? Color.WHITE : new Color(30, 30, 30));
-                    if (isSelected) {
-                        setBackground(Color.BLACK);
-                    }
-                }
-                return this;
-            }
-        });
-
-        return combo;
     }
     
     public void mensajeContrasenia(JPasswordField contrasenia, String mensaje) {

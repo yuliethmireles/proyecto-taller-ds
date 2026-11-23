@@ -4,6 +4,8 @@ import datos.daos.InventarioDAO;
 import datos.dominio.Inventario;
 import datos.interfacesdaos.IInventarioDAO;
 import infraestructura.dtos.InventarioDTO;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -18,8 +20,60 @@ public class InventarioBO implements IInventarioBO{
     
     @Override
     public void registrarOrden(InventarioDTO inventario) throws Exception {
-        Inventario entidad = InventarioMapper.toEntity(inventario);
-        inventarioDAO.guardarInventario(entidad);
+        validarInventario(inventario);
+        Long codigoProducto = inventario.producto().id();
+        Inventario existente = inventarioDAO.consultarPorCodigoProducto(codigoProducto);
+        if(existente!=null) {
+            int cantidadProducto = existente.getCantidadProducto() + inventario.cantidadProducto();
+            existente.setCantidadProducto(cantidadProducto);
+            existente.setTotal(existente.getTotal()+inventario.total());
+            existente.setNoFactura(inventario.noFactura());
+            existente.setProveedor(inventario.proveedor());
+            inventarioDAO.actualizarInventario(existente);
+        } else {
+            Inventario entidad = InventarioMapper.toEntity(inventario);
+            inventarioDAO.guardarInventario(entidad);
+        }
+    }
+
+    @Override
+    public InventarioDTO consultarPorCodigoProducto(Long codigoProducto)throws Exception {
+        Inventario entidad = inventarioDAO.consultarPorCodigoProducto(codigoProducto);
+        if(entidad==null) {
+            throw new Exception("No se encontro ningun producto con el ID: "+codigoProducto);
+        }
+        return InventarioMapper.toDTO(entidad);
     }
     
+    @Override
+    public List<InventarioDTO> consultarTodos() {
+        List<Inventario> inventario = inventarioDAO.consultarTodos();
+        return inventario.stream()
+                .map(InventarioMapper::toDTO)
+                .collect(Collectors.toList());
+    }
+    
+    private void validarInventario(InventarioDTO dto) throws Exception {
+        if(dto==null) {
+            throw new IllegalArgumentException("Los datos del inventario no pueden ser nulos");
+        }
+        if(dto.cantidadProducto()==null) {
+            throw new Exception("La cantidad del producto es obligatorio");
+        }
+        if(dto.cantidadProducto()<=0) {
+            throw new Exception("La cantidad del producto tiene que ser mayor a 0");
+        }
+        if(dto.noFactura()==null || dto.noFactura().trim().isEmpty()) {
+            throw new Exception("El numero de factura es obligatorio");
+        }
+        if(dto.proveedor()==null) {
+            throw new Exception("El proveedor es obligatorio");
+        }
+        if(dto.producto()==null) {
+            throw new Exception("Seleccione un producto, es obligatorio");
+        }
+        if(dto.total()<=0) {
+            throw new Exception("El total tiene que ser mayor a 0");
+        }
+    }
 }

@@ -35,6 +35,7 @@ public class ProductoBO implements IProductoBO {
 
     @Override
     public void registrarProducto(ProductoDTO producto) throws Exception{
+        validarProducto(producto);
         Producto entidad = ProductoMapper.toEntity(producto);
         productoDAO.guardarProducto(entidad);
     }
@@ -50,6 +51,7 @@ public class ProductoBO implements IProductoBO {
 
     @Override
     public void actualizarProducto(ProductoDTO producto)throws Exception {
+        validarProducto(producto);
         if(producto==null || producto.id()==null) {
             throw new Exception("El producto que estas intentando actualizar no existe");
         }
@@ -63,6 +65,24 @@ public class ProductoBO implements IProductoBO {
         return productos.stream()
                 .map(ProductoMapper::toDTO)
                 .collect(Collectors.toList());
+    }
+    
+    private void validarProducto(ProductoDTO dto) throws Exception {
+        if(dto==null) {
+            throw new IllegalArgumentException("Los datos del producto no pueden ser nulos");
+        }
+        if(dto.codigoProducto()==null || dto.codigoProducto().trim().isEmpty()) {
+            throw new Exception("El codigo del producto es obligatorio");
+        }
+        if(dto.nombre()==null || dto.nombre().trim().isEmpty()) {
+            throw new Exception("El nombre del producto es obligatorio");
+        }
+        if(dto.precio()<=0) {
+            throw new Exception("El precio del producto no puede ser menor a 0");
+        }
+        if(dto.tipoProducto()==null) {
+            throw new Exception("El tipo del producto es obligatorio");
+        }
     }
 
 }

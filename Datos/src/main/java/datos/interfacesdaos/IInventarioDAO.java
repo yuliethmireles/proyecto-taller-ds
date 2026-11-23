@@ -1,6 +1,7 @@
 package datos.interfacesdaos;
 
 import datos.dominio.Inventario;
+import java.util.List;
 
 /**
  * @author Yulieth Mireles
@@ -9,10 +10,8 @@ import datos.dominio.Inventario;
 public interface IInventarioDAO {
 
     public void guardarInventario(Inventario inventario);
-
-    public Inventario consultarPorCodigo(int codigoInventario);
-
-    public Inventario consultarPorCodigoProducto(int codigoProducto);
-
+    public Inventario consultarPorCodigo(Long codigoInventario);
+    public Inventario consultarPorCodigoProducto(Long codigoProducto);
     public void actualizarInventario(Inventario inventario);
+    public List<Inventario> consultarTodos();
 }

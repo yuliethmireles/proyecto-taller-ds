@@ -2,12 +2,14 @@ package infraestructura.dtos;
 
 import infraestructura.enumeradores.Estado;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario, ClienteDTO cliente) {
+public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario, ClienteDTO cliente, List<DetalleOrdenDTO> detalles) {
 
     public static class Builder {
         private Long idOrden;
@@ -19,7 +21,9 @@ public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String te
         private VehiculoDTO vehiculo;
         private UsuarioDTO usuario;
         private ClienteDTO cliente;
+        private List<DetalleOrdenDTO> detalles = new ArrayList<>();
 
+       
         public Builder() {
             this.fechaHora = LocalDateTime.now();
             this.estado = Estado.EN_PROCESO;
@@ -69,9 +73,17 @@ public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String te
             this.telefono = telefono;
             return this;
         }
+
+      
+
+        public Builder detalles(List<DetalleOrdenDTO> detalles) {
+            this.detalles = detalles;
+            return this;
+        }
+        
         
         public OrdenServicioDTO build(){
-            return new OrdenServicioDTO( idOrden, fechaHora, telefono,tipoOrden,estado, diagnostico, vehiculo, usuario, cliente);
+            return new OrdenServicioDTO( idOrden, fechaHora, telefono,tipoOrden,estado, diagnostico, vehiculo, usuario, cliente, detalles);
         }
 
     }

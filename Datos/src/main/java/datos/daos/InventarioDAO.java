@@ -2,7 +2,9 @@ package datos.daos;
 
 import datos.conexion.Conexion;
 import datos.dominio.Inventario;
+import datos.dominio.Producto;
 import datos.interfacesdaos.IInventarioDAO;
+import java.util.List;
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
@@ -18,6 +20,10 @@ public class InventarioDAO implements IInventarioDAO {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
+            if (inventario.getProducto() != null && inventario.getProducto().getId() != null) {
+                Producto productoExistente = em.getReference(Producto.class, inventario.getProducto().getId());
+                inventario.setProducto(productoExistente);
+            }
             em.persist(inventario);
             em.getTransaction().commit();
         }catch (RuntimeException e) {
@@ -31,7 +37,7 @@ public class InventarioDAO implements IInventarioDAO {
     }
 
     @Override
-    public Inventario consultarPorCodigo(int codigoInventario) {
+    public Inventario consultarPorCodigo(Long codigoInventario) {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
@@ -52,20 +58,17 @@ public class InventarioDAO implements IInventarioDAO {
     }
 
     @Override
-    public Inventario consultarPorCodigoProducto(int codigoProducto) {
+    public Inventario consultarPorCodigoProducto(Long codigoProducto) {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            String consultaJPQL = "SELECT i FROM Inventario i JOIN FETCH i.producto p WHERE p.codigoProducto = :codigo";
+            String consultaJPQL = "SELECT i FROM Inventario i JOIN FETCH i.producto p WHERE p.id = :codigo";
             TypedQuery<Inventario> query = em.createQuery(consultaJPQL, Inventario.class);
             query.setParameter("codigo", codigoProducto);
             em.getTransaction().commit();
             return query.getSingleResult();
         } catch(NoResultException ex) {
-            if(em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
-            throw new IllegalArgumentException("No existe ningun producto en el inventario con ese codigo");
+            return null;
         }finally {
             em.close();
         }
@@ -76,21 +79,30 @@ public class InventarioDAO implements IInventarioDAO {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
-            Inventario i = em.find(Inventario.class, inventario.getCodigoInventario());
-            if(i==null) {
-                throw new IllegalArgumentException("No existe el inventario " + inventario.getCodigoInventario());
-            }
-            i.setCodigoInventario(inventario.getCodigoInventario());
-            i.setProducto(inventario.getProducto());
-            i.setCantidadProducto(inventario.getCantidadProducto());
-            i.setNoFactura(inventario.getNoFactura());
-            i.setProveedor(inventario.getProveedor());
-            i.setTotal(inventario.getTotal());
-            em.merge(i);
+            em.merge(inventario);
             em.getTransaction().commit();
         } catch (RuntimeException e) {
             throw new RuntimeException("Error al actualizar el inventario");
         }  finally {
+            em.close();
+        }
+    }
+    
+    @Override
+    public List<Inventario> consultarTodos() {
+        EntityManager em = Conexion.crearConexion();
+        try {
+            em.getTransaction().begin();
+            String consultaJPQL = "SELECT i FROM Inventario i JOIN FETCH i.producto";
+            TypedQuery<Inventario> query = em.createQuery(consultaJPQL, Inventario.class);
+            em.getTransaction().commit();
+            return query.getResultList();
+        }catch (RuntimeException e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw new RuntimeException("Error al consultar el inventario", e);
+        }finally {
             em.close();
         }
     }

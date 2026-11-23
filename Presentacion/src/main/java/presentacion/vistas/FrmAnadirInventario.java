@@ -25,12 +25,14 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableModel;
 import producto.FachadaProducto;
 import producto.IFachadaProducto;
 
@@ -39,6 +41,9 @@ import producto.IFachadaProducto;
  * @author Yulieth Mireles
  */
 public class FrmAnadirInventario extends JFrame{
+    
+    
+    private FrmInventario inventarioPantalla;
     private final JComboBox cbxNombreProducto = new JComboBox();
     private final JTextField txtFactura = new JTextField();
     private final JTextField txtProveedor = new JTextField();
@@ -49,7 +54,8 @@ public class FrmAnadirInventario extends JFrame{
     private final IFachadaProducto productoFachada;
     private final IFachadaInventario inventarioFachada;
     
-    public FrmAnadirInventario() {
+    public FrmAnadirInventario(FrmInventario inventarioPantalla) {
+        this.inventarioPantalla = inventarioPantalla;
         
         setTitle("AÑADIR INVENTARIO");
         setSize(500, 750);
@@ -160,6 +166,9 @@ public class FrmAnadirInventario extends JFrame{
             try {
                 InventarioDTO inventario = new InventarioDTO(null, producto, noFactura, proveedor, cant, tot);
                 inventarioFachada.registrarOrden(inventario);
+                if(inventarioPantalla!=null) {
+                    inventarioPantalla.llenarTabla();
+                }
                 JOptionPane.showMessageDialog(this, "Inventario registrado correctamente.", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
                 eliminarCampos();
                 dispose();

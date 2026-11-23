@@ -11,7 +11,7 @@ import java.util.List;
  */
 public interface IOrdenServicioDAO {
 
-    public void guardarOrden(OrdenServicio ordenServicio);
+    public void guardarOrden(OrdenServicio ordenServicio)throws Exception;
     public OrdenServicio consultarPorCodigo(Long codigo);
     public void actualizarOrden(OrdenServicio ordenServicio);
     public void eliminarOrden(Long idOrdenServicio);

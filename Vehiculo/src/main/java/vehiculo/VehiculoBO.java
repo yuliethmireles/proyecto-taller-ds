@@ -28,13 +28,15 @@ public class VehiculoBO implements IVehiculoBO {
     }
 
     @Override
-    public void registrarVehiculo(VehiculoDTO vehiculo) {
+    public void registrarVehiculo(VehiculoDTO vehiculo) throws Exception {
+        validarVehiculo(vehiculo);
         Vehiculo entidad = VehiculoMapper.toEntity(vehiculo);
         vehiculoDAO.guardarVehiculo(entidad);
     }
 
     @Override
     public void actualizarVehiculo(VehiculoDTO vehiculo) throws Exception{
+        validarVehiculo(vehiculo);
         Vehiculo vehiculoExistente = vehiculoDAO.consultarPorId(vehiculo.idCliente());
         if(vehiculoExistente==null) {
             throw new Exception("El vehiculo que estas intentando actualizar no existe");
@@ -83,4 +85,25 @@ public class VehiculoBO implements IVehiculoBO {
                 .collect(Collectors.toList());
     }
 
+    private void validarVehiculo(VehiculoDTO dto) throws Exception {
+        if(dto==null) {
+            throw new IllegalArgumentException("Los datos del vehiculo no pueden ser nulos");
+        }
+        if(dto.anio()<=1900 || dto.anio()>=2030) {
+            throw new Exception("El año del vehiculo tiene que ser un año valido");
+        }
+        if(dto.idCliente()==null) {
+            throw new Exception("Seleccionar el cliente es obligatorio");
+        }
+        if(dto.idVehiculo()==null) {
+            throw new Exception("Seleccionar el vehiculo es obligatorio");
+        }
+        if(dto.marca()==null || dto.marca().trim().isEmpty()) {
+            throw new Exception("La marca del vehiculo es obligatorio");
+        }
+        if(dto.placa()==null || dto.placa().trim().isEmpty()) {
+            throw new Exception("la placa del vehiculo es obligatorio");
+        }
+    }
+    
 }

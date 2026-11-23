@@ -4,6 +4,7 @@ package datos.dominio;
 import infraestructura.enumeradores.Estado;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.List;
 import javax.persistence.*;
 
 /**
@@ -47,20 +48,27 @@ public class OrdenServicio implements Serializable {
     @ManyToOne()
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
+    
+    
+    @OneToMany(mappedBy = "orden", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<DetalleOrden> detalles;
 
     public OrdenServicio() {
     }
 
-    public OrdenServicio(LocalDateTime fechaHora, String telefono, String tipoOrden, Estado estado, OrdenDiagnostico diagnostico, Vehiculo vehiculo, Usuario usuario, Cliente cliente) {
+    public OrdenServicio(LocalDateTime fechaHora, String tipoOrden, String telefono, Estado estado, OrdenDiagnostico diagnostico, Vehiculo vehiculo, Cliente cliente, Usuario usuario, List<DetalleOrden> detalles) {
         this.fechaHora = fechaHora;
         this.tipoOrden = tipoOrden;
         this.telefono = telefono;
         this.estado = estado;
         this.diagnostico = diagnostico;
         this.vehiculo = vehiculo;
-        this.usuario = usuario;
         this.cliente = cliente;
+        this.usuario = usuario;
+        this.detalles = detalles;
     }
+
+    
 
     public Long getIdOrden() {
         return idOrden;
@@ -133,6 +141,15 @@ public class OrdenServicio implements Serializable {
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
+
+    public List<DetalleOrden> getDetalles() {
+        return detalles;
+    }
+
+    public void setDetalles(List<DetalleOrden> detalles) {
+        this.detalles = detalles;
+    }
+    
 
     @Override
     public String toString() {

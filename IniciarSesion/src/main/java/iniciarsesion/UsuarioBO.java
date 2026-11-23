@@ -29,9 +29,24 @@ public class UsuarioBO implements IUsuarioBO {
 
     @Override
     public void registraUsuario(UsuarioDTO usuario) throws Exception {
+        validarUsuario(usuario);
         Usuario entidad = UsuarioMapper.toEntity(usuario);
         usuarioDAO.guardarUsuario(entidad);
     }
     
+    private void validarUsuario(UsuarioDTO dto) throws Exception {
+        if(dto==null) {
+            throw new IllegalArgumentException("Los datos del usuario no pueden ser nulos");
+        }
+        if(dto.nombre()==null || dto.nombre().trim().isEmpty()) {
+            throw new Exception("El nombre del usuario es obligatorio");
+        }
+        if(dto.contrasenia()==null || dto.contrasenia().trim().isEmpty()) {
+            throw new Exception("La contraseña es obligatorio");
+        }
+        if(dto.rol()==null) {
+            throw new Exception("El rol es obligatorio");
+        }
+    }
 
 }

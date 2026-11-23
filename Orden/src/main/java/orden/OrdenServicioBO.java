@@ -20,7 +20,8 @@ public class OrdenServicioBO implements IOrdenServicioBO {
     }
 
     @Override
-    public void procesarNuevaOrden(OrdenServicioDTO orden) {
+    public void procesarNuevaOrden(OrdenServicioDTO orden) throws Exception {
+        validarOrden(orden);
         OrdenServicio entidad = OrdenServicioMapper.toEntity(orden);
         ordenServicioDAO.guardarOrden(entidad);
     }
@@ -29,7 +30,7 @@ public class OrdenServicioBO implements IOrdenServicioBO {
     public void actualizarEstadoOrden(Long idOrden, Estado estadoOrdenServicio) throws Exception{
         OrdenServicio entidad = ordenServicioDAO.consultarPorCodigo(idOrden);
         if(entidad==null) {
-            throw new Exception("El cliente que estas intentando actualizar no existe");
+            throw new Exception("La orden que estas intentando actualizar no existe");
         }
         entidad.setEstado(estadoOrdenServicio);
         ordenServicioDAO.actualizarOrden(entidad);
@@ -58,12 +59,36 @@ public class OrdenServicioBO implements IOrdenServicioBO {
     
     @Override
     public void actualizarOrden(OrdenServicioDTO ordenServicio) throws Exception{
+        validarOrden(ordenServicio);
         OrdenServicio ordenActualizar = ordenServicioDAO.consultarPorCodigo(ordenServicio.idOrden());
         if(ordenActualizar==null) {
             throw new Exception("La orden que estas intentando actualizar no existe");
         }
         OrdenServicio entidad = OrdenServicioMapper.toEntity(ordenServicio);
         ordenServicioDAO.actualizarOrden(entidad);
+    }
+    
+    
+    private void validarOrden(OrdenServicioDTO dto) throws Exception {
+        if(dto==null) {
+            throw new IllegalArgumentException("Los datos de las ordenes no pueden ser nulos");
+        }
+        if(dto.cliente()==null) {
+            throw new Exception("Es obligatorio seleccionar al cliente de la orden");
+        }
+        if(dto.telefono()==null || dto.telefono().trim().isEmpty()) {
+            throw new Exception("El numero de telefono es obligatorio");
+        }
+        if(!dto.telefono().matches("^[0-9]{10}$")) {
+            throw new Exception("El numero de telefono tiene que contener 10 digitos");
+        }
+        if(dto.vehiculo()==null) {
+            throw new Exception("Es obligatorio seleccionar un vehiculo");
+        }
+        if(dto.tipoOrden()==null) {
+            throw new Exception("Es obligatorio seleccionar el tipo de mantenimiento que se le va a hacer");
+        }
+        
     }
 
 }

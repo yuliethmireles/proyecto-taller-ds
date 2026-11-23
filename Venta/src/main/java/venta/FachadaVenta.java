@@ -1,14 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package venta;
 
 import infraestructura.dtos.VentaDTO;
 import java.util.List;
 
 /**
- *
+ * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public class FachadaVenta implements IFachadaVenta{
@@ -17,7 +13,6 @@ public class FachadaVenta implements IFachadaVenta{
     public FachadaVenta() {
         this.ventaBO = new VentaBO();
     }
-    
 
     @Override
     public void registrarVenta(VentaDTO ventaDTO) throws Exception {

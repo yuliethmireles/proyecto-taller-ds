@@ -1,25 +1,61 @@
 package datos.daos;
 
 import datos.conexion.Conexion;
+import datos.dominio.DetalleOrden;
+import datos.dominio.Inventario;
 import datos.dominio.OrdenServicio;
 import datos.interfacesdaos.IOrdenServicioDAO;
+import infraestructura.dtos.DetalleOrdenDTO;
 import java.util.List;
 import javax.persistence.EntityManager;
+import javax.persistence.NoResultException;
+import javax.persistence.TypedQuery;
 
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public class OrdenServicioDAO implements IOrdenServicioDAO {
-
+    private InventarioDAO inventarioDAO;
     @Override
-    public void guardarOrden(OrdenServicio ordenServicio) {
+    public void guardarOrden(OrdenServicio ordenServicio) throws Exception{
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
+            List<DetalleOrden> listaDetalles = ordenServicio.getDetalles();
+            if (listaDetalles != null) {
+                for (DetalleOrden detalle : listaDetalles) {
+                    Long codigo = detalle.getProducto().getId();
+                    TypedQuery<Inventario> query = em.createQuery(
+                        "SELECT i FROM Inventario i JOIN FETCH i.producto p WHERE p.id = :codigo",
+                        Inventario.class
+                    );
+                    query.setParameter("codigo", codigo);
+                    Inventario inv;
+                    try {
+                        inv = query.getSingleResult();
+                    } catch (NoResultException ex) {
+                        throw new Exception("No hay existencia registrada en inventario" + detalle.getProducto().getNombre());
+                    }
+
+                    if (inv.getCantidadProducto() < detalle.getCantidad()) {
+                        throw new Exception(
+                            "No hay inventario suficiente para '" + detalle.getProducto().getNombre() +
+                            "'. Disponible: " + inv.getCantidadProducto() + ", Solicitado: " + detalle.getCantidad()
+                        );
+                    }
+
+                    int nuevaCantidad = inv.getCantidadProducto() - detalle.getCantidad();
+                    if (nuevaCantidad < 0) {
+                        throw new Exception("El inventario no puede quedar en negativo.");
+                    }
+                    inv.setCantidadProducto(nuevaCantidad);
+                    em.merge(inv);
+                }
+            }
             em.persist(ordenServicio);
             em.getTransaction().commit();
-        }catch (RuntimeException e) {
+        }catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
@@ -67,6 +103,7 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
             os.setCliente(ordenServicio.getCliente());
             os.setDiagnostico(ordenServicio.getDiagnostico());
             os.setEstado(ordenServicio.getEstado());
+            os.setDetalles(ordenServicio.getDetalles());
             em.merge(os);
             em.getTransaction().commit();
         } catch (RuntimeException e) {
