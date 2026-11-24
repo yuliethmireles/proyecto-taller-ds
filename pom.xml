@@ -13,7 +13,6 @@
     <name>ProyectoTaller</name>
     <modules>
         <module>Presentacion</module>
-        <module>Negocio</module>
         <module>Datos</module>
         <module>Infraestructura</module>
         <module>IniciarSesion</module>

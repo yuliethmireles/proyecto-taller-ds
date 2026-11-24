@@ -84,8 +84,10 @@ public class FrmMenu extends JFrame{
         fila3.setBackground(Color.WHITE);
         JButton botonHistorialVentas = crearBoton("Historial de Ventas");
         JButton botonAniadirProducto = crearBoton("Añadir Producto");
+        JButton botonCerrarSesion = crearBoton("Cerrar Sesion");
         fila3.add(botonHistorialVentas);
         fila3.add(botonAniadirProducto);
+        fila3.add(botonCerrarSesion);
         
         
         // Creacion de eventos
@@ -112,6 +114,9 @@ public class FrmMenu extends JFrame{
         });
         botonAniadirProducto.addActionListener(e -> {
             new FrmProducto(usuarioActual).setVisible(true);dispose();
+        });
+        botonCerrarSesion.addActionListener(e->{
+            dispose();
         });
         
         panelBotones.add(fila1);

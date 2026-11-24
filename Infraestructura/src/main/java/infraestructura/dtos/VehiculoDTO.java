@@ -1,12 +1,12 @@
 package infraestructura.dtos;
 
-import infraestructura.enumeradores.CondicionVehiculo;
+import infraestructura.enumeradores.Condicion;
 
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public record VehiculoDTO(Long idVehiculo, String marca, String modelo, int anio, String placa, CondicionVehiculo condicionVehiculo, Long idCliente) {
+public record VehiculoDTO(Long idVehiculo, String marca, String modelo, int anio, String placa, Condicion condicionVehiculo, Long idCliente) {
     @Override
     public String toString() {
         return "marca= " + marca + "placa= " + placa;
@@ -17,11 +17,11 @@ public record VehiculoDTO(Long idVehiculo, String marca, String modelo, int anio
         private String modelo;
         private int anio;
         private String placa;
-        private CondicionVehiculo condicionVehiculo;
+        private Condicion condicionVehiculo;
         private Long idCliente;
         
         public Builder() {
-            this.condicionVehiculo = CondicionVehiculo.BUENO;
+            this.condicionVehiculo = Condicion.BUENO;
         }
         
         public Builder idVehiculo(Long idVehiculo){
@@ -49,7 +49,7 @@ public record VehiculoDTO(Long idVehiculo, String marca, String modelo, int anio
             return this;
         }
         
-        public Builder condicionVehiculo(CondicionVehiculo condicionVehiculo) {
+        public Builder condicionVehiculo(Condicion condicionVehiculo) {
             this.condicionVehiculo = condicionVehiculo;
             return this;
         }

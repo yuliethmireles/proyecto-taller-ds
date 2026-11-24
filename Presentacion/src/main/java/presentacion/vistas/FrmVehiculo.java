@@ -5,7 +5,7 @@ import cliente.IFachadaCliente;
 import infraestructura.dtos.ClienteDTO;
 import infraestructura.dtos.UsuarioDTO;
 import infraestructura.dtos.VehiculoDTO;
-import infraestructura.enumeradores.CondicionVehiculo;
+import infraestructura.enumeradores.Condicion;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -50,7 +50,7 @@ public class FrmVehiculo extends JFrame{
     private final JTextField txtAnio = new JTextField();
     private final JTextField txtPlaca = new JTextField();
     private final JComboBox<ClienteDTO> cbxCliente = new JComboBox<>();
-    private JComboBox<CondicionVehiculo> cbxCondicionVehiculo = new JComboBox<>();
+    private JComboBox<Condicion> cbxCondicionVehiculo = new JComboBox<>();
     private final IFachadaCliente clienteFachada;
     private final UsuarioDTO usuarioActual;
     private final JLabel lblUsuarioActivo;   
@@ -198,7 +198,7 @@ public class FrmVehiculo extends JFrame{
             String modelo = txtModelo.getText().trim();
             String anio = txtAnio.getText().trim();
             String placa = txtPlaca.getText().trim();
-            CondicionVehiculo condicion = (CondicionVehiculo) cbxCondicionVehiculo.getSelectedItem();
+            Condicion condicion = (Condicion) cbxCondicionVehiculo.getSelectedItem();
             ClienteDTO cliente = (ClienteDTO) cbxCliente.getSelectedItem();
             Integer anioEntero = Integer.valueOf(anio);
             try {
@@ -230,7 +230,7 @@ public class FrmVehiculo extends JFrame{
             String marca = txtMarca.getText();
             String anio = txtAnio.getText();
             String placa = txtPlaca.getText();
-            CondicionVehiculo condicion = (CondicionVehiculo) cbxCondicionVehiculo.getSelectedItem();
+            Condicion condicion = (Condicion) cbxCondicionVehiculo.getSelectedItem();
             Integer anioEntero = Integer.valueOf(anio);
             ClienteDTO cliente = (ClienteDTO) cbxCliente.getSelectedItem();
             try {
@@ -379,8 +379,8 @@ public class FrmVehiculo extends JFrame{
         
     }
     
-    private JComboBox<CondicionVehiculo> crearComboCondicion() {
-        JComboBox<CondicionVehiculo> combo = new JComboBox<>(CondicionVehiculo.values());
+    private JComboBox<Condicion> crearComboCondicion() {
+        JComboBox<Condicion> combo = new JComboBox<>(Condicion.values());
         combo.setMaximumSize(new Dimension(320, 42));
         combo.setPreferredSize(new Dimension(320, 42));
         combo.setFont(new Font("Segoe UI", Font.BOLD, 13));

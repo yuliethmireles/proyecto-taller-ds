@@ -2,13 +2,14 @@ package datos.daos;
 
 import datos.conexion.Conexion;
 import datos.dominio.OrdenDiagnostico;
+import datos.dominio.OrdenServicio;
 import datos.interfacesdaos.IOrdenDiagnosticoDAO;
 import javax.persistence.EntityManager;
 
 
 /**
  * @author Yulieth Mireles
- * @author Pirown
+ * @author Gael Galaviz
  */
 public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
 
@@ -17,6 +18,10 @@ public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
         EntityManager em = Conexion.crearConexion();
         try {
             em.getTransaction().begin();
+            if (diagnostico.getOrdenServicio() != null && diagnostico.getOrdenServicio().getIdOrden() != null) {
+                OrdenServicio ordenServicio = em.getReference(OrdenServicio.class, diagnostico.getOrdenServicio().getIdOrden());
+                diagnostico.setOrdenServicio(ordenServicio);
+            }
             em.persist(diagnostico);
             em.getTransaction().commit();
         }catch (RuntimeException e) {
@@ -30,7 +35,7 @@ public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
     }
 
     @Override
-    public OrdenDiagnostico consultarPorId(int idDiagnostico) {
+    public OrdenDiagnostico consultarPorId(Long idDiagnostico) {
         EntityManager em = Conexion.crearConexion();
         try {
             OrdenDiagnostico inventario = em.find(OrdenDiagnostico.class, idDiagnostico);
@@ -60,6 +65,7 @@ public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
             }
             od.setEstadoFrenos(diagnostico.getEstadoFrenos());
             od.setFecha(diagnostico.getFecha());
+            od.setEstadoFrenos(diagnostico.getEstadoFrenos());
             od.setEstadoElectrico(diagnostico.getEstadoElectrico());
             od.setEstadoMotor(diagnostico.getEstadoMotor());
             od.setEstadoSuspension(diagnostico.getEstadoSuspension());

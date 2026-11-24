@@ -33,10 +33,6 @@ public class OrdenServicio implements Serializable {
     @Column(name = "estado", nullable = false)
     private Estado estado;
 
-    @OneToOne
-    @JoinColumn(name = "idDiagnostico", nullable = true)
-    private OrdenDiagnostico diagnostico;
-
     @ManyToOne()
     @JoinColumn(name = "id_vehiculo", nullable = false)
     private Vehiculo vehiculo;
@@ -49,6 +45,8 @@ public class OrdenServicio implements Serializable {
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
     
+    @OneToMany(mappedBy = "ordenServicio", cascade = CascadeType.ALL)
+    private List<OrdenDiagnostico> ordenDiagnostico;
     
     @OneToMany(mappedBy = "orden", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<DetalleOrden> detalles;
@@ -56,19 +54,17 @@ public class OrdenServicio implements Serializable {
     public OrdenServicio() {
     }
 
-    public OrdenServicio(LocalDateTime fechaHora, String tipoOrden, String telefono, Estado estado, OrdenDiagnostico diagnostico, Vehiculo vehiculo, Cliente cliente, Usuario usuario, List<DetalleOrden> detalles) {
+    public OrdenServicio(LocalDateTime fechaHora, String tipoOrden, String telefono, Estado estado, Vehiculo vehiculo, Cliente cliente, Usuario usuario, List<DetalleOrden> detalles, List<OrdenDiagnostico> ordenDiagnostico) {
         this.fechaHora = fechaHora;
         this.tipoOrden = tipoOrden;
         this.telefono = telefono;
         this.estado = estado;
-        this.diagnostico = diagnostico;
         this.vehiculo = vehiculo;
         this.cliente = cliente;
         this.usuario = usuario;
         this.detalles = detalles;
+        this.ordenDiagnostico = ordenDiagnostico;
     }
-
-    
 
     public Long getIdOrden() {
         return idOrden;
@@ -101,15 +97,7 @@ public class OrdenServicio implements Serializable {
     public void setEstado(Estado estado) {
         this.estado = estado;
     }
-
-    public OrdenDiagnostico getDiagnostico() {
-        return diagnostico;
-    }
-
-    public void setDiagnostico(OrdenDiagnostico diagnostico) {
-        this.diagnostico = diagnostico;
-    }
-
+    
     public Vehiculo getVehiculo() {
         return vehiculo;
     }
@@ -149,7 +137,14 @@ public class OrdenServicio implements Serializable {
     public void setDetalles(List<DetalleOrden> detalles) {
         this.detalles = detalles;
     }
-    
+
+    public List<OrdenDiagnostico> getOrdenDiagnostico() {
+        return ordenDiagnostico;
+    }
+
+    public void setOrdenDiagnostico(List<OrdenDiagnostico> ordenDiagnostico) {
+        this.ordenDiagnostico = ordenDiagnostico;
+    }
 
     @Override
     public String toString() {

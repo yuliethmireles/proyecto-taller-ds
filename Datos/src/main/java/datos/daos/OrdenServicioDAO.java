@@ -101,7 +101,6 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
             os.setTelefono(ordenServicio.getTelefono());
             os.setVehiculo(ordenServicio.getVehiculo());
             os.setCliente(ordenServicio.getCliente());
-            os.setDiagnostico(ordenServicio.getDiagnostico());
             os.setEstado(ordenServicio.getEstado());
             os.setDetalles(ordenServicio.getDetalles());
             em.merge(os);

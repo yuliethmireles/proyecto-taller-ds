@@ -87,8 +87,10 @@ public final class FrmLogin extends JFrame{
                 JOptionPane.showMessageDialog(this, "Bienvenido, "+usuarioIniciado.nombre()+" ("+usuarioIniciado.rol()+")");
                 FrmMenu menu = new FrmMenu(usuarioIniciado);
                 menu.setVisible(true);
+                eliminarCampos();
                 this.dispose();
             } catch (Exception ex) {
+                eliminarCampos();
                 JOptionPane.showMessageDialog(this, ex.getMessage(),"Error de acceso", JOptionPane.WARNING_MESSAGE);
             }
         });
@@ -106,8 +108,10 @@ public final class FrmLogin extends JFrame{
                 inicioSesion.registraUsuario(usuarioNuevo);
                 JOptionPane.showMessageDialog(this, "Empleado registrado correctamente.", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
                 new FrmLogin().setVisible(true);
+                eliminarCampos();
                 this.dispose();
             } catch (Exception ex) {
+                eliminarCampos();
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al registrar", JOptionPane.ERROR_MESSAGE);
             }
         });
@@ -189,6 +193,11 @@ public final class FrmLogin extends JFrame{
                 }
             }
         });
+    }
+    
+    public void eliminarCampos() {
+        txtContrasenia.setText("");
+        txtUsuario.setText("");
     }
     
     public void mensajeContrasenia(JPasswordField contrasenia, String mensaje) {

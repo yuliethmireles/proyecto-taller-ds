@@ -75,7 +75,6 @@ public class FrmOrdenServicio extends JFrame {
     private final IFachadaProducto productoFachada;
     private final IFachadaCliente clienteFachada;
     private final IFachadaVehiculo vehiculoFachada;
-    private IFachadaInventario inventarioFachada;
     private final IFachadaOrden ordenServicio;
     private final UsuarioDTO usuarioActual;
     private JLabel lblUsuarioActivo;   
@@ -362,7 +361,7 @@ public class FrmOrdenServicio extends JFrame {
                     
                     
                 }
-                OrdenServicioDTO ordenActualizada = new OrdenServicioDTO(ordenSeleccionada.idOrden(), LocalDateTime.now(), telefono, tipoOrden, Estado.EN_PROCESO, null, vehiculo, usuarioActual, cliente, detalles);
+                OrdenServicioDTO ordenActualizada = new OrdenServicioDTO(ordenSeleccionada.idOrden(), LocalDateTime.now(), telefono, tipoOrden, Estado.EN_PROCESO, vehiculo, usuarioActual, cliente, detalles);
                 ordenServicio.actualizarOrden(ordenActualizada);
                 JOptionPane.showMessageDialog(this,"Orden actualizada correctamente","Exito",JOptionPane.INFORMATION_MESSAGE);
                 eliminarCampos();
@@ -414,7 +413,7 @@ public class FrmOrdenServicio extends JFrame {
                     }
                     detalles.add(new DetalleOrdenDTO(null, prodSelec, cant));
                 }
-                OrdenServicioDTO ordenS = new OrdenServicioDTO(null, LocalDateTime.now(), telefono, tipoOrden, Estado.EN_PROCESO, null, vehiculo, usuarioActual, clt, detalles);
+                OrdenServicioDTO ordenS = new OrdenServicioDTO(null, LocalDateTime.now(), telefono, tipoOrden, Estado.EN_PROCESO, vehiculo, usuarioActual, clt, detalles);
                 ordenServicio.registrarOrden(ordenS);
                 JOptionPane.showMessageDialog(this, "Orden registrada correctamente.", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
                 eliminarCampos();

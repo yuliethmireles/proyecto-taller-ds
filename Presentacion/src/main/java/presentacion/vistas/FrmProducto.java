@@ -59,7 +59,7 @@ public class FrmProducto extends JFrame{
         getContentPane().setBackground(Color.WHITE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.productoFachada = new FachadaProducto();
-        this.usuarioActual = null;
+        this.usuarioActual = usuarioActual;
 
         configurarMenu();
         setLayout(new BorderLayout());

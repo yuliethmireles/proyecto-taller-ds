@@ -10,8 +10,6 @@ import datos.dominio.OrdenDiagnostico;
 public interface IOrdenDiagnosticoDAO {
 
     public void guardarDiagnostico(OrdenDiagnostico diagnostico);
-
-    public OrdenDiagnostico consultarPorId(int idDiagnostico);
-
+    public OrdenDiagnostico consultarPorId(Long idDiagnostico);
     public void actualizarDiagnostico(OrdenDiagnostico diagnostico);
 }

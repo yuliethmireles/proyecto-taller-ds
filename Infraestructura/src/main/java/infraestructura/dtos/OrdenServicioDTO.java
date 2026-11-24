@@ -9,7 +9,7 @@ import java.util.List;
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, String diagnostico, VehiculoDTO vehiculo, UsuarioDTO usuario, ClienteDTO cliente, List<DetalleOrdenDTO> detalles) {
+public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String telefono,String tipoOrden, Estado estado, VehiculoDTO vehiculo, UsuarioDTO usuario, ClienteDTO cliente, List<DetalleOrdenDTO> detalles) {
 
     public static class Builder {
         private Long idOrden;
@@ -17,7 +17,6 @@ public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String te
         private String tipoOrden;
         private String telefono;
         private Estado estado;
-        private String diagnostico;
         private VehiculoDTO vehiculo;
         private UsuarioDTO usuario;
         private ClienteDTO cliente;
@@ -46,11 +45,6 @@ public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String te
 
         public Builder estado(Estado estado) {
             this.estado = estado;
-            return this;
-        }
-
-        public Builder diagnostico(String diagnostico) {
-            this.diagnostico = diagnostico;
             return this;
         }
 
@@ -83,7 +77,7 @@ public record OrdenServicioDTO (Long idOrden, LocalDateTime fechaHora, String te
         
         
         public OrdenServicioDTO build(){
-            return new OrdenServicioDTO( idOrden, fechaHora, telefono,tipoOrden,estado, diagnostico, vehiculo, usuario, cliente, detalles);
+            return new OrdenServicioDTO( idOrden, fechaHora, telefono,tipoOrden,estado, vehiculo, usuario, cliente, detalles);
         }
 
     }

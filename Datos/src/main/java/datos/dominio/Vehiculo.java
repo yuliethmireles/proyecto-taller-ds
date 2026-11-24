@@ -1,7 +1,7 @@
 package datos.dominio;
 
 
-import infraestructura.enumeradores.CondicionVehiculo;
+import infraestructura.enumeradores.Condicion;
 import java.io.Serializable;
 import javax.persistence.*;
 
@@ -32,7 +32,7 @@ public class Vehiculo implements Serializable {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "condicion_vehiculo", nullable = false)
-    private CondicionVehiculo condicionVehiculo;
+    private Condicion condicionVehiculo;
 
     @ManyToOne()
     @JoinColumn(name = "id_cliente", nullable = false)
@@ -41,7 +41,7 @@ public class Vehiculo implements Serializable {
     public Vehiculo() {
     }
 
-    public Vehiculo(String marca, String modelo, Integer anio, String placa, CondicionVehiculo condicionVehiculo, Cliente cliente) {
+    public Vehiculo(String marca, String modelo, Integer anio, String placa, Condicion condicionVehiculo, Cliente cliente) {
         this.marca = marca;
         this.modelo = modelo;
         this.anio = anio;
@@ -90,11 +90,11 @@ public class Vehiculo implements Serializable {
         this.placa = placa;
     }
 
-    public CondicionVehiculo getCondicionVehiculo() {
+    public Condicion getCondicionVehiculo() {
         return condicionVehiculo;
     }
 
-    public void setCondicionVehiculo(CondicionVehiculo condicionVehiculo) {
+    public void setCondicionVehiculo(Condicion condicionVehiculo) {
         this.condicionVehiculo = condicionVehiculo;
     }
 

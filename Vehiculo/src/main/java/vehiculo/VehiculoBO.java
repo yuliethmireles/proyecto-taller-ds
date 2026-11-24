@@ -95,9 +95,6 @@ public class VehiculoBO implements IVehiculoBO {
         if(dto.idCliente()==null) {
             throw new Exception("Seleccionar el cliente es obligatorio");
         }
-        if(dto.idVehiculo()==null) {
-            throw new Exception("Seleccionar el vehiculo es obligatorio");
-        }
         if(dto.marca()==null || dto.marca().trim().isEmpty()) {
             throw new Exception("La marca del vehiculo es obligatorio");
         }

@@ -4,7 +4,7 @@ package infraestructura.enumeradores;
  *
  * @author Yulieth Mireles
  */
-public enum CondicionVehiculo {
+public enum Condicion {
     BUENO,
     REGULAR,
     CRITICA,

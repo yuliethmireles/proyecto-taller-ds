@@ -179,8 +179,7 @@ public class FrmDiagnosticoVehiculo extends JFrame{
             
             int filaModelo = tabla.convertRowIndexToModel(filaVista);
             OrdenServicioDTO ordenSeleccionada = listaOrdenesDiagnostico.get(filaModelo);
-            new FrmDiagnostico(usuarioActual).setVisible(true);
-            dispose();
+            new FrmDiagnostico(usuarioActual, ordenSeleccionada).setVisible(true);
         });
         
     }
