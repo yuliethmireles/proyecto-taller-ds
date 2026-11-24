@@ -9,7 +9,7 @@ import javax.persistence.TypedQuery;
 
 /**
  * @author Yulieth Mireles
- * @author Pirown
+ * @author Gael Galaviz
  */
 public class VentaDAO implements IVentaDAO {
 

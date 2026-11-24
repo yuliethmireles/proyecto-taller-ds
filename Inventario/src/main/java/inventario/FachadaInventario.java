@@ -4,8 +4,8 @@ import infraestructura.dtos.InventarioDTO;
 import java.util.List;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FachadaInventario implements IFachadaInventario{
     private final IInventarioBO inventariBO;

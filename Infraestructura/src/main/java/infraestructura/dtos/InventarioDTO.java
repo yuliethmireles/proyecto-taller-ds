@@ -3,7 +3,6 @@ package infraestructura.dtos;
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
- * @author Pirown
  */
 public record InventarioDTO(Long codigoInventario, ProductoDTO producto, String noFactura, String proveedor, Integer cantidadProducto, float total) {
     public static class Builder {

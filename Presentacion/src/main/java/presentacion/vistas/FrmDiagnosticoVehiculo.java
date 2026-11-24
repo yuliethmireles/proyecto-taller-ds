@@ -42,8 +42,8 @@ import orden.FachadaOrden;
 import orden.IFachadaOrden;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmDiagnosticoVehiculo extends JFrame{
     

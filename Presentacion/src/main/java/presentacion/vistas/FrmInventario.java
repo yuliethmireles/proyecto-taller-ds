@@ -39,8 +39,8 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public final class FrmInventario extends JFrame{
     

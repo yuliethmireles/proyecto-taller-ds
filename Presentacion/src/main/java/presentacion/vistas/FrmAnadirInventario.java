@@ -32,13 +32,12 @@ import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
-import javax.swing.table.DefaultTableModel;
 import producto.FachadaProducto;
 import producto.IFachadaProducto;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmAnadirInventario extends JFrame{
     

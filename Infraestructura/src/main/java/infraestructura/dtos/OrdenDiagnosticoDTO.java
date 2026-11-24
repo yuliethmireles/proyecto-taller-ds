@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
- * @author Pirown
  */
 public record OrdenDiagnosticoDTO(Long idDiagnostico, LocalDateTime fecha, Condicion estadoMotor, Condicion estadoFrenos, Condicion estadoSuspension, Condicion estadoElectrico, OrdenServicioDTO ordenServicio) {
     public static class Builder {

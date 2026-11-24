@@ -4,7 +4,7 @@ import infraestructura.dtos.VentaDTO;
 import java.util.List;
 
 /**
- *
+ * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public interface IVentaBO {

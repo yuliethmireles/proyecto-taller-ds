@@ -6,8 +6,8 @@ import java.io.Serializable;
 import javax.persistence.*;
 
 /**
- *
- * @author LABCISCO-PC072
+ * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 @Entity
 @Table(name = "vehiculos")

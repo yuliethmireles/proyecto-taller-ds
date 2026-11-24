@@ -5,7 +5,7 @@
 package infraestructura.dtos;
 
 /**
- *
+ * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public class PeticionCobroDTO {

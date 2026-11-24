@@ -4,7 +4,7 @@ import infraestructura.dtos.VehiculoDTO;
 import java.util.List;
 
 /**
- *
+ * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public interface IFachadaVehiculo {

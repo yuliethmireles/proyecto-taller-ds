@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class InventarioBO implements IInventarioBO{
     private final IInventarioDAO inventarioDAO;

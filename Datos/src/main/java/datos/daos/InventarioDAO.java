@@ -11,7 +11,7 @@ import javax.persistence.TypedQuery;
 
 /**
  * @author Yulieth Mireles
- * @author Pirown
+ * @author Gael Galaviz
  */
 public class InventarioDAO implements IInventarioDAO {
 

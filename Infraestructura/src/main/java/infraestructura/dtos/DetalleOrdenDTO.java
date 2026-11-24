@@ -1,9 +1,7 @@
 package infraestructura.dtos;
 
-import com.sun.jdi.IntegerType;
-
 /**
- *
+ * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 public record DetalleOrdenDTO (Long idDetalle, ProductoDTO producto, Integer cantidad){

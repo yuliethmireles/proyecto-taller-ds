@@ -4,7 +4,6 @@ import cliente.FachadaCliente;
 import cliente.IFachadaCliente;
 import infraestructura.dtos.ClienteDTO;
 import infraestructura.dtos.DetalleOrdenDTO;
-import infraestructura.dtos.InventarioDTO;
 import infraestructura.dtos.OrdenServicioDTO;
 import infraestructura.dtos.ProductoDTO;
 import infraestructura.dtos.UsuarioDTO;
@@ -12,7 +11,6 @@ import infraestructura.dtos.VehiculoDTO;
 import infraestructura.enumeradores.Estado;
 import infraestructura.enumeradores.TipoReparacion;
 import infraestructura.enumeradores.TipoServicio;
-import inventario.IFachadaInventario;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -59,8 +57,8 @@ import vehiculo.FachadaVehiculo;
 import vehiculo.IFachadaVehiculo;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmOrdenServicio extends JFrame {
     

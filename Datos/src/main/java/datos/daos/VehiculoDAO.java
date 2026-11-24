@@ -9,8 +9,8 @@ import javax.persistence.EntityManager;
 import javax.persistence.TypedQuery;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class VehiculoDAO implements IVehiculoDAO {
 

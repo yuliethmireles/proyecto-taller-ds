@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
- * @author Pirown
  */
 public record VentaDTO(Long idVenta, LocalDateTime fecha, Pago metodoPago, double total, OrdenServicioDTO orden) {
     public static class Builder {

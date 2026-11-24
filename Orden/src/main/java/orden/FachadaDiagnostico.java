@@ -3,8 +3,8 @@ package orden;
 import infraestructura.dtos.OrdenDiagnosticoDTO;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FachadaDiagnostico implements IFachadaDiagnostico{
 

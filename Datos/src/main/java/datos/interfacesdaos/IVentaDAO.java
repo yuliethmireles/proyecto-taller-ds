@@ -4,8 +4,8 @@ import datos.dominio.Venta;
 import java.util.List;
 
 /**
- *
- * @author Pirown
+ * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public interface IVentaDAO {
 

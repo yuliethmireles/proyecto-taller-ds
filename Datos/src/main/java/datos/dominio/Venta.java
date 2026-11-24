@@ -15,8 +15,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 /**
- *
- * @author Pirown
+ * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 @Entity
 @Table(name = "ventas")

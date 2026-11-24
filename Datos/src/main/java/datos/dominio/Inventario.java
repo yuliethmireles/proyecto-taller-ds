@@ -11,8 +11,8 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 /**
- *
- * @author Pirown
+ * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 @Entity
 @Table(name = "inventario")

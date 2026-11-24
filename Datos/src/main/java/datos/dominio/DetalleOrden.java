@@ -8,7 +8,7 @@ import java.io.Serializable;
 import javax.persistence.*;
 
 /**
- *
+ * @author Yulieth Mireles
  * @author Gael Galaviz
  */
 @Entity

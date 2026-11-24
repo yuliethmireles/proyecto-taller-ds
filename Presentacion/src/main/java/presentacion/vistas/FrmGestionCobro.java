@@ -40,8 +40,8 @@ import orden.FachadaOrden;
 import orden.IFachadaOrden;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmGestionCobro extends JFrame {
 

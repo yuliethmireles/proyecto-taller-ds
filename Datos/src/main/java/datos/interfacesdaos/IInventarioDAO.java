@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * @author Yulieth Mireles
- * @author Pirown
+ * @author Gael Galaviz
  */
 public interface IInventarioDAO {
 

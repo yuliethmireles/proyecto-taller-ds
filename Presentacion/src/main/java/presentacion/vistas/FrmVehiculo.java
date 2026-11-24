@@ -41,8 +41,8 @@ import vehiculo.FachadaVehiculo;
 import vehiculo.IFachadaVehiculo;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmVehiculo extends JFrame{
     private final JTextField txtMarca = new JTextField();

@@ -8,8 +8,8 @@ import java.util.List;
 import javax.persistence.*;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 @Entity
 @Table(name = "ordenes_servicio")

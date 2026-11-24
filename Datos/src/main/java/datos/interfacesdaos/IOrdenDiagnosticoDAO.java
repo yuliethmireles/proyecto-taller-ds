@@ -4,8 +4,8 @@ import datos.dominio.OrdenDiagnostico;
 
 
 /**
- *
- * @author Pirown
+ * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public interface IOrdenDiagnosticoDAO {
 

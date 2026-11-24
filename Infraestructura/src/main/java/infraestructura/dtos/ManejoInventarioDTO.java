@@ -5,7 +5,6 @@ import infraestructura.enumeradores.TipoMovimiento;
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
- * @author Pirown
  */
 public record ManejoInventarioDTO (String nombreProducto, int cantidad, TipoMovimiento movimientoRealizar) {
     public static class Builder {

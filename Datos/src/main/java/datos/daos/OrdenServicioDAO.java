@@ -5,7 +5,6 @@ import datos.dominio.DetalleOrden;
 import datos.dominio.Inventario;
 import datos.dominio.OrdenServicio;
 import datos.interfacesdaos.IOrdenServicioDAO;
-import infraestructura.dtos.DetalleOrdenDTO;
 import java.util.List;
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;

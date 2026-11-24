@@ -40,8 +40,8 @@ import venta.FachadaVenta;
 import venta.IFachadaVenta;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmHistorialVentas extends JFrame{
     private final IFachadaVenta ventaFachada = new FachadaVenta();

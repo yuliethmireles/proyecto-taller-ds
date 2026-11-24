@@ -8,7 +8,6 @@ import infraestructura.dtos.OrdenServicioDTO;
 import infraestructura.dtos.UsuarioDTO;
 import infraestructura.dtos.VehiculoDTO;
 import infraestructura.enumeradores.Condicion;
-import infraestructura.enumeradores.Estado;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -40,8 +39,8 @@ import orden.IFachadaDiagnostico;
 import orden.IFachadaOrden;
 
 /**
- *
  * @author Yulieth Mireles
+ * @author Gael Galaviz
  */
 public class FrmDiagnostico extends JFrame{
     private final JComboBox<ClienteDTO> cbxCliente = new JComboBox<>();
