@@ -40,7 +40,7 @@ public class InventarioBO implements IInventarioBO{
     public InventarioDTO consultarPorCodigoProducto(Long codigoProducto)throws Exception {
         Inventario entidad = inventarioDAO.consultarPorCodigoProducto(codigoProducto);
         if(entidad==null) {
-            throw new Exception("No se encontro ningun producto con el ID: "+codigoProducto);
+            return null;
         }
         return InventarioMapper.toDTO(entidad);
     }

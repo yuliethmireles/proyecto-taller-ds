@@ -4,6 +4,7 @@ import cliente.FachadaCliente;
 import cliente.IFachadaCliente;
 import infraestructura.dtos.ClienteDTO;
 import infraestructura.dtos.DetalleOrdenDTO;
+import infraestructura.dtos.InventarioDTO;
 import infraestructura.dtos.OrdenServicioDTO;
 import infraestructura.dtos.ProductoDTO;
 import infraestructura.dtos.UsuarioDTO;
@@ -11,6 +12,8 @@ import infraestructura.dtos.VehiculoDTO;
 import infraestructura.enumeradores.Estado;
 import infraestructura.enumeradores.TipoReparacion;
 import infraestructura.enumeradores.TipoServicio;
+import inventario.FachadaInventario;
+import inventario.IFachadaInventario;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -43,12 +46,17 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.SwingConstants;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import orden.FachadaOrden;
 import orden.IFachadaOrden;
 import producto.FachadaProducto;
@@ -75,9 +83,19 @@ public class FrmOrdenServicio extends JFrame {
     private final IFachadaVehiculo vehiculoFachada;
     private final IFachadaOrden ordenServicio;
     private final UsuarioDTO usuarioActual;
+    private final IFachadaInventario inventarioFachada;
     private JLabel lblUsuarioActivo;   
     private List<ClienteDTO> listarClientes = new ArrayList<>();
     private OrdenServicioDTO ordenSeleccionada = null;
+    
+    private final DefaultTableModel modeloTabla = new DefaultTableModel() {
+        public boolean isCellEditable (int r, int c) {
+            return false;
+        }
+    };
+    private final JTable tablaOrdenes = new JTable(modeloTabla);
+    private final JTextField txtFiltroTabla = new JTextField();
+    private List<OrdenServicioDTO> listaTodasLasOrdenes = new ArrayList<>();
     
     public FrmOrdenServicio(UsuarioDTO usuarioActual) {
         
@@ -92,6 +110,7 @@ public class FrmOrdenServicio extends JFrame {
         this.vehiculoFachada = new FachadaVehiculo();
         this.ordenServicio = new FachadaOrden();
         this.productoFachada = new FachadaProducto();
+        this.inventarioFachada = new FachadaInventario();
 
         configurarMenu();
         setLayout(new BorderLayout());
@@ -152,6 +171,7 @@ public class FrmOrdenServicio extends JFrame {
         panelVehiculo.add(crearPanel("Vehiculo: ", cbxVehiculo), BorderLayout.CENTER);
         panelVehiculo.add(botonAgregarVehiculo, BorderLayout.EAST);
         
+        txtTelefono.setEditable(false);
         JPanel panelTelefono = crearPanel("Telefono", txtTelefono);
         
         JPanel panelRefaccion = new JPanel(new GridLayout(1,2,30,0));
@@ -173,6 +193,28 @@ public class FrmOrdenServicio extends JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error al cargar productos: " + ex.getMessage());
         }
+        
+        cbxProducto.addActionListener(e->{
+            Object seleccionado = cbxProducto.getSelectedItem();
+            try {
+                if (seleccionado instanceof ProductoDTO prod) {
+                    InventarioDTO inv = inventarioFachada.consultarPorCodigoProducto(prod.id());
+                    if (inv==null || inv.cantidadProducto()<=0) {
+                        JOptionPane.showMessageDialog(this, "El producto "+prod.nombre()+" no cuenta con inventario.", "Sin Inventario",JOptionPane.WARNING_MESSAGE);
+                        txtCantidad.setText("");
+                        txtCantidad.setEditable(false);
+                    }else {
+                        txtCantidad.setEditable(true);
+                    }
+                }else {
+                    txtCantidad.setText("");
+                    txtCantidad.setEditable(false);
+                }
+            }catch(Exception ex) {
+                JOptionPane.showMessageDialog(this, "Error al verificar el inventario: "+ex.getMessage(), "Error",JOptionPane.ERROR_MESSAGE);           
+            }
+            
+        });
         
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
         panelBotones.setOpaque(false);
@@ -197,6 +239,35 @@ public class FrmOrdenServicio extends JFrame {
         botonBuscar.setPreferredSize(new Dimension(180,48));
         panelBotones.add(botonBuscar);
         
+        JButton botonLimpiar = crearBoton("Limpiar");
+        botonLimpiar.setPreferredSize(new Dimension(180, 48));
+        panelBotones.add(botonLimpiar);
+        // Configurar las columnas y el ordenamiento de la tabla de ordenes
+        modeloTabla.setColumnIdentifiers(new String[]{"ID", "Tipo de Orden", "Cliente", "Vehiculo", "Estado", "Fecha"});
+        tablaOrdenes.setRowHeight(28);
+        TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(modeloTabla);
+        tablaOrdenes.setRowSorter(sorter);
+        // Filtrar las filas de la tabla en tiempo real segun lo escrito la tabla de ordenes
+        txtFiltroTabla.addKeyListener(new KeyAdapter(){
+            public void keyReleased(KeyEvent e){
+                sorter.setRowFilter(RowFilter.regexFilter("(?i)" + txtFiltroTabla.getText().trim()));
+            }
+        });
+        // Carga los datos de la orden seleccionada en el formulario cuando hacer clic en una fila
+        tablaOrdenes.getSelectionModel().addListSelectionListener(e ->{
+            if (!e.getValueIsAdjusting() && tablaOrdenes.getSelectedRow() != -1) {
+                int fila = tablaOrdenes.convertRowIndexToModel(tablaOrdenes.getSelectedRow());
+                cargarOrdenEnFormulario(listaTodasLasOrdenes.get(fila), botonEditar, botonEliminar);
+            }
+        });
+        
+        JScrollPane scrollTabla = new JScrollPane(tablaOrdenes);
+        scrollTabla.setPreferredSize(new Dimension(0, 250));
+        scrollTabla.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
+       
+        
+        
         panelCentral.add(panelTipoOrden);
         panelCentral.add(Box.createVerticalStrut(25));
         panelCentral.add(panelNombre);
@@ -208,10 +279,17 @@ public class FrmOrdenServicio extends JFrame {
         panelCentral.add(panelRefaccion);
         panelCentral.add(Box.createVerticalStrut(35));
         panelCentral.add(panelBotones);
-        panelCentral.add(Box.createVerticalGlue());
+        panelCentral.add(Box.createVerticalStrut(15));
+        panelCentral.add(crearPanel("Buscar en todas las ordenes:", txtFiltroTabla));
+        panelCentral.add(Box.createVerticalStrut(8));
+        panelCentral.add(scrollTabla);        
+        // Agregar desplazamiento vertical al panel principal
+        JScrollPane scrollPrincipal = new JScrollPane(panelCentral);
+        scrollPrincipal.setBorder(null);
+        scrollPrincipal.getVerticalScrollBar().setUnitIncrement(16);
         
         add(panelE, BorderLayout.NORTH);
-        add(panelCentral, BorderLayout.CENTER);
+        add(scrollPrincipal, BorderLayout.CENTER);
         
         botonAgregarCliente.addActionListener(e->{
             new FrmCliente(usuarioActual).setVisible(true);dispose();
@@ -219,6 +297,13 @@ public class FrmOrdenServicio extends JFrame {
         
         botonAgregarVehiculo.addActionListener(e->{
             new FrmVehiculo(usuarioActual).setVisible(true);dispose();
+        });
+        
+        botonLimpiar.addActionListener(e -> {
+            eliminarCampos();
+            tablaOrdenes.clearSelection();
+            botonEditar.setEnabled(false);
+            botonEliminar.setEnabled(false);
         });
         
         botonBuscar.addActionListener(e->{
@@ -276,7 +361,7 @@ public class FrmOrdenServicio extends JFrame {
                     }
                 }
                 if (ordenSeleccionada!=null) {
-                    txtTelefono.setText(ordenSeleccionada.telefono()!=null ? ordenSeleccionada.telefono():"");
+                    
                     if (ordenSeleccionada.cliente()!=null) {
                         for (int i = 0; i < cbxNombreCliente.getItemCount(); i++) {
                             ClienteDTO clt = cbxNombreCliente.getItemAt(i);
@@ -285,6 +370,11 @@ public class FrmOrdenServicio extends JFrame {
                                 break;
                             }
                         }
+                    }
+                    if (ordenSeleccionada.telefono() != null) {
+                        txtTelefono.setText(ordenSeleccionada.telefono());
+                    } else {
+                        txtTelefono.setText("");
                     }
                     
                     cbxProducto.setSelectedIndex(-1);
@@ -363,6 +453,7 @@ public class FrmOrdenServicio extends JFrame {
                 ordenServicio.actualizarOrden(ordenActualizada);
                 JOptionPane.showMessageDialog(this,"Orden actualizada correctamente","Exito",JOptionPane.INFORMATION_MESSAGE);
                 eliminarCampos();
+                cargarTablaOrdenes();
                 botonEditar.setEnabled(false);
                 botonEliminar.setEnabled(false);
             } catch (Exception ex) {
@@ -377,11 +468,13 @@ public class FrmOrdenServicio extends JFrame {
                     ordenServicio.cancelarOrdenServicio(ordenSeleccionada.idOrden());
                     JOptionPane.showMessageDialog(this,"Orden eliminada correctamente","Exito",JOptionPane.INFORMATION_MESSAGE);
                     eliminarCampos();
+                    cargarTablaOrdenes();
                     botonEliminar.setEnabled(false);
                     botonEditar.setEnabled(false);
                 }else {
                     JOptionPane.showMessageDialog(this,"La orden ya esta compleatda, no se puede eliminar","Aviso",JOptionPane.WARNING_MESSAGE);
                     eliminarCampos();
+                    cargarTablaOrdenes();
                     botonEliminar.setEnabled(false);
                     botonEditar.setEnabled(false);
                 }
@@ -404,7 +497,16 @@ public class FrmOrdenServicio extends JFrame {
                 List<DetalleOrdenDTO> detalles = new ArrayList<>();
                 Object proSeleccionado = cbxProducto.getSelectedItem();
                 if (proSeleccionado instanceof ProductoDTO prodSelec && !txtCantidad.getText().isBlank()) {
+                    InventarioDTO inv = inventarioFachada.consultarPorCodigoProducto(prodSelec.id());
+                    if (inv==null || inv.cantidadProducto()<=0) {
+                        JOptionPane.showMessageDialog(this, "El producto no cuenta con inventario", "Sin Inventario", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
                     int cant = Integer.parseInt(txtCantidad.getText().trim());
+                    if (cant > inv.cantidadProducto()) {
+                        JOptionPane.showMessageDialog(this, "Inventario insuficiente. Disponible: "+inv.cantidadProducto(), "Stock Insuficiente", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
                     if (cant<=0) {
                         JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a 0.", "Cantidad Invalida", JOptionPane.WARNING_MESSAGE);
                         return;
@@ -415,6 +517,7 @@ public class FrmOrdenServicio extends JFrame {
                 ordenServicio.registrarOrden(ordenS);
                 JOptionPane.showMessageDialog(this, "Orden registrada correctamente.", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
                 eliminarCampos();
+                cargarTablaOrdenes();
                 botonEliminar.setEnabled(false);
                 botonEditar.setEnabled(false);
             } catch (Exception ex) {
@@ -479,12 +582,18 @@ public class FrmOrdenServicio extends JFrame {
             Object clienteSelect = cbxNombreCliente.getSelectedItem();
             if (clienteSelect instanceof  ClienteDTO clienteMostrar) {
                 filtroCliente.setText(clienteMostrar.nombre());
+                if (clienteMostrar.telefono() != null) {
+                    txtTelefono.setText(clienteMostrar.telefono());
+                }else{
+                    txtTelefono.setText("");
+                }
                 carrosCliente();
-            }else {
+            }else if (clienteSelect == null) {
+                txtTelefono.setText("");
                 cbxVehiculo.removeAllItems();
             }
         });
-        
+        cargarTablaOrdenes();
     }
 
     private void configurarMenu() {
@@ -651,6 +760,7 @@ public class FrmOrdenServicio extends JFrame {
     
     public void eliminarCampos() {
         txtTelefono.setText("");
+        cbxNombreCliente.setModel(new DefaultComboBoxModel<>(listarClientes.toArray(new ClienteDTO[0])));
         cbxNombreCliente.setSelectedIndex(-1);
         cbxTipoServicio.setSelectedIndex(0);
         cargarDetallesTipoOrden();
@@ -676,6 +786,109 @@ public class FrmOrdenServicio extends JFrame {
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Error al cargar los vehiculo ", JOptionPane.ERROR_MESSAGE);
             }
         }
+    }
+    /**
+     * Consulta todas las ordenes registradas y llena la tabla principal
+     */
+    private void cargarTablaOrdenes(){
+        modeloTabla.setRowCount(0);
+        listaTodasLasOrdenes = ordenServicio.consultarTodos();
+        if (listaTodasLasOrdenes == null) {
+            return;
+        }
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm" );
+        for (OrdenServicioDTO os : listaTodasLasOrdenes ) {
+            String cliente = "Sin cliente";
+            if (os.cliente() != null) {
+                cliente = os.cliente().nombre();
+                
+            }
+            
+            String vehiculo = "Sin vehiculo";
+            if (os.vehiculo() != null) {
+                vehiculo = os.vehiculo().marca() + " (" + os.vehiculo().placa() + ")";
+            }
+            
+            String fecha = "";
+            if (os.fechaHora() != null) {
+                fecha = os.fechaHora().format(fmt);
+            }
+            modeloTabla.addRow(new Object[]{
+                os.idOrden(), os.tipoOrden(), cliente, vehiculo, os.estado(), fecha
+            });
+            
+        }
+    }
+    /**
+     * Rellena los campos del formulario con los datos de la orden elegida en la tabla
+     * y activa los botones edicion y eliminacion si la orden sigue activa
+     * @param orden Orden de servicio seleccionada en la tabla
+     * @param botonEditar Boton de editar que se habilita o deshabilita segun el estado
+     * @param botonEliminar Boton de eliminar que se habilita o deshabilita segun el estado
+     */
+    private void cargarOrdenEnFormulario(OrdenServicioDTO orden, JButton botonEditar, JButton botonEliminar){
+        if (orden == null) {
+            return;
+        }
+        this.ordenSeleccionada = orden;
+        if (orden.cliente() != null) {
+            cbxNombreCliente.setModel(new DefaultComboBoxModel<>(listarClientes.toArray(new ClienteDTO[0])));
+            for (int i = 0; i < cbxNombreCliente.getItemCount(); i++) {   
+                if (Objects.equals(cbxNombreCliente.getItemAt(i).id(), orden.cliente().id())) {
+                    cbxNombreCliente.setSelectedIndex(i);
+                    break;
+                    
+                }
+                
+            }
+        }
+        if (orden.telefono() != null) {
+            txtTelefono.setText(orden.telefono());
+        } else {
+            txtTelefono.setText("");
+        }
+        if (orden.vehiculo() != null) {
+            for (int i = 0; i < cbxVehiculo.getItemCount(); i++) {
+                if (Objects.equals(cbxVehiculo.getItemAt(i).idVehiculo(), orden.vehiculo().idVehiculo() )) {
+                    cbxVehiculo.setSelectedIndex(i);
+                    break;
+                }
+                
+            }
+        }
+        cbxProducto.setSelectedIndex(-1);
+        txtCantidad.setText("1");
+        if (orden.detalles() != null && !orden.detalles().isEmpty()) {
+            DetalleOrdenDTO det = orden.detalles().get(0);
+            if (det.producto() != null) {
+                for(int i = 0; i < cbxProducto.getItemCount(); i++){
+                    if (Objects.equals(cbxProducto.getItemAt(i).id(), det.producto().id() )) {
+                        cbxProducto.setSelectedIndex(i);
+                        break;
+                        
+                    }
+                }
+            }
+            txtCantidad.setText(String.valueOf(det.cantidad()));
+            
+        }
+        if (orden.tipoOrden() != null && orden.tipoOrden().contains(" - ")) {
+            String[] partes = orden.tipoOrden().split(" - ", 2);
+            cbxTipoServicio.setSelectedItem(partes[0]);
+            cargarDetallesTipoOrden();
+            for (int i = 0; i < cbxDetalleServicio.getItemCount(); i++) {
+                if (cbxDetalleServicio.getItemAt(i).toString().equals(partes[1])) {
+                    cbxDetalleServicio.setSelectedIndex(i);
+                    break;
+                    
+                }
+                
+            }
+            
+        }
+        boolean editable = (orden.estado() != Estado.COMPLETADA && orden.estado() != Estado.CANCELADA);
+        botonEditar.setEnabled(editable);
+        botonEliminar.setEnabled(editable);
     }
     
 }

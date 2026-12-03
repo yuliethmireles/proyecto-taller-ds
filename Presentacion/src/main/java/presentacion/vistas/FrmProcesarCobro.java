@@ -240,28 +240,24 @@ public class FrmProcesarCobro extends JFrame{
             String totalTexto = txtTotal.getText().replace("$", "").trim();
             float monto = Math.round(Float.parseFloat(totalTexto) * 100f) / 100f;
             if (tipoPago == Pago.TARJETA_CREDITO || tipoPago == Pago.TARJETA_DEBITO) {
-                PeticionCobroDTO peticion = new PeticionCobroDTO();
-                peticion.setMonto(monto);
-                peticion.setDescripcion("Orden: " + ordenSeleccionada.idOrden() + " - " + ordenSeleccionada 
-                .tipoOrden());
-                // Asigma el token de prueba segun el tipo de tarjeta elegido
-                if (tipoPago == Pago.TARJETA_DEBITO) {
-                    peticion.setTokenMetodoPago("pm_card_visa_debit");
-                    
-                }else{
-                    peticion.setTokenMetodoPago("pm_card_visa");
-                }
+                String token = (tipoPago == Pago.TARJETA_DEBITO) ? "pm_card_visa_debit":"pm_card_visa";
+                
+                PeticionCobroDTO peticion = new PeticionCobroDTO.Builder()
+                        .setMonto(monto)
+                        .setDescripcion("Orden: "+ordenSeleccionada.idOrden()+" - "+ordenSeleccionada.tipoOrden())
+                        .setTokenMetodoPago(token)
+                        .build();
                 
                 setCursor(new Cursor(Cursor.WAIT_CURSOR));
                 RespuestaCobroDTO respuesta = pasarelaPago.procesarCobro(peticion);
                 setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
                 
-                if (respuesta.isExitoso()) {
+                if (respuesta.exitoso()) {
                     // Confirma con el tipo de tarjeta que devolvio Stripe si es credito o debito
                     Pago pagoFinal = tipoPago;
-                    if ("debit".equalsIgnoreCase(respuesta.getTipoTarjeta())) {
+                    if ("debit".equalsIgnoreCase(respuesta.tipoTarjeta())) {
                         pagoFinal = Pago.TARJETA_DEBITO;   
-                    }else if("credit".equalsIgnoreCase(respuesta.getTipoTarjeta())){
+                    }else if("credit".equalsIgnoreCase(respuesta.tipoTarjeta())){
                         pagoFinal = Pago.TARJETA_CREDITO;
                         
                     }
@@ -274,7 +270,7 @@ public class FrmProcesarCobro extends JFrame{
                             .ordenServicio(ordenSeleccionada)
                             .build();
                     ventaFachada.registrarVenta(nuevaVenta);
-                    JOptionPane.showMessageDialog(this, "Cobro con tarjeta realizado con exito\nReferencia: " + respuesta.getIdTransaccion(),
+                    JOptionPane.showMessageDialog(this, "Cobro con tarjeta realizado con exito\nReferencia: " + respuesta.idTransaccion(),
                             "Pago Aprobado",
                             JOptionPane.INFORMATION_MESSAGE);
                     // Regresa a la ventana de gestion de cobro
@@ -283,7 +279,7 @@ public class FrmProcesarCobro extends JFrame{
                     }
                     dispose();
                 } else {
-                    JOptionPane.showMessageDialog(this, "El cobro fue declinado:\n" + respuesta.getMensaje(),
+                    JOptionPane.showMessageDialog(this, "El cobro fue declinado:\n" + respuesta.mensaje(),
                             "Error de pago",
                             JOptionPane.ERROR_MESSAGE);
                 }

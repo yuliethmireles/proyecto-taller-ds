@@ -1,60 +1,43 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package infraestructura.dtos;
 
 /**
  *
  * @author Gael Galaviz
  */
-public class RespuestaCobroDTO {
-    private boolean exitoso;
-    private String mensaje;
-    private String idTransaccion;
-    private String tipoTarjeta;
+public record RespuestaCobroDTO(boolean exitoso, String mensaje, String idTransaccion, String tipoTarjeta) {
+    public static class Builder {
+        private boolean exitoso;
+        private String mensaje;
+        private String idTransaccion;
+        private String tipoTarjeta;
 
-    public RespuestaCobroDTO() {
-    }
+        public Builder() { 
+            
+        }
 
-    public RespuestaCobroDTO(boolean exitoso, String mensaje, String idTransaccion, String tipoTarjeta) {
-        this.exitoso = exitoso;
-        this.mensaje = mensaje;
-        this.idTransaccion = idTransaccion;
-        this.tipoTarjeta = tipoTarjeta;
-    }
+        public Builder TipoTarjeta(String tipoTarjeta) {
+            this.tipoTarjeta = tipoTarjeta;
+            return this;
+        }
 
-    public String getTipoTarjeta() {
-        return tipoTarjeta;
-    }
+        public Builder Exitoso(boolean exitoso) {
+            this.exitoso = exitoso;
+            return this;
+        }
 
-    public void setTipoTarjeta(String tipoTarjeta) {
-        this.tipoTarjeta = tipoTarjeta;
-    }
-    
-    public boolean isExitoso() {
-        return exitoso;
-    }
-
-    public void setExitoso(boolean exitoso) {
-        this.exitoso = exitoso;
-    }
-
-    public String getMensaje() {
-        return mensaje;
-    }
-
-    public void setMensaje(String mensaje) {
-        this.mensaje = mensaje;
+        public Builder Mensaje(String mensaje) {
+            this.mensaje = mensaje;
+            return this;
+        }
+        
+        public Builder IdTransaccion(String idTransaccion) {
+            this.idTransaccion = idTransaccion;
+            return this;
+        }
+        
+        public RespuestaCobroDTO build() {
+            return new RespuestaCobroDTO(exitoso, mensaje, idTransaccion, tipoTarjeta);
+        }
     }
 
-    public String getIdTransaccion() {
-        return idTransaccion;
-    }
-
-    public void setIdTransaccion(String idTransaccion) {
-        this.idTransaccion = idTransaccion;
-    }
-    
-    
 }

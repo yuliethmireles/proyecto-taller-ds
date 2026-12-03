@@ -36,7 +36,6 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
                     } catch (NoResultException ex) {
                         throw new Exception("No hay existencia registrada en inventario" + detalle.getProducto().getNombre());
                     }
-
                     if (inv.getCantidadProducto() < detalle.getCantidad()) {
                         throw new Exception(
                             "No hay inventario suficiente para '" + detalle.getProducto().getNombre() +

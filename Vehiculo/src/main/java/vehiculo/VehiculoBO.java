@@ -101,6 +101,9 @@ public class VehiculoBO implements IVehiculoBO {
         if(dto.placa()==null || dto.placa().trim().isEmpty()) {
             throw new Exception("la placa del vehiculo es obligatorio");
         }
+        if (!dto.placa().matches("^[A-Z]{3}-?\\\\d{3}(-?[A-Z]|\\\\d)?$")) {
+            throw new Exception("la placa no cumple con el formato");
+        }
     }
     
 }

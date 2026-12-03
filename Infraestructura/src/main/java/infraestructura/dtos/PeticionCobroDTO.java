@@ -1,52 +1,34 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package infraestructura.dtos;
 
 /**
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
-public class PeticionCobroDTO {
-    private float monto;
-    private String descripcion;
-    private String tokenMetodoPago;
+public record PeticionCobroDTO(float monto, String descripcion, String tokenMetodoPago) {
+    public static class Builder {
+        private float monto;
+        private String descripcion;
+        private String tokenMetodoPago;
+        
+        public Builder setMonto(float monto) {
+            this.monto = monto;
+            return this;
+        }
 
-    public PeticionCobroDTO() {
-    }
-    
-    
-    public PeticionCobroDTO(float monto, String descripcion, String tokenMetodoPago) {
-        this.monto = monto;
-        this.descripcion = descripcion;
-        this.tokenMetodoPago = tokenMetodoPago;
-    }
+        public Builder setDescripcion(String descripcion) {
+            this.descripcion = descripcion;
+            return this;
+        }
 
-    public float getMonto() {
-        return monto;
-    }
-
-    public void setMonto(float monto) {
-        this.monto = monto;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+        public Builder setTokenMetodoPago(String tokenMetodoPago) {
+            this.tokenMetodoPago = tokenMetodoPago;
+            return this;
+        }
+        
+        public PeticionCobroDTO build() {
+            return new PeticionCobroDTO(monto, descripcion, tokenMetodoPago);
+        }
+        
     }
 
-    public String getTokenMetodoPago() {
-        return tokenMetodoPago;
-    }
-
-    public void setTokenMetodoPago(String tokenMetodoPago) {
-        this.tokenMetodoPago = tokenMetodoPago;
-    }
-    
-    
-    
 }

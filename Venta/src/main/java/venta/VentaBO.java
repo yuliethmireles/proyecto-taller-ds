@@ -4,7 +4,6 @@ import datos.daos.OrdenServicioDAO;
 import datos.daos.VentaDAO;
 import datos.dominio.OrdenServicio;
 import datos.dominio.Venta;
-import datos.interfacesdaos.IOrdenServicioDAO;
 import datos.interfacesdaos.IVentaDAO;
 import infraestructura.dtos.VentaDTO;
 import java.util.List;
@@ -15,23 +14,26 @@ import java.util.List;
  */
 public class VentaBO implements IVentaBO{
     private final IVentaDAO ventaDAO = new VentaDAO(); 
-    private final IOrdenServicioDAO ordenDAO = new OrdenServicioDAO();
 
     
 
     @Override
     public void registrarVenta(VentaDTO ventaDTO) throws Exception {
         validarVenta(ventaDTO);
-        if (ventaDTO == null || ventaDTO.orden()==null) {
-            throw new IllegalArgumentException("La venta debe estar asociada"
-                    + "a una orden valida.");
-        }
         Venta entidad = VentaMapper.toEntity(ventaDTO);
-        OrdenServicio orden = ordenDAO.consultarPorCodigo(Long.valueOf(ventaDTO.orden().idOrden()));
-        entidad.setOrden(orden);
         ventaDAO.guardarVenta(entidad);
-        
     }
+//        validarVenta(ventaDTO);
+//        if (ventaDTO == null || ventaDTO.orden()==null) {
+//            throw new IllegalArgumentException("La venta debe estar asociada"
+//                    + "a una orden valida.");
+//        }
+//        Venta entidad = VentaMapper.toEntity(ventaDTO);
+//        OrdenServicio orden = ordenDAO.consultarPorCodigo(Long.valueOf(ventaDTO.orden().idOrden()));
+//        entidad.setOrden(orden);
+//        ventaDAO.guardarVenta(entidad);
+//        
+//    }
 
     @Override
     public List<VentaDTO> consultarVentas() throws Exception {

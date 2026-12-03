@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 import fachada.ICobroStripe;
 import com.stripe.Stripe;
@@ -25,7 +21,7 @@ public class ControlCobroStripe {
     public ControlCobroStripe(){
         Dotenv dotenv = Dotenv.configure().directory("./Cobro").ignoreIfMissing().load();
         Stripe.apiKey = "sk_test_51UbrqWBfGzsvOGKAlNAyliQHSKQP7lz0vuF7jYQWIfeoizzJbaqKtlo7QUAXAaPGb8IC5OAmr2R0zdRyc7KmlddO00C160Z8MA";
-
+        
     }
     /**
      * Ejecuta el cobro en Stripe que aqui estamos creando y 
@@ -36,12 +32,6 @@ public class ControlCobroStripe {
      * @return El estado del pago, mensaje descriptivo, ID de transaccion y tipo de tarjeta
      */
     public RespuestaCobroDTO ejecutarCobro(PeticionCobroDTO peticionUI) {
-        PeticionCobroDTO peticionInfra = new PeticionCobroDTO();
-        peticionInfra.setMonto(peticionUI.getMonto());
-        peticionInfra.setDescripcion(peticionUI.getDescripcion());
-        peticionInfra.setTokenMetodoPago(peticionUI.getTokenMetodoPago());
-        
-        RespuestaCobroDTO respuestaInfra = new RespuestaCobroDTO();
          try {
             /*
               * Stripe requiere el monto en centavos para evitar errores de
@@ -49,61 +39,44 @@ public class ControlCobroStripe {
               * denominacion mas pequeña se calcula en pesos se tiene que
               * convertir a centavos
              */
-            long montoCentavos = Math.round(peticionInfra.getMonto() * 100);
+            long montoCentavos = Math.round(peticionUI.monto()* 100);
             PaymentIntentCreateParams params = PaymentIntentCreateParams.builder()
                     .setAmount(montoCentavos)
                     .setCurrency("mxn")
-                    .setDescription(peticionInfra.getDescripcion())
-                    .setPaymentMethod(peticionInfra.getTokenMetodoPago())
+                    .setDescription(peticionUI.descripcion())
+                    .setPaymentMethod(peticionUI.tokenMetodoPago())
                     .setConfirm(true)
                     .addPaymentMethodType("card")
                     .build();
             PaymentIntent intent = PaymentIntent.create(params);
              if ("succeeded".equals(intent.getStatus())) {
-                 respuestaInfra.setExitoso(true);
-                 respuestaInfra.setIdTransaccion(intent.getId());
+                String tipoTarjeta = null;
                  // Obtiene el tipo de tarjeta si es credito o debitos desde el PaymentMethod
-                 if (intent.getPaymentMethod() != null) {
-                     PaymentMethod pm = PaymentMethod.retrieve(intent.getPaymentMethod());
-                     respuestaInfra.setTipoTarjeta(pm.getCard().getFunding());
-                     
-                 }
+                if (intent.getPaymentMethod() != null) {
+                    PaymentMethod pm = PaymentMethod.retrieve(intent.getPaymentMethod());
+                    tipoTarjeta = pm.getCard().getFunding();
+                }
+                return new RespuestaCobroDTO.Builder()
+                        .Exitoso(true)
+                        .IdTransaccion(intent.getId())
+                        .TipoTarjeta(tipoTarjeta)
+                        .Mensaje("Cobro Existoso. Referencia: "+intent.getId())
+                        .build();
                 
-             }else{
-                 respuestaInfra.setExitoso(false);
-                 respuestaInfra.setMensaje("Pago pediente o requiere accion: " + intent.getStatus());
-                 
-             }
-             
-                   
+            }else{
+                return new RespuestaCobroDTO.Builder()
+                        .Exitoso(false)
+                        .Mensaje("Pago pendiente o requiere accion: "+intent.getStatus())
+                        .build();
+            }
         } catch (StripeException e) {
-            respuestaInfra.setExitoso(false);
-             if (e.getStripeError() != null) {
-                 respuestaInfra.setMensaje(e.getStripeError().getMessage());
-             }else{
-                 respuestaInfra.setMensaje("Error de conexion con Stripe");
-                 
-             }
+            String mensajeError = (e.getStripeError()!=null) ? e.getStripeError().getMessage():"Error de conexion con Stripe";
+            return new RespuestaCobroDTO.Builder()
+                        .Exitoso(false)
+                        .Mensaje(mensajeError)
+                        .build();
              
         }
-        // Respuesta final que recibira la interfaz grafica
-        RespuestaCobroDTO respuestaUI = new RespuestaCobroDTO();
-        respuestaUI.setExitoso(respuestaInfra.isExitoso());
-        respuestaUI.setTipoTarjeta(respuestaInfra.getTipoTarjeta());
-        
-        if (respuestaInfra.isExitoso()) {
-            respuestaUI.setMensaje("Cobro exitoso. Referencia: " + respuestaInfra.getIdTransaccion());
-            respuestaUI.setIdTransaccion(respuestaInfra.getIdTransaccion());
-        }else{
-            respuestaUI.setMensaje(respuestaInfra.getMensaje());
-        }
-        return respuestaUI;
-        
-        
     }
-    
-    
-    
-    
     
 }
