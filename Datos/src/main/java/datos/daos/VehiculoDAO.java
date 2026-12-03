@@ -14,6 +14,10 @@ import javax.persistence.TypedQuery;
  */
 public class VehiculoDAO implements IVehiculoDAO {
 
+    /**
+     * Permite registrar un nuevo vehiculo
+     * @param vehiculo recibe el vehiculo con sus valores a guardar
+     */
     @Override
     public void guardarVehiculo(Vehiculo vehiculo) {
         EntityManager em = Conexion.crearConexion();
@@ -38,6 +42,11 @@ public class VehiculoDAO implements IVehiculoDAO {
         }
     }
 
+    /**
+     * Permite obtener un vehicuo en base a su placa
+     * @param placa recibe la placa del vehiculo
+     * @return el vehiculo si es que se encontro
+     */
     @Override
     public Vehiculo obtenerVehiculoPlaca(String placa) {
         EntityManager em = Conexion.crearConexion();
@@ -56,6 +65,10 @@ public class VehiculoDAO implements IVehiculoDAO {
         }
     }
 
+    /**
+     * Permite actualizar los datos de un vehiculo
+     * @param vehiculo recibe el vehiculo con los nuevos valores 
+     */
     @Override
     public void actualizarVehiculo(Vehiculo vehiculo) {
         EntityManager em = Conexion.crearConexion();
@@ -85,6 +98,10 @@ public class VehiculoDAO implements IVehiculoDAO {
         }
     }
 
+    /**
+     * Permite eliminar un vehiculo en base a la placa
+     * @param placa recibe la placa del vehiculo
+     */
     @Override
     public void eliminarVehiculo(String placa) {
         EntityManager em = Conexion.crearConexion();
@@ -109,6 +126,11 @@ public class VehiculoDAO implements IVehiculoDAO {
         }
     }
 
+    /**
+     * Permite obtener una lista de vehiculos en base al cliente con el que estan registrados
+     * @param idCliente recibe el id del cliente 
+     * @return una lista de vehiculo
+     */
     @Override
     public List<Vehiculo> obtenerVehiculoCliente(Long idCliente) {
         EntityManager em = Conexion.crearConexion();
@@ -126,6 +148,11 @@ public class VehiculoDAO implements IVehiculoDAO {
         }
     }
 
+    /**
+     * Permite consultar un vehiculo en base el id con el que fue registrado
+     * @param id recibe el id del vehiculo
+     * @return el vehiculo si es que lo encontro
+     */
     @Override
     public Vehiculo consultarPorId(Long id) {
         EntityManager em = Conexion.crearConexion();
@@ -142,6 +169,10 @@ public class VehiculoDAO implements IVehiculoDAO {
         }
     }
 
+    /**
+     * Permite consultar todos los vehiculos
+     * @return una lista de vehiculos
+     */
     @Override
     public List<Vehiculo> consultarTodos() {
         EntityManager em = Conexion.crearConexion();

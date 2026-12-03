@@ -21,6 +21,11 @@ import vehiculo.VehiculoMapper;
  */
 public class OrdenServicioMapper {
     
+    /**
+     * Convenierte un instancia de la entidad de OrdenServicio en un objeto OrdenServicioDTO
+     * @param entidad recibe una entidad que contiene los datos del OrdenServicio
+     * @return una nueva instancia de OrdenServicioDTO con los datos mapeados 
+     */
     public static OrdenServicioDTO toDTO(OrdenServicio entidad){
         if (entidad == null) {
             return null;
@@ -51,6 +56,12 @@ public class OrdenServicioMapper {
         return dto;
         
     }
+    
+    /**
+     * Convenierte un objeto OrdenServicioDTO a un instancia de la entidad de OrdenServicio 
+     * @param dto recibe un objeto que contiene los datos del OrdenServicio
+     * @return una nueva instancia de OrdenServicio con los datos asignados 
+     */
     public static OrdenServicio toEntity(OrdenServicioDTO dto){
         if (dto == null) {
             return null;

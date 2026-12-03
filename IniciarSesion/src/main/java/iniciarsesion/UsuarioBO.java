@@ -5,6 +5,7 @@ import datos.dominio.Usuario;
 import infraestructura.dtos.UsuarioDTO;
 
 /**
+ * Clase que interactua con los DAOS 
  * @author Yulieth Mireles
  * @author Gael Galaviz
  */
@@ -15,6 +16,13 @@ public class UsuarioBO implements IUsuarioBO {
         this.usuarioDAO = new UsuarioDAO();
     }
 
+    /**
+     * Valida que existan los datos del usuario que se estan ingresando
+     * @param contrasenia recibe la contraseña del inicio de sesion
+     * @param nombre recibe el nombre del usuario del inicio de sesion
+     * @return el usuario si es que lo encontro
+     * @throws Exception 
+     */
     @Override
     public UsuarioDTO validarCredencial(String contrasenia, String nombre)throws Exception{
         Usuario entidad = usuarioDAO.consultarPorNombre(nombre.trim());
@@ -27,6 +35,11 @@ public class UsuarioBO implements IUsuarioBO {
         return UsuarioMapper.toDTO(entidad);
     }
 
+    /**
+     * Permite registrar un nuevo usuario
+     * @param usuario recibe el usuario con sus respectivos valores
+     * @throws Exception 
+     */
     @Override
     public void registraUsuario(UsuarioDTO usuario) throws Exception {
         validarUsuario(usuario);
@@ -34,6 +47,11 @@ public class UsuarioBO implements IUsuarioBO {
         usuarioDAO.guardarUsuario(entidad);
     }
     
+    /**
+     * Valida que los campos esten correspondientes se llenen
+     * @param dto
+     * @throws Exception 
+     */
     private void validarUsuario(UsuarioDTO dto) throws Exception {
         if(dto==null) {
             throw new IllegalArgumentException("Los datos del usuario no pueden ser nulos");

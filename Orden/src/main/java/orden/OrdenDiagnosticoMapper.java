@@ -9,6 +9,12 @@ import infraestructura.dtos.OrdenDiagnosticoDTO;
  * @author Gael Galaviz
  */
 public class OrdenDiagnosticoMapper {
+    
+    /**
+     * Convenierte un instancia de la entidad de OrdenDiagnostico en un objeto OrdenDiagnosticoDTO
+     * @param entidad recibe una entidad que contiene los datos del OrdenDiagnostico
+     * @return una nueva instancia de OrdenDiagnosticoDTO con los datos mapeados 
+     */
     public static OrdenDiagnosticoDTO toDTO (OrdenDiagnostico entidad){
         if (entidad == null) {
             return null;
@@ -27,6 +33,12 @@ public class OrdenDiagnosticoMapper {
         return dto;
     } 
     
+    
+    /**
+     * Convenierte un objeto OrdenDiagnosticoDTO a un instancia de la entidad de OrdenDiagnostico 
+     * @param dto recibe un objeto que contiene los datos del OrdenDiagnostico
+     * @return una nueva instancia de OrdenDiagnostico con los datos asignados 
+     */
     public static OrdenDiagnostico toEntity(OrdenDiagnosticoDTO dto){
         if (dto == null) {
             return null;

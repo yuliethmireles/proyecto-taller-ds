@@ -19,6 +19,11 @@ public class OrdenServicioBO implements IOrdenServicioBO {
         this.ordenServicioDAO = new OrdenServicioDAO();
     }
 
+    /**
+     * Permite registrar una nueva orden 
+     * @param orden recibe una orden con sus respectivos valores
+     * @throws Exception 
+     */
     @Override
     public void procesarNuevaOrden(OrdenServicioDTO orden) throws Exception {
         validarOrden(orden);
@@ -26,6 +31,12 @@ public class OrdenServicioBO implements IOrdenServicioBO {
         ordenServicioDAO.guardarOrden(entidad);
     }
 
+    /**
+     * Permite actualizar el estado de la orden 
+     * @param idOrden recibe el id de la orden a actualizar
+     * @param estadoOrdenServicio recibe el nuevo estado de la orden
+     * @throws Exception 
+     */
     @Override
     public void actualizarEstadoOrden(Long idOrden, Estado estadoOrdenServicio) throws Exception{
         OrdenServicio entidad = ordenServicioDAO.consultarPorCodigo(idOrden);
@@ -36,12 +47,21 @@ public class OrdenServicioBO implements IOrdenServicioBO {
         ordenServicioDAO.actualizarOrden(entidad);
     }
 
+    /**
+     * Permite obtener el historial de servicios de un vehiculo en base al id del vehiculo
+     * @param idVehiculo recibe el id de vehiculo
+     * @return una lista de ordenes de servicio asociadas a dicho vehiculo
+     */
     @Override
     public List<OrdenServicioDTO> obtenerHistorial(Long idVehiculo) {
         List<OrdenServicio> historial = ordenServicioDAO.consultarPorVehiculo(idVehiculo);
         return historial.stream().map(OrdenServicioMapper::toDTO).collect(Collectors.toList());
     }
 
+    /**
+     * Permite cancelar una orden de servicio en base al id con la que fue registrada
+     * @param idOrden recibe el id de la orden
+     */
     @Override
     public void cancelarOrdenServicio(Long idOrden) {
         OrdenServicio entidad = ordenServicioDAO.consultarPorCodigo(idOrden);
@@ -49,6 +69,10 @@ public class OrdenServicioBO implements IOrdenServicioBO {
         ordenServicioDAO.actualizarOrden(entidad);
     }
     
+    /**
+     * Permite consultar todas las ordenes de servicio
+     * @return una lista de ordenes
+     */
     @Override
     public List<OrdenServicioDTO> consultarTodos() {
         List<OrdenServicio> ordenesServicio = ordenServicioDAO.consultarTodos();
@@ -57,6 +81,11 @@ public class OrdenServicioBO implements IOrdenServicioBO {
                 .collect(Collectors.toList());
     }
     
+    /**
+     * Permite actualizar un orden 
+     * @param ordenServicio recibe la orden de servicio con sus valores nuevos 
+     * @throws Exception 
+     */
     @Override
     public void actualizarOrden(OrdenServicioDTO ordenServicio) throws Exception{
         validarOrden(ordenServicio);
@@ -68,7 +97,11 @@ public class OrdenServicioBO implements IOrdenServicioBO {
         ordenServicioDAO.actualizarOrden(entidad);
     }
     
-    
+    /**
+     * Permite validar que todos los campos que son necesarios vengan llenados
+     * @param dto recibe la orden servicio con sus respectivos valores
+     * @throws Exception 
+     */
     private void validarOrden(OrdenServicioDTO dto) throws Exception {
         if(dto==null) {
             throw new IllegalArgumentException("Los datos de las ordenes no pueden ser nulos");

@@ -17,7 +17,11 @@ public class OrdenDiagnosticoBO implements IOrdenDiagnosticoBO{
         this.ordenDiagnosticoDAO = new OrdenDiagnosticoDAO();
     }
     
-    
+    /**
+     * Permite registrar un nuevo diagnostico a una orden de servicio ya existente
+     * @param orden recibe una orden de servicio 
+     * @throws Exception 
+     */
     @Override
     public void procesarNuevaOrden(OrdenDiagnosticoDTO orden) throws Exception {
         validarOrden(orden);
@@ -25,6 +29,11 @@ public class OrdenDiagnosticoBO implements IOrdenDiagnosticoBO{
         ordenDiagnosticoDAO.guardarDiagnostico(entidad);
     }
     
+    /**
+     * Permite validar que todos los campos que son necesarios este llenados 
+     * @param dto recibe la orden de servicio con sus respectivos datos
+     * @throws Exception 
+     */
     private void validarOrden(OrdenDiagnosticoDTO dto) throws Exception {
         if(dto==null) {
             throw new IllegalArgumentException("Los datos de las ordenes no pueden ser nulos");
@@ -44,7 +53,6 @@ public class OrdenDiagnosticoBO implements IOrdenDiagnosticoBO{
         if(dto.ordenServicio()==null) {
             throw new Exception("Es obligatorio seleccionar la orden a diagnosticar");
         }
-        
         
     }
     

@@ -247,6 +247,9 @@ public class FrmAnadirInventario extends JFrame{
         return panel;
     }
 
+    /**
+     * Permite cargar los productos que hay en el taller 
+     */
     public final void cargarProductos() {
         cbxNombreProducto.removeAllItems();
         List<ProductoDTO> listaProductos = productoFachada.consultarTodos();
@@ -257,6 +260,9 @@ public class FrmAnadirInventario extends JFrame{
         }
     }
     
+    /**
+     * Permite calcular y mostrar el total de compra en base a la cantidad del producto y su costo unitario
+     */
     private void calcularTotal() {
         try {
             String cantidad = txtAlta.getText().trim();
@@ -275,6 +281,9 @@ public class FrmAnadirInventario extends JFrame{
         }
     }
     
+    /**
+     * Permite Limpiar los campos de la pantalla
+     */
     public void eliminarCampos() {
         txtAlta.setText("");
         txtCodigo.setText("");

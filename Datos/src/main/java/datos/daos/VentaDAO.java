@@ -13,6 +13,10 @@ import javax.persistence.TypedQuery;
  */
 public class VentaDAO implements IVentaDAO {
 
+    /**
+     * Permite guardar una nueva venta
+     * @param venta recibe una venta con sus valores
+     */
     @Override
     public void guardarVenta(Venta venta) {
         EntityManager em = Conexion.crearConexion();
@@ -30,6 +34,11 @@ public class VentaDAO implements IVentaDAO {
         } 
     }
 
+    /**
+     * Permite consultr una venta en base al id con el que se registro
+     * @param idVenta recibe el id de la venta
+     * @return la venta si es que se encontro
+     */
     @Override
     public Venta consultarPorId(int idVenta) {
         EntityManager em = Conexion.crearConexion();
@@ -46,6 +55,10 @@ public class VentaDAO implements IVentaDAO {
         }
     }
 
+    /**
+     * Permite consultar todas las ventas
+     * @return una lista de todas las ventas 
+     */
     @Override
     public List<Venta> listarVentas() {
         EntityManager em = Conexion.crearConexion();

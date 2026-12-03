@@ -13,6 +13,11 @@ import javax.persistence.TypedQuery;
  */
 public class ProductoDAO implements IProductoDAO{
 
+    /***
+     * Permit guardar la informacion de un producto nuevo a registrar
+     * @param producto recibe los datos del producto
+     * @throws Exception 
+     */
     @Override
     public void guardarProducto(Producto producto)throws Exception {
         EntityManager em = Conexion.crearConexion();
@@ -30,7 +35,13 @@ public class ProductoDAO implements IProductoDAO{
             em.close();
         }
     }
-
+    
+    /**
+     * Pemite consultar un Producto en base a el codigo con el que esta registrado
+     * @param codigo recibe el codigo del Producto 
+     * @return el producto si es que se encontro
+     * @throws Exception 
+     */
     @Override
     public Producto consultarPorCodigo(String codigo)throws Exception {
         EntityManager em = Conexion.crearConexion();
@@ -53,6 +64,12 @@ public class ProductoDAO implements IProductoDAO{
         }
     }
 
+    /**
+     * Permite buscar un producto en base al nombre con el que esta registrado
+     * @param nombre recibe el nombre del producto
+     * @return una lista de productos con dicho nombre
+     * @throws Exception 
+     */
     @Override
     public List<Producto> buscarPorNombre(String nombre) throws Exception{
         EntityManager em = Conexion.crearConexion();
@@ -70,6 +87,11 @@ public class ProductoDAO implements IProductoDAO{
         }
     }
 
+    /**
+     * Permite actualizar un producto 
+     * @param producto recibe el producto con los valores nuevos
+     * @throws Exception 
+     */
     @Override
     public void actualizarProducto(Producto producto)throws Exception{
         EntityManager em = Conexion.crearConexion();
@@ -92,6 +114,11 @@ public class ProductoDAO implements IProductoDAO{
         }
     }
 
+    /**
+     * Permite eliminar un producto en base a su codigo
+     * @param codigo recibe el codigo del producto
+     * @throws Exception 
+     */
     @Override
     public void eliminarProducto(String codigo) throws Exception {
         EntityManager em = Conexion.crearConexion();
@@ -121,6 +148,10 @@ public class ProductoDAO implements IProductoDAO{
         
     }
     
+    /**
+     * Permite consultar todos los productos
+     * @return una lista de productos
+     */
     @Override
     public List<Producto> consultarTodos() {
         EntityManager em = Conexion.crearConexion();

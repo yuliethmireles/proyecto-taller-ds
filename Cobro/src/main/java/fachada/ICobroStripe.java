@@ -10,7 +10,7 @@ import infraestructura.dtos.*;
 public interface ICobroStripe {
     /**
      * Procesa un cobreo con tarjeta a partir de los datos enviados
-     * @param peticion Objeto con el monto, descripcion, token del metodo se pago
+     * @param peticionUI Objeto con el monto, descripcion, token del metodo se pago
      * @return Respues con el resultado de la operacion, referencian y tipo de tarjeta
      */
     public RespuestaCobroDTO procesarCobro(PeticionCobroDTO peticionUI);

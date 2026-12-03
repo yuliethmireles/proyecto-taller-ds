@@ -183,7 +183,10 @@ public class FrmDiagnosticoVehiculo extends JFrame{
         });
         
     }
-
+    
+    /**
+     * Muestra el menu de opciones
+     */
     private void configurarMenu() {
         JMenuBar barraMenu = new JMenuBar();
         barraMenu.setBackground(Color.BLACK);
@@ -226,6 +229,9 @@ public class FrmDiagnosticoVehiculo extends JFrame{
 
     }
     
+    /**
+     * Carga las ordenes que han sido registradas y las que estan pendientes permite realizarle un diagnostico
+     */
     private void cargarOrdenes(){
         modeloTabla.setRowCount(0);
         try {
@@ -259,7 +265,10 @@ public class FrmDiagnosticoVehiculo extends JFrame{
         return boton;
     }
  
-    
+    /**
+     * Permite realizar una busqueda en base a lo que esta tecleando el usuario
+     * @param evt 
+     */
     private void txtBuscarKeyReleased(KeyEvent evt) {
         String criterioBusqueda = textoBuscar.getText().trim();
         DefaultTableModel modeloObtenido = (DefaultTableModel) tabla.getModel();

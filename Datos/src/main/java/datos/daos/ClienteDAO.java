@@ -13,6 +13,10 @@ import javax.persistence.TypedQuery;
  */
 public class ClienteDAO implements IClienteDAO {
 
+    /**
+     * Permit guardar la informacion de un cliente nuevo a registrar
+     * @param cliente recibe los datos del cliente 
+     */
     @Override
     public void guardarCliente(Cliente cliente) {
         EntityManager em = Conexion.crearConexion();
@@ -30,6 +34,11 @@ public class ClienteDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Pemite consultar un cliente en base a el id con el que esta registrado
+     * @param id recibe el id del cliente 
+     * @return el cliente si es que se encontro
+     */
     @Override
     public Cliente consultarPorId(Long id) {
         EntityManager em = Conexion.crearConexion();
@@ -46,6 +55,11 @@ public class ClienteDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Permite buscar los clientes registrados con algun nombre
+     * @param nombre recibe el nombre a buscar
+     * @return una lista de clientes asociados a ese nombre
+     */
     @Override
     public List<Cliente> buscarPorNombre(String nombre) {
         EntityManager em = Conexion.crearConexion();
@@ -63,6 +77,10 @@ public class ClienteDAO implements IClienteDAO {
         }
     }
     
+    /**
+     * Permite consultar todos los clientes
+     * @return una lista con todos los clientes
+     */
     @Override
     public List<Cliente> consultarTodos() {
         EntityManager em = Conexion.crearConexion();
@@ -78,6 +96,10 @@ public class ClienteDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Permite actualizar los datos de informacion de un cliente 
+     * @param cliente recibe el cliente con los datos nuevos editados 
+     */
     @Override
     public void actualizarCliente(Cliente cliente) {
         EntityManager em = Conexion.crearConexion();
@@ -100,6 +122,10 @@ public class ClienteDAO implements IClienteDAO {
         }
     }
 
+    /**
+     * Permite eliminar un cliente en base al id con el que esta registrado
+     * @param idCliente recibe el id del cliente con el que esta registrado
+     */
     @Override
     public void eliminarCliente(Long idCliente) {
         EntityManager em = Conexion.crearConexion();

@@ -12,6 +12,10 @@ import javax.persistence.EntityManager;
  */
 public class UsuarioDAO implements IUsuarioDAO {
 
+    /**
+     * Permite guardar un nuevo usuario del sistema
+     * @param usuario recibe el usuario con sus valores
+     */
     @Override
     public void guardarUsuario(Usuario usuario) {
         EntityManager em = Conexion.crearConexion();
@@ -29,6 +33,11 @@ public class UsuarioDAO implements IUsuarioDAO {
         } 
     }
 
+    /**
+     * Permite consultar un usuario en base al id del usuario 
+     * @param idUsuario recibe el id del usuario 
+     * @return el usuario si es que se encontro
+     */
     @Override
     public Usuario consultarPorId(int idUsuario) {
         EntityManager em = Conexion.crearConexion();
@@ -45,6 +54,11 @@ public class UsuarioDAO implements IUsuarioDAO {
         }
     }
 
+    /**
+     * Permite consultar un usuario en base a su nombre 
+     * @param nombre recibe el nombre del usuario
+     * @return el usuario si es que se encontro
+     */
     @Override
     public Usuario consultarPorNombre(String nombre) {
         EntityManager em = Conexion.crearConexion();
@@ -62,6 +76,10 @@ public class UsuarioDAO implements IUsuarioDAO {
         }
     }
 
+    /**
+     * Permite actualizar al usuario 
+     * @param usuario recibe el usuario con nuevos datos 
+     */
     @Override
     public void actualizarUsuario(Usuario usuario) {
         EntityManager em = Conexion.crearConexion();
@@ -83,6 +101,10 @@ public class UsuarioDAO implements IUsuarioDAO {
         }
     }
 
+    /**
+     * Permite eliminar al usuario en base al id con el que fue registrado
+     * @param idUsuario recibe el id del usuario 
+     */
     @Override
     public void eliminarUsuario(int idUsuario) {
         EntityManager em = Conexion.crearConexion();

@@ -18,6 +18,11 @@ public class InventarioBO implements IInventarioBO{
         this.inventarioDAO = new InventarioDAO();
     }
     
+    /**
+     * Permite registrar una nueva orden de inventario
+     * @param inventario recibe el inventario con sus respectivos valores
+     * @throws Exception 
+     */
     @Override
     public void registrarOrden(InventarioDTO inventario) throws Exception {
         validarInventario(inventario);
@@ -36,6 +41,12 @@ public class InventarioBO implements IInventarioBO{
         }
     }
 
+    /**
+     * Permite consultar iel inventario en base al codigo de producto registrados
+     * @param codigoProducto recibe el codigo del producto a buscar
+     * @return el inventario de dicho producto
+     * @throws Exception 
+     */
     @Override
     public InventarioDTO consultarPorCodigoProducto(Long codigoProducto)throws Exception {
         Inventario entidad = inventarioDAO.consultarPorCodigoProducto(codigoProducto);
@@ -45,6 +56,10 @@ public class InventarioBO implements IInventarioBO{
         return InventarioMapper.toDTO(entidad);
     }
     
+    /**
+     * Permite consultar todo el inventario
+     * @return una lista del inventario
+     */
     @Override
     public List<InventarioDTO> consultarTodos() {
         List<Inventario> inventario = inventarioDAO.consultarTodos();
@@ -53,6 +68,11 @@ public class InventarioBO implements IInventarioBO{
                 .collect(Collectors.toList());
     }
     
+    /**
+     * Permite validar que todos los campos necesarios sean llenados 
+     * @param dto recibe el inventario con sus respectivos valores
+     * @throws Exception 
+     */
     private void validarInventario(InventarioDTO dto) throws Exception {
         if(dto==null) {
             throw new IllegalArgumentException("Los datos del inventario no pueden ser nulos");

@@ -166,7 +166,9 @@ public class FrmProcesarCobro extends JFrame{
         }
     }
     
-    
+    /**
+     * Permite cargar los clientes 
+     */
    private void cargarClientes(){
        cmbCliente.removeAllItems();
        List<ClienteDTO> lista = clienteFachada.consultarTodos();
@@ -177,6 +179,11 @@ public class FrmProcesarCobro extends JFrame{
        }
        
    }
+   
+   /**
+    * Permite cargar los vehiculos relacionados al cliente 
+    * @param idCliente 
+    */
    private void cargarVehiculosPorCliente(Long idCliente){
        cmbVehiculo.removeAllItems();
        try {
@@ -191,6 +198,11 @@ public class FrmProcesarCobro extends JFrame{
        }
        
    }
+   
+   /**
+    * Permite filtrar las ordenes en base a los vehiculos 
+    * @param idVehiculo 
+    */
    private void cargarOrdenesPorVehiculo(Long idVehiculo){
        cmbServicio.removeAllItems();
        try {

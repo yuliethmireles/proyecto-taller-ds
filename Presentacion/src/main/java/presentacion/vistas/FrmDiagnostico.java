@@ -159,6 +159,9 @@ public class FrmDiagnostico extends JFrame{
         
     }
     
+    /**
+     * Carga los cliente disponibles  y los muestra
+     */
     private void cargarClientes(){
         cbxCliente.removeAllItems();
         List<ClienteDTO> lista = clienteFachada.consultarTodos();
@@ -180,9 +183,7 @@ public class FrmDiagnostico extends JFrame{
         return boton;
     }
     /**
-     * Valida los datos del formulario y procesa el cobro de la orden seleccionada
-     * Si el pago es con tarjeta, lo envia a la pasarela de Stripe y confirma si es
-     * credito o debito, si es efectivo lo registra de inmediato.
+     * Valida los datos del formulario y procesa el diagnostico de la orden seleccionada
      */
     private void guardarDiagnostico(){
         Condicion estadoFrenos = (Condicion) cbxEstadoFrenos.getSelectedItem();

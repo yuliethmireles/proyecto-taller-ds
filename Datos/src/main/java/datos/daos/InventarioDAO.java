@@ -15,6 +15,10 @@ import javax.persistence.TypedQuery;
  */
 public class InventarioDAO implements IInventarioDAO {
 
+    /**
+     * Permit guardar la informacion del inventario nuevo a registrar
+     * @param inventario recibe los datos del inventario 
+     */
     @Override
     public void guardarInventario(Inventario inventario) {
         EntityManager em = Conexion.crearConexion();
@@ -36,6 +40,11 @@ public class InventarioDAO implements IInventarioDAO {
         }
     }
 
+    /**
+     * Pemite consultar el inventario en base a el codigo con el que esta registrado
+     * @param codigoInventario recibe el codigo del inventario 
+     * @return el inventario si es que se encontro
+     */
     @Override
     public Inventario consultarPorCodigo(Long codigoInventario) {
         EntityManager em = Conexion.crearConexion();
@@ -57,6 +66,11 @@ public class InventarioDAO implements IInventarioDAO {
         }
     }
 
+    /**
+     * Pemite consultar un producto en el inventario en base a el codigo con el que esta registrado
+     * @param codigoProducto recibe el codigo del producto 
+     * @return el inventario de dicho producto si es que se encontro
+     */
     @Override
     public Inventario consultarPorCodigoProducto(Long codigoProducto) {
         EntityManager em = Conexion.crearConexion();
@@ -74,6 +88,10 @@ public class InventarioDAO implements IInventarioDAO {
         }
     }
 
+    /**
+     * Permite actualizar los datos de informacion del inventario ya registrado 
+     * @param inventario recibe el inventario con los datos nuevos editados 
+     */
     @Override
     public void actualizarInventario(Inventario inventario) {
         EntityManager em = Conexion.crearConexion();
@@ -88,6 +106,10 @@ public class InventarioDAO implements IInventarioDAO {
         }
     }
     
+    /**
+     * Permite consultar todo el inventario
+     * @return una lista del inventario
+     */
     @Override
     public List<Inventario> consultarTodos() {
         EntityManager em = Conexion.crearConexion();

@@ -9,6 +9,11 @@ import infraestructura.dtos.ClienteDTO;
  */
 public class ClienteMapper {
     
+    /**
+     * Convenierte un instancia de la entidad de cliente en un objeto ClienteDTO
+     * @param entidad recibe una entidad que contiene los datos del cliente
+     * @return una nueva instancia de ClienteDTO con los datos mapeados 
+     */
     public static ClienteDTO toDTO(Cliente entidad){
         if (entidad == null) {
             return null;
@@ -25,6 +30,11 @@ public class ClienteMapper {
         
     }
     
+    /**
+     * Convenierte un objeto ClienteDTO a un instancia de la entidad de cliente 
+     * @param dto recibe un objeto que contiene los datos del cliente
+     * @return una nueva instancia de Cliente con los datos asignados 
+     */
     public static Cliente toEntity(ClienteDTO dto){
         if (dto == null) {
             return null;

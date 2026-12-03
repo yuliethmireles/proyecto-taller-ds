@@ -1,10 +1,5 @@
 package fachada;
 
-import com.stripe.Stripe;
-import com.stripe.exception.StripeException;
-import com.stripe.model.PaymentIntent;
-import com.stripe.model.PaymentMethod;
-import com.stripe.param.PaymentIntentCreateParams;
 import control.ControlCobroStripe;
 import infraestructura.dtos.PeticionCobroDTO;
 import infraestructura.dtos.RespuestaCobroDTO;
@@ -20,6 +15,11 @@ public class FachadaCobroStripe implements ICobroStripe{
         this.controlCobro = new ControlCobroStripe();
     }
     
+    /**
+     * Permite procesar el cobro al cliente
+     * @param peticionUI recibe un cobro con la informacion y sus respectivos valores
+     * @return 
+     */
     @Override
     public RespuestaCobroDTO procesarCobro(PeticionCobroDTO peticionUI) {
         return controlCobro.ejecutarCobro(peticionUI);

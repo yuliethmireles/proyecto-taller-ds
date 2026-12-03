@@ -15,11 +15,17 @@ public class Conexion {
     private Conexion() {
         
     }
-    
+    /**
+     * Permite crear la conexion con la base de datos
+     * @return la conexion a la base de datos
+     */
     public static EntityManager crearConexion(){
         return emf.createEntityManager();
     }
     
+    /**
+     * Cierra la conexion con la base de datos
+     */
     public static void cerrar() {
         if(emf!=null && emf.isOpen()) {
             emf.close();

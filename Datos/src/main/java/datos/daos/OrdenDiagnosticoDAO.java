@@ -13,6 +13,10 @@ import javax.persistence.EntityManager;
  */
 public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
 
+    /**
+     * Permite guardar el diagnostico de un vehiculo
+     * @param diagnostico recibe el diagnostico con los datos a guardar
+     */
     @Override
     public void guardarDiagnostico(OrdenDiagnostico diagnostico) {
         EntityManager em = Conexion.crearConexion();
@@ -34,6 +38,11 @@ public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
         }
     }
 
+    /**
+     * Permite consultar un diagnostico en base a el id con el que fue registrado
+     * @param idDiagnostico recibe el id del diagnostico 
+     * @return el diagnostico con el que fue registrado
+     */
     @Override
     public OrdenDiagnostico consultarPorId(Long idDiagnostico) {
         EntityManager em = Conexion.crearConexion();
@@ -54,6 +63,10 @@ public class OrdenDiagnosticoDAO implements IOrdenDiagnosticoDAO {
         }
     }
 
+    /**
+     * Permite actualizar los datos de diagnostico ya registrado
+     * @param diagnostico recibe el diagnostico con los datos nuevos editados  
+     */
     @Override
     public void actualizarDiagnostico(OrdenDiagnostico diagnostico) {
         EntityManager em = Conexion.crearConexion();

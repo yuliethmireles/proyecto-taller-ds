@@ -18,6 +18,11 @@ public class FachadaDiagnostico implements IFachadaDiagnostico{
         this.ordenes = new OrdenDiagnosticoBO();
     }
     
+    /**
+     * Permite registrar un nuevo diagnostico a una orden de servicio ya existente
+     * @param orden recibe una orden de servicio 
+     * @throws Exception 
+     */
     @Override
     public void registrarOrdenDiagnostico(OrdenDiagnosticoDTO orden) throws Exception {
         ordenes.procesarNuevaOrden(orden);

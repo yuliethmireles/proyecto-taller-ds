@@ -8,6 +8,12 @@ import producto.ProductoMapper;
  * @author Gael Galaviz
  */
 public class InventarioMapper {
+    
+    /**
+     * Convenierte un instancia de la entidad de Inventario en un objeto InventarioDTO
+     * @param entidad recibe una entidad que contiene los datos del Inventario
+     * @return una nueva instancia de InventarioDTO con los datos mapeados 
+     */
     public static InventarioDTO toDTO(Inventario entidad){
         if (entidad == null) {
             return null;
@@ -23,6 +29,11 @@ public class InventarioMapper {
         return dto;
     }
     
+    /**
+     * Convenierte un objeto InventarioDTO a un instancia de la entidad de Inventario 
+     * @param dto recibe un objeto que contiene los datos del Inventario
+     * @return una nueva instancia de Inventario con los datos asignados 
+     */
     public static Inventario toEntity(InventarioDTO dto){
         if (dto == null) {
             return null;

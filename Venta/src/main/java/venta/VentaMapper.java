@@ -10,6 +10,12 @@ import infraestructura.dtos.VentaDTO;
  */
 import orden.OrdenServicioMapper;
 public class VentaMapper {
+    
+    /**
+     * Convenierte un instancia de la entidad de Venta en un objeto VentaDTO
+     * @param entidad recibe una entidad que contiene los datos de la Venta
+     * @return una nueva instancia de VentaDTO con los datos mapeados 
+     */
     public static VentaDTO toDTO(Venta entidad){
         if (entidad == null) {
             return null;
@@ -29,6 +35,12 @@ public class VentaMapper {
         return dto;
     }
     
+    
+    /**
+     * Convenierte un objeto VentaDTO a un instancia de la entidad de Venta 
+     * @param dto recibe un objeto que contiene los datos de la Venta
+     * @return una nueva instancia de Venta con los datos asignados 
+     */
     public static Venta toEntity(VentaDTO dto){
         if (dto == null) {
             return null;

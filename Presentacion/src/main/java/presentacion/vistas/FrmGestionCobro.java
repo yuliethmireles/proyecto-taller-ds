@@ -157,6 +157,9 @@ public class FrmGestionCobro extends JFrame {
         });
     }
 
+    /**
+     * Permite cargar las ordenes que estan pendientes por cobrar
+     */
     private void cargarOrdenesPendientes() {
         modeloTabla.setRowCount(0);
         try {

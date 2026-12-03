@@ -10,6 +10,11 @@ import infraestructura.dtos.VehiculoDTO;
  */
 public class VehiculoMapper {
 
+    /**
+     * Convenierte un instancia de la entidad de Vehiculo en un objeto VehiculoDTO
+     * @param entidad recibe una entidad que contiene los datos del vehiculo
+     * @return una nueva instancia de VehiculoDTO con los datos mapeados 
+     */
     public static VehiculoDTO toDTO(Vehiculo entidad) {
         if (entidad == null) {
             return null;
@@ -28,6 +33,11 @@ public class VehiculoMapper {
         return dto;
     }
 
+    /**
+     * Convenierte un objeto VehiculoDTO a un instancia de la entidad de vehiculo 
+     * @param dto recibe un objeto que contiene los datos del vehiculo
+     * @return una nueva instancia de vehiculo con los datos asignados 
+     */
     public static Vehiculo toEntity(VehiculoDTO dto) {
         if (dto == null) {
             return null;

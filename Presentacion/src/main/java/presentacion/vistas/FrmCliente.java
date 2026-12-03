@@ -238,6 +238,9 @@ public class FrmCliente extends JFrame{
         });
     }
 
+    /**
+     * Muestra el menu de opciones 
+     */
     private void configurarMenu() {
         JMenuBar barraMenu = new JMenuBar();
         barraMenu.setBackground(Color.BLACK);
@@ -318,6 +321,9 @@ public class FrmCliente extends JFrame{
         return panel;
     }
     
+    /**
+     * Permite eliminar los campos de la pantalla 
+     */
     public void eliminarCampos() {
         txtCorreo.setText("");
         txtDireccion.setText("");

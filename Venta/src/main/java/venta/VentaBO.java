@@ -1,8 +1,6 @@
 package venta;
 
-import datos.daos.OrdenServicioDAO;
 import datos.daos.VentaDAO;
-import datos.dominio.OrdenServicio;
 import datos.dominio.Venta;
 import datos.interfacesdaos.IVentaDAO;
 import infraestructura.dtos.VentaDTO;
@@ -14,27 +12,24 @@ import java.util.List;
  */
 public class VentaBO implements IVentaBO{
     private final IVentaDAO ventaDAO = new VentaDAO(); 
-
     
-
+    /**
+     * Permite registrar una nueva venta
+     * @param ventaDTO recibe una venta con sus respectivos valores
+     * @throws Exception 
+     */
     @Override
     public void registrarVenta(VentaDTO ventaDTO) throws Exception {
         validarVenta(ventaDTO);
         Venta entidad = VentaMapper.toEntity(ventaDTO);
         ventaDAO.guardarVenta(entidad);
     }
-//        validarVenta(ventaDTO);
-//        if (ventaDTO == null || ventaDTO.orden()==null) {
-//            throw new IllegalArgumentException("La venta debe estar asociada"
-//                    + "a una orden valida.");
-//        }
-//        Venta entidad = VentaMapper.toEntity(ventaDTO);
-//        OrdenServicio orden = ordenDAO.consultarPorCodigo(Long.valueOf(ventaDTO.orden().idOrden()));
-//        entidad.setOrden(orden);
-//        ventaDAO.guardarVenta(entidad);
-//        
-//    }
 
+    /**
+     * Permite consultar todas las ventas
+     * @return una lista con gtodas las ventas
+     * @throws Exception 
+     */
     @Override
     public List<VentaDTO> consultarVentas() throws Exception {
         return ventaDAO.listarVentas()
@@ -43,6 +38,11 @@ public class VentaBO implements IVentaBO{
                 .toList();
     }
  
+    /**
+     * Permite validar que todos los campos de la venta esten llenados 
+     * @param dto recibe una venta con sus respectivos valores
+     * @throws Exception 
+     */
     private void validarVenta(VentaDTO dto) throws Exception {
         if(dto==null) {
             throw new IllegalArgumentException("Los datos de la venta no pueden ser nulos");

@@ -8,6 +8,12 @@ import infraestructura.dtos.UsuarioDTO;
  * @author Gael Galaviz
  */
 public class UsuarioMapper {
+    
+    /**
+     * Convenierte un instancia de la entidad de usuario en un objeto UsuarioDTO
+     * @param entidad recibe una entidad que contiene los datos del usuario
+     * @return una nueva instancia de usuarioDTO con los datos mapeados 
+     */
     public static UsuarioDTO toDTO(Usuario entidad){
         if (entidad == null) {
             return null;
@@ -22,6 +28,12 @@ public class UsuarioMapper {
         
         return dto;
     }
+    
+    /**
+     * Convenierte un objeto UsuarioDTO a un instancia de la entidad de usuario 
+     * @param dto recibe un objeto que contiene los datos del usuario
+     * @return una nueva instancia de Usuario con los datos asignados 
+     */
     public static Usuario toEntity(UsuarioDTO dto){
         if (dto == null) {
             return null;

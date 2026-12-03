@@ -16,6 +16,12 @@ import javax.persistence.TypedQuery;
  */
 public class OrdenServicioDAO implements IOrdenServicioDAO {
     private InventarioDAO inventarioDAO;
+    
+    /**
+     * Permite registrar una nueva orden de servicio 
+     * @param ordenServicio recibe una orden servicio con sus valores a guardar
+     * @throws Exception 
+     */
     @Override
     public void guardarOrden(OrdenServicio ordenServicio) throws Exception{
         EntityManager em = Conexion.crearConexion();
@@ -63,6 +69,11 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
         }
     }
 
+    /**
+     * Permite consultar una orden de servicio en base al codigo con el que fue registrada
+     * @param codigo recibe el codigo de la orden servicio como parametro
+     * @return la orden asociada a ese codigo
+     */
     @Override
     public OrdenServicio consultarPorCodigo(Long codigo) {
         EntityManager em = Conexion.crearConexion();
@@ -84,6 +95,10 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
         }
     }
 
+    /**
+     * Permite actualizar los datos de una orden de servicio 
+     * @param ordenServicio recibe una orden de servicio con los nuevos valores a actulizar
+     */
     @Override
     public void actualizarOrden(OrdenServicio ordenServicio) {
         EntityManager em = Conexion.crearConexion();
@@ -113,6 +128,10 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
         }
     }
 
+    /**
+     * Permite eliminar una orden de servicio en base a el id con el que esta registrada
+     * @param idOrdenServicio recibe el id de la orden 
+     */
     @Override
     public void eliminarOrden(Long idOrdenServicio) {
         EntityManager em = Conexion.crearConexion();
@@ -134,6 +153,11 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
         }
     }
 
+    /**
+     * Permite consultar las ordenes de servicio en base al id del vehiculo registrado
+     * @param idVehiculo recibe el id del vehiculo
+     * @return una lista de vehiculos
+     */
     @Override
     public List<OrdenServicio> consultarPorVehiculo(Long idVehiculo) {
         EntityManager em = Conexion.crearConexion();
@@ -151,6 +175,10 @@ public class OrdenServicioDAO implements IOrdenServicioDAO {
         }
     }
     
+    /**
+     * Permite consultar todas las Ordenes de Servicio que hay 
+     * @return una lista de Ordenes 
+     */
     @Override
     public List<OrdenServicio> consultarTodos() {
         EntityManager em = Conexion.crearConexion();
